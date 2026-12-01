@@ -80,6 +80,11 @@ def load_sources(corners_csv: Path, only: set[str], limit: int | None, out_dir: 
                  ) -> list[dict]:
     meta = {r["id"]: r for r in read_csv_rows(METADATA_CSV)}
     rows = [r for r in read_csv_rows(corners_csv) if r["durum"] in ("tamam", "tum_kare")]
+    # Lisansı belirsiz (satıcı) görseller sentetiğe kaynak olamaz: sentetik set yayımlanacak.
+    unlicensed = [r["id"] for r in rows if meta.get(r["id"], {}).get("lisans", "belirsiz") == "belirsiz"]
+    if unlicensed:
+        print(f"Lisansı belirsiz {len(unlicensed)} görsel kaynak dışı bırakıldı: {', '.join(unlicensed)}")
+    rows = [r for r in rows if r["id"] not in unlicensed]
     if only:
         rows = [r for r in rows if r["id"] in only]
     rows = rows[:limit] if limit else rows
