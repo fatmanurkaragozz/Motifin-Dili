@@ -200,3 +200,24 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   nesne çıktı ve kullanıcı bu kaynağa güven duymadı. Aday listesi (`candidates_met.csv`) ve script
   iz kaydı olarak repoda kalıyor; indirme yapılmadı. Europeana da atlandı (kesme sırasında ilkti).
   Veri seti şimdilik Commons (125 görsel) ile elle eklenecek satıcı fotoğraflarından oluşur.
+
+### K-016 · 2026-12-01 · Sentetik veri seti (Adım 5)
+- **Doğru cevap:** 53 frontal kilimin köşeleri kullanıcı tarafından `scripts/mark_corners.py` ile
+  doğrulandı (`annotations/corners_frontal.csv`). Köşe tanımı: dokuma gövdesinin köşesi, saçaklar
+  hariç. Bir görselde (51677869) kilim kareyi doldurduğu için köşeler görüntü köşeleri alındı.
+  128957262'de üst saçak gövdenin üstüne sarktığı için üst kenar görüntünün üst kenarıdır.
+- **İlk ölçüm (gerçek frontal):** Otomatik köşe önerisinin (src/scene.py) kullanıcı düzeltmesinden
+  sapması: medyan 18,8 px, 53 görselin 21'inde <10 px. Adım 6 bunu iyileştirmeyi hedefler.
+- **Üretim:** Kaynak başına 5 senaryo, toplam 265 tekli görsel:
+  - tam (kolay): 53 · tam (orta): 53
+  - kismi_kenar: 53 (yalnız bir kenar görünür, köşe görünmez; üst 13, alt 13, sol 12, sağ 15)
+  - orta: 53 (hiç kenar görünmez)
+  - zor_arka_plan: 53 (desenli, benzer renkli ya da koyu ahşap zemin, güçlü fotometrik bozulma)
+- **Çoklu sahne:** 25 sahne, 62 kilim. 2-3 kilim, ortak kamera homografisi, müze etiketi
+  benzeri plakalar.
+- **Saçak:** Tekli görsellerin 136'sına (orta senaryosu hariç, olasılık 0,6) yapay çözgü saçağı
+  eklendi. Saçak doğru cevaba dahil değildir; köşe bulma yönteminin saçağa dayanıklılığını sınar.
+- **Tekrarlanabilirlik:** Global tohum 42, öğe başına SHA-256 ile türetilmiş tohum. Yeniden
+  üretimde indeksler ve görseller bayt düzeyinde aynı çıktı.
+- **Sınırlama:** Zeminler prosedürel üretildi (gerçek oda fotoğrafı yok). Perspektif, köşe
+  kaydırmalı homografi ile modellendi (kamera iç parametreleri yok). Kumaş kıvrımı ve sarkma yok.
