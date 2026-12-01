@@ -159,3 +159,19 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
 - **Neden:** Gerçek kullanıcılar kilimi her zaman tam kadraja almaz. Bu durumların ölçülmesi yöntemin
   sınırlarını sayıyla gösterir.
 - **Takvim:** Yaklaşık 1,5-2 gün ek iş. Tampon günden ve gerekirse motif sınıfı 8→6 indirilerek karşılanır.
+
+### K-014 · 2026-12-01 · Çoklu kilim: sahne ayrıştırma ve kilim başına analiz
+- **Karar:** Fotoğrafta birden fazla kilim varsa uygulama her birini ayrı bulur, ayrı düzeltir ve
+  ayrı analiz eder. Kullanıcıya fotoğraf üstünde K1..Kn kutuları ve kilim başına sonuç kartı sunulur.
+  Perspektif modlarının önüne `src/scene.py` (sahne ayrıştırma) eklenir. Yöntem: yerel std doku haritası +
+  zemin rengine Lab uzaklığı → Otsu → kapama/delik doldurma/açma → bağlantılı bileşenler → kenar doğruları
+  ile köşeler.
+- **Kanıt (prototip, No 067):** Üç kilimin üçü de ayrı bulundu, etiketler elendi. İki kilimde köşeler
+  kenarlara oturdu. Birinde loş ışıktaki koyu bordür maskeye girmedi; bu yüzden renk sinyali ya da
+  GrabCut eklenecek (`notebooks/coklu_kilim_prototip.py`).
+- **Ölçüm:** Yaklaşık 20-30 sentetik çoklu sahne (2-3 kilim, duvar zemini, rastgele homografi): kilim sayısı
+  doğruluğu, IoU, köşe hatası. Gerçek çoklu fotoğraflarda `crop_multi.py` ile çizilen kutular doğru cevaptır.
+- **Öncelik:** Mod A → sahne ayrıştırma → Mod C → Mod B. Değen ya da üst üste binen kilimler (watershed),
+  yığılı kilimler ve desenli zemin raporda sınırlama olarak yer alır.
+- **Not:** Veri setindeki 800 px kısa kenar kuralı seçme ölçütüdür, uygulamanın sınırı değildir.
+  Uygulama daha küçük kırpıntıları da işler (uyarıyla). No 067/068/070'te öneri `ele` → `çoklu` yapıldı.
