@@ -2,7 +2,8 @@
 """Elle seçimi uygular: `raw/` → `frontal/` veya `oblique/` KOPYALAR ve `metadata.csv`'yi doldurur.
 
 Seçim dosyası `secim_commons.html` sayfasındaki "CSV indir" düğmesiyle alınır
-(sütunlar: pageid, karar, bolge, kilim_no, not).
+(sütunlar: pageid, karar, bolge, kilim_no, not). `karar=coklu` olan fotoğrafların
+`crop_multi.py` ile kırpılmış kilimleri ayrı görseller olarak eklenir.
 
 Güvenlik kuralları:
 - `raw/` salt okunur; dosyalar kopyalanır, taşınmaz.
@@ -25,8 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.config import (CANDIDATES_DIR, FRONTAL_DIR, METADATA_COLUMNS, METADATA_CSV,  # noqa: E402
-                        OBLIQUE_DIR, RAW_DIR)
+from src.config import (CANDIDATES_DIR, CROPS_DIR, FRONTAL_DIR, METADATA_COLUMNS,  # noqa: E402
+                        METADATA_CSV, OBLIQUE_DIR, RAW_DIR)
 from src.io_utils import read_csv_rows, write_csv_rows  # noqa: E402
 
 TYPE_DIRS = {"frontal": FRONTAL_DIR, "oblique": OBLIQUE_DIR}
@@ -44,18 +45,36 @@ def main(argv: list[str] | None = None) -> int:
     log = {r["pageid"]: r for r in read_csv_rows(CANDIDATES_DIR / "downloads_commons.csv")}
     meta = {r["id"]: r for r in read_csv_rows(METADATA_CSV)} if METADATA_CSV.exists() else {}
 
-    copied, skipped, warnings = 0, 0, []
+    crops_path = CANDIDATES_DIR / "crops_commons.csv"
+    crops = read_csv_rows(crops_path) if crops_path.exists() else []
+
+    # Uygulanacak öğeler: (seçim satırı, id, kaynak dosya, tür, genişlik, yükseklik, ek not)
+    items, warnings_pre = [], []
     for s in selection:
         pid, karar = s["pageid"], s["karar"].strip()
-        image_id = f"commons_{pid}"
-        if karar not in TYPE_DIRS:
-            if image_id in meta:
-                warnings.append(f"{image_id} metadata'da var ama artık '{karar or 'işaretsiz'}'. "
+        e = elim[pid]
+        if karar in TYPE_DIRS:
+            items.append((s, f"commons_{pid}", RAW_DIR / e["dosya"], karar,
+                          e["genislik"], e["yukseklik"], ""))
+        elif karar == "coklu":
+            mine = [c for c in crops if c["pageid"] == pid]
+            if not mine:
+                print(f"! commons_{pid} 'çoklu' ama henüz kırpılmadı (scripts/crop_multi.py)")
+            for c in mine:
+                if c["otomatik_karar"] == "gec" and c["tur"] in TYPE_DIRS:
+                    items.append((s, c["crop_id"], CROPS_DIR / c["dosya"], c["tur"], c["w"], c["h"],
+                                  f"kırpıldı: commons_{pid} x={c['x']} y={c['y']} "
+                                  f"w={c['w']} h={c['h']}"))
+        if karar not in TYPE_DIRS and f"commons_{pid}" in meta:
+            warnings_pre.append(f"commons_{pid} metadata'da var ama artık '{karar or 'işaretsiz'}'. "
                                 f"Dosya ve satır silinmedi, onayınla kaldırılabilir.")
-            continue
+
+    copied, skipped, warnings = 0, 0, warnings_pre
+    for s, image_id, src, karar, width, height, crop_note in items:
+        pid = s["pageid"]
         e, c = elim[pid], cand[pid]
-        name = e["dosya"]
-        src, dst = RAW_DIR / name, TYPE_DIRS[karar] / name
+        name = src.name
+        dst = TYPE_DIRS[karar] / name
         other = [d / name for t, d in TYPE_DIRS.items() if t != karar and (d / name).exists()]
         if other:
             warnings.append(f"{image_id} hem '{karar}' seçildi hem {other[0].parent.name}/ içinde var; "
@@ -68,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
             if not args.dry_run:
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
-        notes = [s.get("not", "").strip(), f"varyant={e['varyant']}", e.get("notlar", "")]
+        notes = [s.get("not", "").strip(), crop_note, f"varyant={e['varyant']}", e.get("notlar", "")]
         meta[image_id] = {
             "id": image_id,
             "dosya": f"{karar}/{name}",
@@ -77,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
             "erisim_tarihi": log[pid]["indirme_tarihi"],
             "bolge": s.get("bolge", "").strip() or "belirsiz",
             "tur": karar,
-            "cozunurluk": f"{e['genislik']}x{e['yukseklik']}",
+            "cozunurluk": f"{width}x{height}",
             "guvenilirlik": e["guvenilirlik_onerisi"],
             "not": "; ".join(n for n in notes if n),
             "kilim_grubu": s.get("kilim_no", "").strip() or image_id,

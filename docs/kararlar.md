@@ -88,3 +88,17 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   otomatik doldurulmaz. Nihai karar elle verilir.
 - **Neden:** Spec'e göre köken bilgisi müze/arşiv kaydından geliyorsa yüksek, satıcıdan geliyorsa
   düşük güvenilirliktedir. Müzenin bulunduğu şehir kilimin yöresi değildir.
+
+### K-010 · 2026-12-01 · Çok kilimli fotoğraflar kırpılarak kullanılır
+- **Karar:** Birden fazla kilim içeren fotoğraflar seçimde `çoklu` olarak işaretlenir.
+  `scripts/crop_multi.py` ile dört köşesi görünen her kilim kenarında biraz pay bırakılarak ayrı
+  görsel olarak kırpılır (`kilim_dataset/crops/`). Her kırpıntı kendi id'si
+  (`commons_<pageid>_k<n>`) ve türüyle (frontal/oblique) metadata'ya girer. Kırpma koordinatları
+  `candidates/crops_commons.csv`'de, kaynak bilgisi `not` alanında saklanır. Kısa kenarı 800 px'in
+  altında kalan kırpıntılar alınmaz.
+- **Neden:** Perspektif düzeltme görüntüdeki en büyük konturu kilim kabul eder. Tek görüntüde
+  birden fazla kilim olması yöntemi yanıltır. Müzelerde yan yana asılı kilimler genelde karşıdan
+  çekildiği için kırpılınca iyi frontal örnekler verir. raw/ değişmez, kırpma tekrarlanabilir.
+- **Kısıt:** Yöre bilgisi fotoğraf düzeyinde girilir. Aynı fotoğraftaki kilimler farklı yörelerden
+  olabilir, gerekirse metadata'da tek tek düzeltilir. Yayımlamada kırpıntılar uyarlama sayılır,
+  bu yüzden atıfta "kırpıldı" notu verilir (CC BY-SA).
