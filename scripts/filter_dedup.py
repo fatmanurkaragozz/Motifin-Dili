@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.config import CANDIDATES_DIR, RAW_DIR, DatasetConfig  # noqa: E402
-from src.io_utils import read_csv_rows, write_csv_rows  # noqa: E402
+from src.io_utils import read_commons_candidates, read_csv_rows, write_csv_rows  # noqa: E402
 from src.text_utils import fold, suggest_region  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = 300_000_000  # Commons'taki büyük müze fotoğrafları için
@@ -90,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
     cfg = DatasetConfig()
 
-    cand = {r["pageid"]: r for r in read_csv_rows(CANDIDATES_DIR / "candidates_commons.csv")}
+    cand = read_commons_candidates()  # temel + ortam aday listeleri
     log = {r["pageid"]: r for r in read_csv_rows(CANDIDATES_DIR / "downloads_commons.csv")
            if r["sonuc"] == "indirildi"}
     thumbs_dir = CANDIDATES_DIR / "thumbs"
@@ -200,7 +200,7 @@ def write_selection_page(path: Path, rows: list[dict]) -> None:
             "region": "" if guess.endswith("?") else guess,
             "regionHint": guess if guess.endswith("?") else "",
             "thumb": f"thumbs/{Path(r['dosya']).stem}.jpg", "raw": f"../raw/{r['dosya']}",
-            "sug": sug.get("oneri", ""), "conf": sug.get("guven", ""),
+            "no": sug.get("no", ""), "sug": sug.get("oneri", ""), "conf": sug.get("guven", ""),
             "sugWhy": sug.get("neden", ""), "sugKilim": sug.get("kilim_no", ""),
         })
     data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
@@ -317,7 +317,7 @@ for (const it of ITEMS) {
     <a href="${esc(it.raw)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(it.thumb)}" alt=""></a>
     <div class="body">
       <div class="title"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></div>
-      <div class="meta">#${esc(it.id)} · ${esc(it.w)}×${esc(it.h)} · ${esc(it.lic)}</div>
+      <div class="meta">${it.no ? `<b>No ${esc(it.no)}</b> · ` : ""}#${esc(it.id)} · ${esc(it.w)}×${esc(it.h)} · ${esc(it.lic)}</div>
       ${auto ? `<div class="meta">${auto}</div>` : ""}
       ${it.notes ? `<div class="hint">${esc(it.notes)}</div>` : ""}
       ${it.similar ? `<div class="hint">benzer olabilir: ${esc(it.similar)}</div>` : ""}

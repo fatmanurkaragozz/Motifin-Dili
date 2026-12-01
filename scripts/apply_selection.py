@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.config import (CANDIDATES_DIR, CROPS_DIR, FRONTAL_DIR, METADATA_COLUMNS,  # noqa: E402
                         METADATA_CSV, OBLIQUE_DIR, RAW_DIR)
-from src.io_utils import read_csv_rows, write_csv_rows  # noqa: E402
+from src.io_utils import read_commons_candidates, read_csv_rows, write_csv_rows  # noqa: E402
 
 TYPE_DIRS = {"frontal": FRONTAL_DIR, "oblique": OBLIQUE_DIR}
 
@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
 
     selection = read_csv_rows(args.selection.expanduser())
     elim = {r["pageid"]: r for r in read_csv_rows(CANDIDATES_DIR / "eleme_commons.csv")}
-    cand = {r["pageid"]: r for r in read_csv_rows(CANDIDATES_DIR / "candidates_commons.csv")}
+    cand = read_commons_candidates()  # temel + ortam aday listeleri
     log = {r["pageid"]: r for r in read_csv_rows(CANDIDATES_DIR / "downloads_commons.csv")}
     meta = {r["id"]: r for r in read_csv_rows(METADATA_CSV)} if METADATA_CSV.exists() else {}
 

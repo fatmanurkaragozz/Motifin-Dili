@@ -131,3 +131,8 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   düzeltmenin gerçek fotoğraflarda görsel değerlendirmesi için kullanılır, `bolge` en fazla
   `Anadolu-genel` olur. Motif ve yöre analizine girmez.
 - Arama sunucusunun "cirrussearch-too-busy-error" yanıtı da geçici hata sayılıp yeniden denenir.
+- **İndirme ve inceleme sonucu (K-012 eki):** Onaylanan 62 dosya indirildi (1920 px). Claude'un görsel incelemesine
+  göre yalnızca 1'i kullanılabilir (Edirne Müzesi, frontal). Hiç oblique çıkmadı. Dükkân/çarşı/müzayede
+  fotoğraflarında kilimler ya çok küçük, ya insanlar ön planda, ya da köşeler kadraj dışında. Sonuç: Commons'ta
+  yayımlanabilir gerçek ortam eğik fotoğrafı neredeyse yok. Oblique açığı elle toplanacak satıcı/müzayede
+  fotoğraflarıyla kapatılacak, sayısal değerlendirme sentetik setle yapılacak.

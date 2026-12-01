@@ -9,7 +9,7 @@ from typing import Iterable
 import cv2
 import numpy as np
 
-from src.config import OUTPUTS_DIR
+from src.config import CANDIDATES_DIR, OUTPUTS_DIR
 
 
 def read_image(path: str | Path) -> np.ndarray:
@@ -62,6 +62,15 @@ def read_csv_rows(path: str | Path) -> list[dict]:
     """CSV'yi sözlük listesi olarak okur. `utf-8-sig` hem BOM'lu hem BOM'suz dosyayı açar."""
     with open(path, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
+
+
+def read_commons_candidates() -> dict[str, dict]:
+    """Tüm Commons aday listelerini (`candidates_commons*.csv`: temel + ortam) pageid → satır olarak birleştirir."""
+    merged: dict[str, dict] = {}
+    for path in sorted(CANDIDATES_DIR.glob("candidates_commons*.csv")):
+        for row in read_csv_rows(path):
+            merged.setdefault(row["pageid"], row)
+    return merged
 
 
 def write_csv_rows(path: str | Path, rows: Iterable[dict], columns: list[str]) -> None:
