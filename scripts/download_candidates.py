@@ -105,9 +105,9 @@ def resolve_targets(rows: list[dict], variant: str, cfg: DatasetConfig,
     return targets
 
 
-def local_name(pageid: str, url: str) -> str:
+def local_name(pageid: str, url: str, suffix: str = "") -> str:
     ext = Path(urlparse(url).path).suffix.lower() or ".jpg"
-    return f"commons_{pageid}{ext}"
+    return f"commons_{pageid}{suffix}{ext}"
 
 
 def download(session: requests.Session, url: str, dest: Path, expected_size: int,
@@ -157,6 +157,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--variant", choices=["thumb", "original"], default="thumb",
                    help="thumb: Wikimedia standart genişliği (önerilen); original: orijinal dosya")
     p.add_argument("--delay", type=float, default=3.0, help="İndirmeler arası bekleme (sn)")
+    p.add_argument("--suffix", default="",
+                   help="Dosya adı eki (ör. _orijinal). Daha büyük sürümü eski dosyanın üzerine "
+                        "yazmadan yanına indirir; kayıt yeni dosyayı gösterir, eski dosya kalır.")
     args = p.parse_args(argv)
 
     cfg = DatasetConfig()
@@ -174,7 +177,8 @@ def main(argv: list[str] | None = None) -> int:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
     # Zaten inmiş olanlar için URL çözümlemeye gerek yok
-    existing = {f.stem.removeprefix("commons_") for f in RAW_DIR.glob("commons_*")
+    existing = {f.stem.removeprefix("commons_").removesuffix(args.suffix)
+                for f in RAW_DIR.glob(f"commons_*{args.suffix}.*")
                 if not f.name.endswith(".part")}
     todo = [r for r in rows if r["pageid"] not in existing]
     print(f"{len(rows)} dosya: {len(rows) - len(todo)} zaten var, {len(todo)} indirilecek "
@@ -196,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[{i}/{len(todo)}] {pid}: URL çözülemedi, atlandı", flush=True)
             counts["hata"] += 1
             continue
-        name = local_name(pid, t["url"])
+        name = local_name(pid, t["url"], args.suffix)
         dest = RAW_DIR / name
         wait = args.delay - (time.monotonic() - last)
         if wait > 0:
