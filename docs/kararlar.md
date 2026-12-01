@@ -196,3 +196,7 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
     Arama terimi kanıt sayılmaz.
 - **Neden:** Met kayıtlarında "kilim" kelimesi çoğu zaman başlıkta geçmez, teknik alanında yazar.
   Müze künyesi güvenilir olduğu için bu kayıtlarda `guvenilirlik=yuksek` olur.
+- **Sonuç (2026-12-01, kullanıcı kararı):** Met'ten hiçbir görsel alınmayacak. Taramada yalnızca 3 uygun
+  nesne çıktı ve kullanıcı bu kaynağa güven duymadı. Aday listesi (`candidates_met.csv`) ve script
+  iz kaydı olarak repoda kalıyor; indirme yapılmadı. Europeana da atlandı (kesme sırasında ilkti).
+  Veri seti şimdilik Commons (125 görsel) ile elle eklenecek satıcı fotoğraflarından oluşur.
