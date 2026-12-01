@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import cv2
 import numpy as np
 
 
@@ -27,8 +28,17 @@ def find_corners(image: np.ndarray, max_side: int = 1000) -> np.ndarray | None:
 
 
 def order_corners(points: np.ndarray) -> np.ndarray:
-    """Dört noktayı TL, TR, BR, BL sırasına dizer."""
-    raise NotImplementedError("Henüz uygulanmadı (plan: Adım 6).")
+    """Dört noktayı TL, TR, BR, BL sırasına dizer.
+
+    Noktalar ağırlık merkezi etrafındaki açıya göre saat yönünde sıralanır, sonra x+y'si en küçük
+    olan (sol üst) başa alınır. Basit toplam/fark yöntemi 45° civarı dönmelerde karışır.
+    """
+    pts = np.asarray(points, dtype=np.float32).reshape(4, 2)
+    center = pts.mean(axis=0)
+    angles = np.arctan2(pts[:, 1] - center[1], pts[:, 0] - center[0])
+    pts = pts[np.argsort(angles)]  # görüntü koordinatında (y aşağı) artan açı = saat yönü
+    start = int(np.argmin(pts.sum(axis=1)))
+    return np.roll(pts, -start, axis=0)
 
 
 def select_corners_manual(image: np.ndarray, cache_path: Path | None = None) -> np.ndarray:
@@ -43,9 +53,20 @@ def rectify(image: np.ndarray, corners: np.ndarray,
     Hedef en-boy oranı karşılıklı kenar uzunluklarının ortalamasından alınır.
     Dönüş: (düzeltilmiş görsel, 3x3 homografi matrisi).
     """
-    raise NotImplementedError("Henüz uygulanmadı (plan: Adım 6).")
+    tl, tr, br, bl = order_corners(corners)
+    if out_size is None:
+        w = (np.linalg.norm(tr - tl) + np.linalg.norm(br - bl)) / 2
+        h = (np.linalg.norm(bl - tl) + np.linalg.norm(br - tr)) / 2
+        out_size = (max(int(round(w)), 1), max(int(round(h)), 1))
+    w, h = out_size
+    dst = np.float32([[0, 0], [w - 1, 0], [w - 1, h - 1], [0, h - 1]])
+    H = cv2.getPerspectiveTransform(np.float32([tl, tr, br, bl]), dst)
+    warped = cv2.warpPerspective(image, H, (w, h), flags=cv2.INTER_CUBIC,
+                                 borderMode=cv2.BORDER_REPLICATE)
+    return warped, H
 
 
 def corner_error(predicted: np.ndarray, truth: np.ndarray) -> float:
     """Sıralı köşeler arasındaki ortalama Öklid hatası (piksel)."""
-    raise NotImplementedError("Henüz uygulanmadı (plan: Adım 6).")
+    a, b = order_corners(predicted), order_corners(truth)
+    return float(np.linalg.norm(a - b, axis=1).mean())
