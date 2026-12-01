@@ -115,3 +115,19 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
 - **Öneri özeti:** 45 frontal, 12 oblique, 141 ele. Elenenlerin çoğu düğümlü halı (Antalya serisi), detay
   çekimi (Darphane serisi), vitrinde katlı/serili parça (Kars serisi) ya da ucu kadraj dışında kalan
   uzun kilim. Oblique sayısı hedefin (≈20) altında. Açık, elle toplanacak satıcı fotoğraflarıyla kapanacak.
+
+### K-012 · 2026-12-01 · Eğik fotoğraflar için Commons "ortam" taraması
+- **Karar:** `collect_commons.py --profile ortam` ile dükkân, çarşı, müzayede ve müze iç mekânı
+  kategorileri (`Carpet shops in Turkey`, `Arasta Bazaar`, `Kayseri carpets auction`, `Rug and carpet shops`,
+  `Yörük`…) ve terimleri ("kilim interior", "Grand Bazaar carpet shop"…) tarandı. Bu profilde aramadan gelen
+  dosyada "kilim" ya da "halı/carpet" kelimesinin açıklamada geçmesi yeterli sayılır. İlk taramadaki
+  dosyalar atlanır, sonuçlar `candidates_commons_ortam.csv` dosyasına yazılır.
+- **Neden:** İlk seçimde oblique sayısı 12'de kaldı (hedef ≈20). Dükkân ve iç mekân fotoğrafları gerçek
+  ortamda, açılı çekildiği için eğik örnek kaynağıdır ve satıcı fotoğraflarının aksine yayımlanabilir.
+- **Sonuç:** 264 yeni dosya (121 aday, 76 belirsiz, 67 ele). `Yörük` kategorisindeki adaylar büyük ölçüde
+  insan fotoğrafıdır (gelinlik, çocuklar). Konu dışı oldukları ve kişisel görüntü içerdikleri için
+  indirme önerisine alınmadı.
+- **Kısıt:** Dükkân fotoğraflarında kilimin yöresi belgelenmez. Bu görseller yalnızca perspektif
+  düzeltmenin gerçek fotoğraflarda görsel değerlendirmesi için kullanılır, `bolge` en fazla
+  `Anadolu-genel` olur. Motif ve yöre analizine girmez.
+- Arama sunucusunun "cirrussearch-too-busy-error" yanıtı da geçici hata sayılıp yeniden denenir.

@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.config import CANDIDATES_DIR, DatasetConfig, user_agent  # noqa: E402
-from src.io_utils import write_csv_rows  # noqa: E402
+from src.io_utils import read_csv_rows, write_csv_rows  # noqa: E402
 from src.text_utils import fold  # noqa: E402
 
 API_URL = "https://commons.wikimedia.org/w/api.php"
@@ -58,6 +58,28 @@ SEARCH_TERMS = [
     "Malatya kilim", "Şarkışla kilim", "Hotamış kilim", "Bergama kilim",
     "Turkish kilim", "Anatolian kilim",
 ]
+
+# "ortam" profili: eğik/gerçek ortam fotoğrafları için dükkân, çarşı, müze iç mekânı (K-012)
+ORTAM_CATEGORY_SEEDS = [
+    ("Category:Carpet shops in Turkey", 1),
+    ("Category:Carpet shops in Istanbul", 0),
+    ("Category:Rug and carpet shops", 0),
+    ("Category:Carpet shops", 0),
+    ("Category:Arasta Bazaar", 0),
+    ("Category:Kayseri carpets auction", 0),
+    ("Category:Yörük", 0),
+]
+ORTAM_SEARCH_TERMS = [
+    "kilim interior", "museum interior kilim", "kilim floor", "kilim hanging", "kilim shop",
+    "carpet shop Göreme", "carpet shop Cappadocia", "Grand Bazaar carpet shop", "Kapalıçarşı halı",
+    "kilim seller", "ethnography museum kilim", "traditional house interior kilim",
+    "Safranbolu house interior", "nomad tent kilim",
+]
+PROFILES = {
+    "temel": {"seeds": CATEGORY_SEEDS, "terms": SEARCH_TERMS, "suffix": "", "relaxed": False},
+    "ortam": {"seeds": ORTAM_CATEGORY_SEEDS, "terms": ORTAM_SEARCH_TERMS, "suffix": "_ortam",
+              "relaxed": True},
+}
 
 EXTMETA_FIELDS = [
     "ObjectName", "ImageDescription", "Artist", "Credit", "LicenseShortName",
@@ -149,7 +171,7 @@ class CommonsClient:
                 continue
             if "error" in data:
                 code = data["error"].get("code", "")
-                if code in ("maxlag", "ratelimited"):
+                if code in ("maxlag", "ratelimited", "cirrussearch-too-busy-error"):
                     self._backoff(attempt, f"API: {code}", resp.headers.get("Retry-After"))
                     continue
                 raise RuntimeError(f"API hatası: {data['error']}")
@@ -249,8 +271,13 @@ def matches(regex: re.Pattern, text: str) -> list[str]:
     return sorted({m.group(1) for m in regex.finditer(text)})
 
 
-def classify(row: dict, sources: list[str]) -> tuple[str, str]:
-    """(on_durum, neden). Kurallar: docs/kararlar.md K-005."""
+def classify(row: dict, sources: list[str], relaxed: bool = False) -> tuple[str, str]:
+    """(on_durum, neden). Kurallar: docs/kararlar.md K-005.
+
+    `relaxed` ("ortam" profili): yalnızca aramadan gelen dosyada "kilim" ya da "halı/carpet"
+    kelimesinin açıklamada geçmesi de yeterlidir. Dükkân/iç mekân fotoğraflarının başlığında
+    çoğunlukla "kilim" geçmez (K-012).
+    """
     notes = []
     head = fold(" ".join([row["dosya_adi"], row["nesne_adi"], row["kategoriler"]]))
     if CARPET_RE.search(head) and not KILIM_RE.search(fold(row["dosya_adi"] + " " + row["nesne_adi"])):
@@ -264,7 +291,12 @@ def classify(row: dict, sources: list[str]) -> tuple[str, str]:
         return "ele", f"raster değil ({row['mime'] or 'bilgi yok'})"
     if row["kisa_kenar"] < DatasetConfig().min_short_edge:
         return "ele", f"kısa kenar {row['kisa_kenar']} px < {DatasetConfig().min_short_edge}"
-    if all(s.startswith("ara:") for s in sources) and not KILIM_RE.search(head):
+    if relaxed:
+        full = head + " " + fold(row["aciklama"])
+        if all(s.startswith("ara:") for s in sources) and not (KILIM_RE.search(full)
+                                                                or CARPET_RE.search(full)):
+            return "ele", "yalnızca aramadan geldi; kilim/halı geçmiyor"
+    elif all(s.startswith("ara:") for s in sources) and not KILIM_RE.search(head):
         return "ele", "yalnızca aramadan geldi; başlık/kategoride kilim geçmiyor"
     if row["karisik_koken_isareti"]:
         return "belirsiz", "; ".join(notes)
@@ -273,7 +305,7 @@ def classify(row: dict, sources: list[str]) -> tuple[str, str]:
     return "aday", "; ".join(notes)
 
 
-def build_row(page: dict, sources: list[str], today: str) -> dict:
+def build_row(page: dict, sources: list[str], today: str, relaxed: bool = False) -> dict:
     info = (page.get("imageinfo") or [{}])[0]
     meta = info.get("extmetadata", {})
 
@@ -313,7 +345,7 @@ def build_row(page: dict, sources: list[str], today: str) -> dict:
     if "imageinfo" not in page:
         row["on_durum"], row["on_durum_nedeni"] = "ele", "imageinfo yok (silinmiş/eksik dosya)"
     else:
-        row["on_durum"], row["on_durum_nedeni"] = classify(row, sources)
+        row["on_durum"], row["on_durum_nedeni"] = classify(row, sources, relaxed)
     return row
 
 
@@ -415,13 +447,22 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--delay", type=float, default=DatasetConfig().request_delay_s,
                    help="İstekler arası bekleme (sn)")
     p.add_argument("--out-dir", type=Path, default=CANDIDATES_DIR)
+    p.add_argument("--profile", choices=list(PROFILES), default="temel",
+                   help="temel: kilim kategorileri; ortam: dükkân/çarşı/iç mekân (eğik fotoğraflar)")
     args = p.parse_args(argv)
 
     cfg = DatasetConfig()
+    prof = PROFILES[args.profile]
     client = CommonsClient(cfg, args.delay, args.max_requests)
-    print(f"User-Agent: {client.session.headers['User-Agent']}")
-    seeds = [(CATEGORY_SEEDS[0][0], 0)] if args.dry_run else CATEGORY_SEEDS
-    terms = SEARCH_TERMS[:1] if args.dry_run else SEARCH_TERMS
+    print(f"User-Agent: {client.session.headers['User-Agent']} · profil: {args.profile}")
+    seeds = [(prof["seeds"][0][0], 0)] if args.dry_run else prof["seeds"]
+    terms = prof["terms"][:1] if args.dry_run else prof["terms"]
+    # Diğer profillerde zaten listelenmiş dosyaları tekrar etme
+    known: set[int] = set()
+    for other in PROFILES.values():
+        other_csv = args.out_dir / f"candidates_commons{other['suffix']}.csv"
+        if other is not prof and other_csv.exists():
+            known |= {int(r["pageid"]) for r in read_csv_rows(other_csv)}
     found: dict[int, dict] = {}
     pages: dict[int, dict] = {}
     try:
@@ -430,6 +471,11 @@ def main(argv: list[str] | None = None) -> int:
             walk_category(client, title, depth, found, visited)
         for term in terms:
             search_files(client, term, min(args.search_limit, 50), found)
+        skipped = [pid for pid in found if pid in known]
+        for pid in skipped:
+            del found[pid]
+        if skipped:
+            print(f"- önceki taramada zaten olan {len(skipped)} dosya atlandı")
         ids = list(found)[:10] if args.dry_run else list(found)
         pages = fetch_imageinfo(client, ids)
     except RequestBudgetExceeded:
@@ -437,7 +483,8 @@ def main(argv: list[str] | None = None) -> int:
               file=sys.stderr)
 
     today = date.today().isoformat()
-    rows = [build_row(pages[pid], found[pid]["sources"], today) for pid in found if pid in pages]
+    rows = [build_row(pages[pid], found[pid]["sources"], today, prof["relaxed"])
+            for pid in found if pid in pages]
     rows.sort(key=lambda r: (STATUS_ORDER.index(r["on_durum"]), -r["kisa_kenar"]))
 
     if args.dry_run:
@@ -450,8 +497,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = args.out_dir / "candidates_commons.csv"
-    html_path = args.out_dir / "onizleme_commons.html"
+    csv_path = args.out_dir / f"candidates_commons{prof['suffix']}.csv"
+    html_path = args.out_dir / f"onizleme_commons{prof['suffix']}.html"
     write_csv_rows(csv_path, rows, COLUMNS)
     write_preview(html_path, rows)
     print_summary(rows, client.request_count)
