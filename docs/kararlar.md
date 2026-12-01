@@ -102,3 +102,16 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
 - **Kısıt:** Yöre bilgisi fotoğraf düzeyinde girilir. Aynı fotoğraftaki kilimler farklı yörelerden
   olabilir, gerekirse metadata'da tek tek düzeltilir. Yayımlamada kırpıntılar uyarlama sayılır,
   bu yüzden atıfta "kırpıldı" notu verilir (CC BY-SA).
+
+### K-011 · 2026-12-01 · Ön işaretleri Claude önerdi, nihai kararı kullanıcı verir
+- **Karar:** 198 Commons görselinin hepsine Claude baktı (12'li küçük resim tabakaları, kararsız kalınan
+  22 görsel için büyük boyut). Her görsele frontal/oblique/ele önerisi, güven düzeyi (yüksek/orta/düşük),
+  gerekçe ve gerekiyorsa aynı-kilim kodu verildi (`candidates/oneriler_claude.csv`). Öneriler seçim
+  sayfasında ön işaret olarak gelir. Kullanıcı her birini onaylar ya da değiştirir. Dışa aktarılan
+  seçimde her kararın kaynağı (`kaynak`: claude/user) ve özgün öneri (`oneri`) saklanır.
+- **Neden:** 198 görseli elle tek tek işaretlemek zaman alıyor. Öneriler işi hızlandırıyor, insan
+  kontrolü kaliteyi koruyor. Raporda "önerilerin yüzde kaçı kullanıcı tarafından değiştirildi"
+  bilgisi verilebilir.
+- **Öneri özeti:** 45 frontal, 12 oblique, 141 ele. Elenenlerin çoğu düğümlü halı (Antalya serisi), detay
+  çekimi (Darphane serisi), vitrinde katlı/serili parça (Kars serisi) ya da ucu kadraj dışında kalan
+  uzun kilim. Oblique sayısı hedefin (≈20) altında. Açık, elle toplanacak satıcı fotoğraflarıyla kapanacak.

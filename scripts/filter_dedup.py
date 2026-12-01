@@ -181,9 +181,16 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def write_selection_page(path: Path, rows: list[dict]) -> None:
-    """Elle seçim sayfası: frontal/oblique/ele işaretleme, yöre ve aynı-kilim kodu, CSV dışa aktarım."""
+    """Elle seçim sayfası: frontal/oblique/ele işaretleme, yöre ve aynı-kilim kodu, CSV dışa aktarım.
+
+    `candidates/oneriler_claude.csv` varsa her görsel için öneri gösterilir ve henüz karar
+    verilmemiş görsellerde ön işaret olarak kullanılır. Kullanıcının kararı her zaman önceliklidir.
+    """
+    sug_path = path.parent / "oneriler_claude.csv"
+    sugs = {r["pageid"]: r for r in read_csv_rows(sug_path)} if sug_path.exists() else {}
     items = []
     for r in rows:
+        sug = sugs.get(r["pageid"], {})
         guess = r.get("bolge_onerisi", "")
         items.append({
             "id": r["pageid"], "file": r["dosya"], "title": r["dosya_adi"], "url": r["sayfa_url"],
@@ -193,6 +200,8 @@ def write_selection_page(path: Path, rows: list[dict]) -> None:
             "region": "" if guess.endswith("?") else guess,
             "regionHint": guess if guess.endswith("?") else "",
             "thumb": f"thumbs/{Path(r['dosya']).stem}.jpg", "raw": f"../raw/{r['dosya']}",
+            "sug": sug.get("oneri", ""), "conf": sug.get("guven", ""),
+            "sugWhy": sug.get("neden", ""), "sugKilim": sug.get("kilim_no", ""),
         })
     data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
     page = SELECTION_TEMPLATE.replace("__DATA__", data)
@@ -231,6 +240,8 @@ h2 { font-size:14px; margin:20px 0 8px; color:var(--muted); font-weight:600; }
 .title { word-break:break-word; } .title a { color:inherit; }
 .meta, .hint { color:var(--muted); font-size:12px; }
 .auto { font-size:12px; padding:1px 6px; border-radius:4px; background:var(--el); color:#fff; }
+.sug { font-size:12px; color:var(--muted); } .sug b { color:var(--fg); }
+.sug.diff { color:#b7791f; } .sug .ok { color:var(--fr); font-weight:700; }
 .seg { display:flex; } .seg label { flex:1; text-align:center; padding:4px 0; border:1px solid var(--line);
   cursor:pointer; font-size:13px; } .seg label:first-child { border-radius:6px 0 0 6px; }
 .seg label:last-child { border-radius:0 6px 6px 0; } .seg input { display:none; }
@@ -250,6 +261,9 @@ h2 { font-size:14px; margin:20px 0 8px; color:var(--muted); font-weight:600; }
     <option value="frontal">Frontal</option><option value="oblique">Oblique</option>
     <option value="coklu">Çoklu</option>
     <option value="ele">Ele</option><option value="auto">Otomatik elenenler</option>
+    <option value="unchecked">Kontrol edilmemiş öneriler</option>
+    <option value="lowconf">Önerisi orta/düşük güvenli</option>
+    <option value="diff">Öneriden farklı karar</option>
   </select>
   <button class="primary" id="export">CSV indir</button>
 </header>
@@ -261,6 +275,9 @@ kullanılabilir durumdaysa <b>çoklu</b> işaretle. Bu kilimler sonra tek tek k�
 <p><b>Aynı kilim</b> kutusu: Aynı kilimin birden çok fotoğrafı varsa hepsine aynı kodu yaz (ör. K1).
 Değerlendirmede bunlar tek kilim sayılır. <b>Yöre</b> kaynak metninden önerildi. "?" ipuçları büyük
 olasılıkla müzenin bulunduğu şehirdir. Emin değilsen <i>Anadolu-genel</i> ya da <i>belirsiz</i> yaz.</p>
+<p><b>Öneriler:</b> Claude 198 görsele baktı ve ön işaret koydu. Her kartta öneri, güven ve gerekçe yazar.
+Öneriye katılıyorsan <b>Enter</b> ile onayla, katılmıyorsan tuşla değiştir. Önce
+<i>Önerisi orta/düşük güvenli</i> filtresine bakmanı öneririm. Onaylanan kartlarda ✓ görünür.</p>
 <p><b>Klavye:</b> kart seçiliyken <b>f</b> frontal · <b>o</b> oblique · <b>m</b> çoklu · <b>e</b> ele · <b>j/k</b> sonraki/önceki ·
 görsele tıkla = tam boy. Seçimler bu tarayıcıda kendiliğinden saklanır. Bitince <b>CSV indir</b>
 ile <code>secim_commons.csv</code> dosyasını al.</p>
@@ -268,15 +285,22 @@ ile <code>secim_commons.csv</code> dosyasını al.</p>
 <main id="main"></main>
 <script>
 const ITEMS = __DATA__;
-const KEY = "secim_commons_v1";
-let state = {};
+const KEY = "secim_commons_v2", OLD_KEY = "secim_commons_v1";
+let state = {}, old = {};
 try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+try { old = JSON.parse(localStorage.getItem(OLD_KEY) || "{}"); } catch (e) { old = {}; }
 for (const it of ITEMS) {
-  const s = state[it.id] || (state[it.id] = {});
-  if (s.karar === undefined) s.karar = it.auto.startsWith("ele") ? "ele" : "";
-  if (s.bolge === undefined) s.bolge = it.region;
-  if (s.kilim_no === undefined) s.kilim_no = "";
-  if (s.not === undefined) s.not = "";
+  if (state[it.id]) continue;
+  // Önceki sürümde kullanıcının kendi verdiği karar (otomatik "ele" ön değeri hariç) korunur.
+  const o = old[it.id] || {};
+  const userSet = !!o.karar && !(it.auto.startsWith("ele") && o.karar === "ele");
+  state[it.id] = {
+    karar: userSet ? o.karar : (it.sug || (it.auto.startsWith("ele") ? "ele" : "")),
+    bolge: o.bolge !== undefined ? o.bolge : it.region,
+    kilim_no: o.kilim_no || it.sugKilim || "",
+    not: o.not || "",
+    src: userSet ? "user" : (it.sug ? "claude" : ""),
+  };
 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -297,6 +321,7 @@ for (const it of ITEMS) {
       ${auto ? `<div class="meta">${auto}</div>` : ""}
       ${it.notes ? `<div class="hint">${esc(it.notes)}</div>` : ""}
       ${it.similar ? `<div class="hint">benzer olabilir: ${esc(it.similar)}</div>` : ""}
+      ${it.sug ? `<div class="sug">Öneri: <b>${esc(it.sug)}</b> · güven ${esc(it.conf)} — ${esc(it.sugWhy)} <span class="ok"></span></div>` : ""}
       <div class="seg">${[["frontal","frontal"],["oblique","oblique"],["coklu","çoklu"],["ele","ele"]].map(([v, t]) =>
         `<label><input type="radio" name="k${esc(it.id)}" value="${v}"><span>${t}</span></label>`).join("")}</div>
       <div class="row"><input data-f="bolge" placeholder="${esc(it.regionHint || "yöre")}" title="Yöre">
@@ -312,14 +337,23 @@ function paint(card) {
   if (s.karar) card.classList.add("k-" + s.karar);
   card.querySelectorAll("input[type=radio]").forEach(r => r.checked = r.value === s.karar);
   card.querySelectorAll("input[data-f]").forEach(i => { if (document.activeElement !== i) i.value = s[i.dataset.f]; });
+  const it = ITEMS.find(x => x.id === card.dataset.id), sug = card.querySelector(".sug");
+  if (sug) {
+    sug.classList.toggle("diff", s.karar !== it.sug);
+    sug.querySelector(".ok").textContent = s.src === "user" ? (s.karar === it.sug ? "✓ onaylandı" : "✓ değiştirildi") : "";
+  }
 }
 function counts() {
   const c = {frontal:0, oblique:0, coklu:0, ele:0, "":0};
   for (const it of ITEMS) c[state[it.id].karar]++;
+  const unchecked = ITEMS.filter(it => state[it.id].src === "claude").length;
   document.getElementById("counts").textContent =
-    `frontal ${c.frontal} · oblique ${c.oblique} · çoklu ${c.coklu} · ele ${c.ele} · işaretsiz ${c[""]}`;
+    `frontal ${c.frontal} · oblique ${c.oblique} · çoklu ${c.coklu} · ele ${c.ele} · işaretsiz ${c[""]} · kontrol edilmemiş ${unchecked}`;
 }
-function setKarar(card, v) { state[card.dataset.id].karar = v; paint(card); counts(); save(); applyFilter(); }
+function setKarar(card, v) {
+  Object.assign(state[card.dataset.id], {karar: v, src: "user"});
+  paint(card); counts(); save(); applyFilter();
+}
 let active = 0;
 function activate(i) {
   cards[active]?.classList.remove("active");
@@ -338,6 +372,7 @@ document.addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.metaKey || e.ctrlKey) return;
   const map = {f:"frontal", o:"oblique", m:"coklu", "ç":"coklu", e:"ele"};
   if (map[e.key]) { setKarar(cards[active], map[e.key]); nextVisible(1); }
+  else if (e.key === "Enter") { setKarar(cards[active], state[cards[active].dataset.id].karar); nextVisible(1); }
   else if (e.key === "j" || e.key === "ArrowRight") nextVisible(1);
   else if (e.key === "k" || e.key === "ArrowLeft") nextVisible(-1);
 });
@@ -350,7 +385,11 @@ function applyFilter() {
   const f = filterEl.value;
   cards.forEach(card => {
     const it = ITEMS.find(x => x.id === card.dataset.id), k = state[it.id].karar;
-    const show = f === "all" || (f === "none" && !k) || (f === "auto" && it.auto !== "gec") || f === k;
+    const s = state[it.id];
+    const show = f === "all" || (f === "none" && !k) || (f === "auto" && it.auto !== "gec") || f === k
+      || (f === "unchecked" && s.src === "claude")
+      || (f === "lowconf" && (it.conf === "orta" || it.conf === "dusuk"))
+      || (f === "diff" && it.sug && k !== it.sug);
     card.style.display = show ? "" : "none";
   });
   document.querySelectorAll(".grid").forEach(g => {
@@ -360,10 +399,11 @@ function applyFilter() {
 }
 filterEl.addEventListener("change", applyFilter);
 document.getElementById("export").addEventListener("click", () => {
-  const cols = ["pageid", "karar", "bolge", "kilim_no", "not"];
+  const cols = ["pageid", "karar", "bolge", "kilim_no", "not", "kaynak", "oneri"];
   const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const lines = [cols.join(",")].concat(ITEMS.map(it => {
-    const s = state[it.id]; return [it.id, s.karar, s.bolge, s.kilim_no, s.not].map(q).join(",");
+    const s = state[it.id];
+    return [it.id, s.karar, s.bolge, s.kilim_no, s.not, s.src, it.sug].map(q).join(",");
   }));
   const blob = new Blob(["﻿" + lines.join("\n") + "\n"], {type: "text/csv;charset=utf-8"});
   const a = document.createElement("a");
