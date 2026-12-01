@@ -25,9 +25,10 @@ KNOWLEDGE_BASE_PATH = DATA_DIR / "bilgi_tabani.json"
 OUTPUTS_DIR = ROOT / "outputs"
 DOCS_DIR = ROOT / "docs"
 
+# `kilim_grubu`: aynı kilimin farklı fotoğrafları aynı kodu taşır (docs/kararlar.md K-008).
 METADATA_COLUMNS = [
     "id", "dosya", "kaynak_url", "lisans", "erisim_tarihi",
-    "bolge", "tur", "cozunurluk", "guvenilirlik", "not",
+    "bolge", "tur", "cozunurluk", "guvenilirlik", "not", "kilim_grubu",
 ]
 
 # Tekrarlanabilirlik için tek global tohum; görsel başına tohumlar bundan türetilir.

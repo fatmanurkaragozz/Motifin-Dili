@@ -57,3 +57,34 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
 - **Karar:** Generic `User-Agent` (kişisel bilgi yok; `COLLECTOR_CONTACT` ortam değişkeniyle
   iletişim eklenebilir), istekler arası 2 sn, `maxlag=5`, 429/503/boş yanıtta üstel geri çekilme.
 - **Neden:** Planlama sırasında Commons arama API'si art arda 4-5 istekten sonra boş yanıt döndü.
+
+### K-007 · 2026-12-01 · Commons'tan standart küçük resim (1920 px) indirilir
+- **Karar:** `raw/` klasörüne Commons'un standart küçük resim genişliği (1920 px) iner. Bu genişlikte kısa
+  kenarı 800 px'in altına düşen çok yatay kilimler 3840 px olarak, orijinali daha dar olanlar olduğu
+  gibi indirilir. Her dosyanın varyantı `candidates/downloads_commons.csv` ve `metadata.csv`'nin
+  `not` alanında yazar. Yasak gelmeden önce inen ilk 6 dosya orijinaldir.
+- **Neden:** Wikimedia, orijinallerin toplu indirilmesini 6 dosyadan sonra HTTP 429 ve 10 dakikalık
+  yasakla durdurdu. Hata sayfası açıkça standart küçük resim boyutlarının kullanılmasını istiyor
+  (https://www.mediawiki.org/wiki/Common_thumbnail_sizes). İşlem hattı zaten uzun kenarı 2000 px'e
+  indirdiği için (K-002) 1920 px genişlik yöntemsel bir kayıp getirmez. Toplam indirme 1,6 GB'tan
+  yaklaşık 300 MB'a düşer.
+- **Kısıt (raporda belirtilecek):** Çok ince dokuma dokusu düşük çözünürlükte örtüşmeye (aliasing)
+  uğrayabilir. FFT analizinde bu göz önünde tutulacak.
+- **Alternatif:** noc@wikimedia.org ile görüşüp orijinal indirme izni almak. 2 haftalık takvime sığmaz.
+
+### K-008 · 2026-12-01 · `metadata.csv`'ye `kilim_grubu` sütunu eklendi
+- **Karar:** Spec'teki 10 sütuna ek olarak `kilim_grubu` sütunu tutulur. Aynı kilimin farklı
+  fotoğrafları aynı kodu taşır. Varsayılan değer görselin kendi id'sidir.
+- **Neden:** Commons adaylarının 136'sı 26 çekim serisinden geliyor (ör. aynı sergiden 40 fotoğraf).
+  Aynı kilim hem eğitimde hem testte olursa motif tanıma ve perspektif sonuçları olduğundan iyi
+  görünür. Gruplanmış çapraz doğrulama ve sentetik set bölmesi bu sütunla yapılır. `imagehash`
+  yalnızca neredeyse aynı kareleri yakalar, farklı açılardan çekilmiş aynı kilimi yakalamaz.
+
+### K-009 · 2026-12-01 · Güvenilirlik ve yöre önerisi kuralları
+- **Karar:** Başlıkta, açıklamada ya da kategoride müze, sergi, koleksiyon veya Vakıf Eserleri geçiyorsa
+  `guvenilirlik=yuksek`, aksi halde `dusuk` önerilir. Yöre önerisi yalnızca "from X", "regione di X"
+  ve "X kilim(i)" gibi köken bildiren kalıplardan otomatik doldurulur. Metinde yalnızca şehir adı
+  geçiyorsa (çoğunlukla müzenin bulunduğu yer, ör. "Konya … Müzesi") öneri "?" ile gösterilir ve
+  otomatik doldurulmaz. Nihai karar elle verilir.
+- **Neden:** Spec'e göre köken bilgisi müze/arşiv kaydından geliyorsa yüksek, satıcıdan geliyorsa
+  düşük güvenilirliktedir. Müzenin bulunduğu şehir kilimin yöresi değildir.

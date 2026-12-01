@@ -21,7 +21,6 @@ import html
 import re
 import sys
 import time
-import unicodedata
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -33,6 +32,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.config import CANDIDATES_DIR, DatasetConfig, user_agent  # noqa: E402
 from src.io_utils import write_csv_rows  # noqa: E402
+from src.text_utils import fold  # noqa: E402
 
 API_URL = "https://commons.wikimedia.org/w/api.php"
 
@@ -97,9 +97,6 @@ KILIM_PATTERNS = [r"kilim\w*", r"kelim\w*", r"flat[- ]?weave\w*", r"duz dokuma",
 CARPET_PATTERNS = [r"carpet\w*", r"rugs?", r"tappet\w*", r"teppich\w*", r"tapis", r"hali"]
 FREE_LICENSE = re.compile(
     r"^(cc0|cc[ -]by|public domain|pd\b|pd-|gfdl|fal\b|free art|attribution)", re.IGNORECASE)
-
-_TR_FOLD = str.maketrans("ıİşŞğĞüÜöÖçÇâÂîÎûÛ", "iIsSgGuUoOcCaAiIuU")
-
 
 def _compile(patterns: list[str]) -> re.Pattern:
     return re.compile(r"\b(" + "|".join(patterns) + r")\b")
@@ -243,12 +240,6 @@ def fetch_imageinfo(client: CommonsClient, pageids: list[int]) -> dict[int, dict
 
 
 # --- Satır oluşturma ve ön etiketleme -------------------------------------------------
-def fold(text: str) -> str:
-    """Türkçe karakterleri ASCII'ye katlayıp küçük harfe çevirir (eşleştirme için)."""
-    text = unicodedata.normalize("NFKD", text.translate(_TR_FOLD))
-    return "".join(c for c in text if not unicodedata.combining(c)).lower()
-
-
 def clean_html(value) -> str:
     text = re.sub(r"<[^>]+>", " ", str(value or ""))
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
