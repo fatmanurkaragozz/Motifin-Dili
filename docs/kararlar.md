@@ -43,7 +43,15 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   - `aday`: Geri kalanlar.
 - **Neden:** Spec'teki seçme kriterleri (köken, çözünürlük) otomatik kontrol edilebilen kısımlarıyla
   uygulanır. Dört köşenin görünmesi ve filigran olmaması gibi kriterler elle kontrol edilir.
-- `paylasilabilir`: CC0, PD, CC BY, CC BY-SA, GFDL ve FAL → `evet`. Diğerleri → `belirsiz`.
+- `paylasilabilir`: CC0, PD, CC BY, CC BY-SA, GFDL ve FAL → `evet`. Diğerleri (ör. Flickr'ın
+  "No restrictions" etiketi) temkinli olarak → `belirsiz`.
+- **Türkmen istisnası:** "Türkmen" Anadolu'da yerel dokuyucu grup adı olarak da geçer
+  (ör. Aksaray kilimi açıklaması). Bu yüzden tek başına karışık köken sayılmaz, yalnızca
+  "Turkmenistan" sayılır.
+- **Arama terimi kanıt değildir:** Bir dosyanın "Konya kilim" aramasında çıkması onu Konya kilimi
+  yapmaz. Köken işareti yalnızca dosyanın kendi başlık, açıklama ve kategorilerinden ve
+  `Turkish kilims` kategori ağacına üyelikten çıkarılır. Yalnızca aramadan gelip başlığında veya
+  kategorisinde "kilim" geçmeyen dosyalar `ele` olur.
 
 ### K-006 · 2026-12-01 · HTTP istek kuralları
 - **Karar:** Generic `User-Agent` (kişisel bilgi yok; `COLLECTOR_CONTACT` ortam değişkeniyle
