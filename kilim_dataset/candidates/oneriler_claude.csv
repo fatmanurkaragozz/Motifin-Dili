@@ -3,18 +3,18 @@
 002,146146571,ele,yuksek,,"vitrin: katlı/serili kilimler, gramofon önünde"
 003,146146569,ele,yuksek,,"katlı (dikey+yatay iki düzlem), çalgı deseni kapatıyor"
 004,146146570,ele,yuksek,,"katlı, akordeon önünde"
-005,76959245,ele,yuksek,,"detay çekimi, köşeler yok"
+005,76959245,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 006,168284942,frontal,orta,S1,tam kilim; yan kenarlar hafif bombeli
 007,168284428,ele,orta,S1,006 ile neredeyse aynı kare
-008,168284430,ele,orta,,üst/alt kenar kadraj dışında görünüyor
-009,168284434,ele,yuksek,,"kadrajı dolduruyor, kenarlar kesik"
+008,168284430,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+009,168284434,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 010,168284480,frontal,dusuk,,"tam kilim gibi ama alt kenar kadraja çok yakın, kontrol et"
-011,168285564,ele,yuksek,,"kadrajı dolduruyor, kenarlar kesik"
+011,168285564,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 012,168285555,frontal,yuksek,,"tam kilim, beyaz zemin"
-013,168284481,ele,yuksek,,detay çekimi (014'ün kilimi)
+013,168284481,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 014,168285553,frontal,yuksek,,tam kilim
-015,168284476,ele,orta,,kenarlar kesik görünüyor
-016,168284486,ele,yuksek,,"şerit detay, kenarlar kesik"
+015,168284476,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+016,168284486,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 017,168284488,frontal,yuksek,S2,tam kilim
 018,168285577,ele,orta,S2,"017 ile aynı kilim, neredeyse aynı kare"
 019,168286536,frontal,yuksek,,"tam kilim, saçaklı"
@@ -26,16 +26,16 @@
 025,168284943,frontal,yuksek,,tam kilim (yıpranmış)
 026,168285593,frontal,yuksek,,tam kilim
 027,168285603,frontal,orta,S3,"tam kilim; 020 ile aynı kilim olabilir, kontrol et"
-028,168286533,ele,yuksek,,detay çekimi
+028,168286533,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 029,168286534,frontal,yuksek,,"tam kilim, saçaklı"
 030,168285594,frontal,orta,,"tam parça (sumak), yatay"
-031,168284938,ele,yuksek,,"kadrajı dolduruyor, kenarlar kesik"
+031,168284938,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 032,168284949,frontal,yuksek,,tam kilim
 033,168284954,frontal,yuksek,,tam kilim
 034,168284963,frontal,yuksek,,tam kilim
-035,168285600,ele,orta,,kenarlar kesik görünüyor
+035,168285600,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
 036,168285601,oblique,dusuk,,"camlı vitrinde yerde, eğik; yansıma var, alt köşeleri kontrol et"
-037,168285806,ele,yuksek,,"şerit, kenarlar kesik"
+037,168285806,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 038,128980023,ele,yuksek,,düğümlü halı detayı
 039,128980021,ele,yuksek,,"halı, otomatik kopya"
 040,128980027,ele,yuksek,,düğümlü halı
@@ -74,62 +74,62 @@
 073,184748547,frontal,yuksek,,"tam kilim, duvarda"
 074,2336629,oblique,yuksek,,"eğik çekim, yamuk görünüm, dört köşe görünür"
 075,56546300,ele,yuksek,,sokak manzarası
-076,94730899,ele,yuksek,,detay çekimi
-077,185433798,ele,yuksek,,detay çekimi
-078,185433801,ele,yuksek,,detay çekimi
+076,94730899,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+077,185433798,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+078,185433801,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 079,185433803,oblique,orta,,"panoda uzun kilim, iki ucu da görünür; sol uç kadraja çok yakın"
-080,185433805,ele,orta,,yan kenarlar kesik
+080,185433805,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
 081,185433806,frontal,orta,,"tam kilim, panoda; hafif perspektif"
-082,185434112,ele,yuksek,,detay çekimi
-083,185434120,ele,yuksek,,detay çekimi
-084,185434113,ele,yuksek,,iki ucu da kadraj dışında
-085,185434124,ele,orta,,sağ ucu kadraj kenarında
-086,185433088,ele,yuksek,,detay çekimi
-087,185433089,ele,yuksek,,detay çekimi
-088,185433090,ele,yuksek,,detay çekimi
-089,185433095,ele,orta,,sağ ucu kadraj dışında
-090,185433096,ele,yuksek,,"parça, kadrajı dolduruyor"
-091,185433097,ele,yuksek,,"düzensiz kenarlı parça, köşe yok"
+082,185434112,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+083,185434120,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+084,185434113,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+085,185434124,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+086,185433088,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+087,185433089,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+088,185433090,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+089,185433095,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+090,185433096,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+091,185433097,kismi,orta,,"kısmi: düzensiz kenarlı parça, belirgin köşe yok"
 092,185433103,ele,orta,,kavisli sergileme yüzeyi (tek düzlem değil)
-093,185433105,ele,orta,,"eksik parçalı, sağ ucu kesik"
-094,185433203,ele,yuksek,,detay çekimi
-095,185433204,ele,yuksek,,sağ ucu kadraj dışında
-096,185433205,ele,yuksek,,detay çekimi
+093,185433105,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+094,185433203,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+095,185433204,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+096,185433205,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 097,185433215,oblique,yuksek,,"panoda uzun kilim, iki ucu görünür, belirgin perspektif"
-098,185433216,ele,yuksek,,detay çekimi
-099,185433221,ele,orta,,yan kenarlar kesik
-100,185433225,ele,yuksek,,detay çekimi
-101,185433226,ele,yuksek,,detay çekimi
-102,185433227,ele,yuksek,,detay çekimi
-103,185433229,ele,orta,,sol ucu kadraj dışında
-104,185433293,ele,orta,,iki ucu da kadraj kenarında
-105,185433294,ele,yuksek,,detay çekimi
-106,185433295,ele,yuksek,,detay çekimi
-107,185433296,ele,yuksek,,detay çekimi
-108,185433298,ele,orta,,sağ ucu kadraj kenarında
-109,185433299,ele,yuksek,,detay çekimi
-110,185433306,ele,yuksek,,detay çekimi
-111,185433307,ele,yuksek,,detay çekimi
-112,185433308,ele,orta,,"düzensiz uçlu parça, belirgin köşe yok"
-113,185433311,ele,yuksek,,detay çekimi
-114,185433416,ele,yuksek,,detay çekimi
-115,185433417,ele,orta,,iki ucu da kadraj kenarında
-116,185433418,ele,yuksek,,iki ucu da kadraj dışında
-117,185433421,ele,yuksek,,kadrajı dolduruyor
-118,185433422,ele,orta,,düzensiz uçlu parça
-119,185433423,ele,yuksek,,detay çekimi
-120,185433424,ele,yuksek,,detay çekimi
+098,185433216,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+099,185433221,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+100,185433225,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+101,185433226,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+102,185433227,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+103,185433229,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+104,185433293,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+105,185433294,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+106,185433295,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+107,185433296,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+108,185433298,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+109,185433299,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+110,185433306,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+111,185433307,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+112,185433308,kismi,orta,,"kısmi: düzensiz kenarlı parça, belirgin köşe yok"
+113,185433311,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+114,185433416,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+115,185433417,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+116,185433418,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+117,185433421,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+118,185433422,kismi,orta,,"kısmi: düzensiz kenarlı parça, belirgin köşe yok"
+119,185433423,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+120,185433424,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 121,185433425,oblique,orta,,"panoda, iki ucu görünür; üst kenar yıpranmış"
-122,185433426,ele,yuksek,,detay çekimi
-123,185433431,ele,orta,,yan kenarlar kadraj kenarında
-124,185433433,ele,yuksek,,detay çekimi
-125,185433434,ele,orta,,"iki ucu da kadraj kenarında, eksik parçalı"
-126,185434130,ele,yuksek,,detay çekimi
-127,185434133,ele,orta,,"kadrajı dolduruyor, köşeler kenara değiyor"
+122,185433426,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+123,185433431,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+124,185433433,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+125,185433434,kismi,orta,,kısmi (bazı kenarlar görünür): uçlar/köşeler kadraj dışında
+126,185434130,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
+127,185434133,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 128,185433790,ele,yuksek,,tülü (uzun tüylü dokuma) detayı
 129,185433791,ele,yuksek,,çadır sahnesi
 130,185433795,ele,yuksek,,çadır sahnesi
-131,185434121,ele,yuksek,,detay çekimi
+131,185434121,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 132,52999662,ele,yuksek,,sokak manzarası
 133,146146578,ele,yuksek,,"vitrin, katlı/serili parçalar"
 134,146146580,ele,yuksek,,katlı heybe/çuval
@@ -158,22 +158,22 @@
 157,146146625,ele,yuksek,,çadır dokuması detayı
 158,146146627,ele,yuksek,,yastık
 159,146090339,frontal,orta,,"çerçeveli kilim, karşıdan; köşeler çerçeveyle çakışıyor"
-160,47282172,ele,yuksek,,şerit detay
+160,47282172,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 161,46597218,ele,yuksek,,yarık detayı (yakın çekim)
 162,2496534,ele,orta,,duvara dayalı halılar; yerdeki kilimin ucu kadraj dışında
 163,97095326,ele,yuksek,,"yan yana asılı kilimler, kenarlar kesik"
 164,97095327,ele,yuksek,,"depo rafları, kilimler kısmen görünür"
-165,97095328,ele,yuksek,,parça detayı
+165,97095328,kismi,yuksek,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 166,97103453,frontal,yuksek,,tam kilim
 167,97103456,frontal,yuksek,,tam kilim
 168,97103457,frontal,yuksek,,tam kilim
 169,97103458,frontal,yuksek,,"tam kilim, saçaklı"
 170,97103460,ele,dusuk,,düğümlü halı gibi görünüyor; kilim olduğundan eminsen oblique yap
 171,97103461,ele,orta,,"170 ile aynı parça, kenarlar kesik"
-172,97103462,ele,orta,,üst/alt kenar kesik
+172,97103462,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 173,97103464,ele,dusuk,,düğümlü halı gibi görünüyor; kilim olduğundan eminsen frontal yap
 174,56574051,ele,yuksek,,yakın çekim
-175,51677869,ele,orta,,üst/alt kenar kesik
+175,51677869,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 176,27777568,frontal,yuksek,,"tam kilim, beyaz zemin"
 177,131044524,frontal,yuksek,,tam kilim (saf)
 178,145591813,oblique,yuksek,,"yerde, eğik çekim, dört köşe görünür"
@@ -187,12 +187,12 @@
 186,145591827,frontal,orta,,"yerde, yukarıdan; hafif döndürülmüş"
 187,145591829,frontal,orta,,"uzun kilim, yukarıdan"
 188,145591830,frontal,orta,,"uzun kilim, yukarıdan"
-189,167905621,ele,orta,,"yerde, çok eğik; yakın ucu kadraj dışında"
+189,167905621,kismi,orta,,kısmi + eğik: perspektif var ama köşeler kadraj dışında (Mod B için gerçek örnek)
 190,15283250,frontal,yuksek,,"asılı, tam kilim"
 191,184748710,ele,orta,,"galeri görünümü; kilimler küçük, kırpıntı 800 px altında kalır"
 192,184748711,ele,orta,,galeri görünümü; kilimler küçük
 193,115044516,ele,yuksek,,restoran iç mekânı
-194,9459397,ele,yuksek,,detay çekimi
+194,9459397,kismi,dusuk,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor; başlıkta 'carpet' yazıyor ama düz dokuma (kilim) gibi görünüyor
 195,128066188,ele,orta,S6,001 ile aynı kilim (aynı stüdyo görüntüsü)
 196,46540625,frontal,orta,,"yukarıdan, tam kilim"
 197,18005645,frontal,yuksek,,"asılı, tam kilim"
@@ -224,7 +224,7 @@
 223,146040450,frontal,yuksek,,"müze vitrininde asılı, tam kilim"
 224,19426517,ele,yuksek,,dükkân vitrini
 225,40367835,ele,yuksek,,"dükkân vitrini, yansıma"
-226,129589319,ele,orta,,odada yerde eğik kilim ama alt köşeleri kadraj dışında; sedir altına giriyor
+226,129589319,kismi,orta,,kısmi + eğik: perspektif var ama köşeler kadraj dışında (Mod B için gerçek örnek)
 227,100139889,ele,yuksek,,"sokak/çarşı manzarası, kilim yok ya da çok küçük"
 228,202738902,ele,yuksek,,müzayede kalabalığı; halılar küçük ve insanlar ön planda
 229,202738903,ele,yuksek,,müzayede kalabalığı; halılar küçük ve insanlar ön planda
@@ -253,7 +253,7 @@
 252,179553068,ele,yuksek,,"sokak/çarşı manzarası, kilim yok ya da çok küçük"
 253,179553069,ele,yuksek,,"sokak/çarşı manzarası, kilim yok ya da çok küçük"
 254,179553073,ele,yuksek,,"sokak/çarşı manzarası, kilim yok ya da çok küçük"
-255,117733399,ele,orta,,"kilim kadrajı dolduruyor, kenarlar kesik"
+255,117733399,kismi,orta,,kısmi (kenarsız): kilimin bir bölümü kadrajı dolduruyor
 256,151861873,ele,yuksek,,"çay/kahve servisi, kilim yok"
 257,8167692,ele,yuksek,,"dükkânda insanlar, halılar kısmen görünür"
 258,151861869,ele,yuksek,,"çay/kahve servisi, kilim yok"

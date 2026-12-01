@@ -16,6 +16,7 @@ DATASET_DIR = ROOT / "kilim_dataset"
 RAW_DIR = DATASET_DIR / "raw"              # indirilen orijinaller (üzerine yazılmaz)
 FRONTAL_DIR = DATASET_DIR / "frontal"      # düz karşıdan seçilenler
 OBLIQUE_DIR = DATASET_DIR / "oblique"      # eğik / gerçek ortam
+KISMI_DIR = DATASET_DIR / "kismi"          # kilimin yalnızca bir bölümü görünen gerçek fotoğraflar
 SYNTHETIC_DIR = DATASET_DIR / "synthetic"  # frontal'dan üretilen homografi versiyonları
 CROPS_DIR = DATASET_DIR / "crops"          # çok kilimli fotoğraflardan kırpılan tek kilimler
 CANDIDATES_DIR = DATASET_DIR / "candidates"

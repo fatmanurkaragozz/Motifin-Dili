@@ -136,3 +136,26 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   fotoğraflarında kilimler ya çok küçük, ya insanlar ön planda, ya da köşeler kadraj dışında. Sonuç: Commons'ta
   yayımlanabilir gerçek ortam eğik fotoğrafı neredeyse yok. Oblique açığı elle toplanacak satıcı/müzayede
   fotoğraflarıyla kapatılacak, sayısal değerlendirme sentetik setle yapılacak.
+
+### K-013 · 2026-12-01 · Kısmi fotoğraflar: gerçek "kısmi" grubu, sentetik senaryolar, üç modlu perspektif
+- **Karar:** Uygulama, kilimin yalnızca bir bölümünün çekildiği fotoğrafları da işleyebilmeli
+  (bir kenar görünür / hiç kenar yok). Buna göre:
+  1. Seçimde yeni tür **`kismi`**: kilim düz duruyor ama köşeleri ya da kenarları kadraj dışında, ya da
+     ortadan yakın çekim. Görseller `kilim_dataset/kismi/` klasörüne gider, `metadata.csv`'de `tur=kismi`
+     yazar (spec'teki frontal/oblique'e ek). Daha önce "detay/kenar kesik" diye ele önerilen 67 Commons
+     görseli artık `kismi` önerilir. Katlı, serili, kavisli parçalar ve düğümlü halılar yine elenir.
+  2. Sentetik sette senaryolar: `tam`, `kismi_kenar` (bazı köşeler kadraj dışında), `orta` (hiç kenar
+     yok), `zor_arka_plan` (kilime benzer renk ya da köşeyi örten nesne). Görsel başına 5 versiyon
+     (2 tam + 1 kısmi kenar + 1 orta + 1 zor). Her görsel için homografi, görünen köşeler ve senaryo kaydedilir.
+  3. Perspektif modülü sırayla üç mod dener ve hangisini kullandığını raporlar: **A** dört köşe →
+     homografi; **B** görünen kenarlar ve desen çizgilerinden kaybolma noktaları ile düzeltme (1 günlük
+     süre sınırı; yetişmezse raporda sınırlama olarak yer alır); **C** kenar yoksa desen yönlerinden
+     döndürme düzeltmesi.
+  4. Köşe görünmeyen sentetiklerde ölçüm: gerçek homografi bilindiği için görünen bölgedeki ızgara
+     noktalarının yeniden izdüşüm hatası (px) ve SSIM.
+  5. Yayın paketi: `real/{frontal,oblique,kismi}`, `synthetic/{tam,kismi_kenar,orta,zor_arka_plan}`,
+     `synthetic_index.csv`. Commons'tan türetilen sentetikler CC BY-SA uyarlamasıdır ve yayımlanabilir.
+     Satıcı fotoğrafları hiçbir klasörde yayımlanmaz.
+- **Neden:** Gerçek kullanıcılar kilimi her zaman tam kadraja almaz. Bu durumların ölçülmesi yöntemin
+  sınırlarını sayıyla gösterir.
+- **Takvim:** Yaklaşık 1,5-2 gün ek iş. Tampon günden ve gerekirse motif sınıfı 8→6 indirilerek karşılanır.

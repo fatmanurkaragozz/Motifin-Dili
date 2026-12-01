@@ -32,8 +32,8 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.config import (CANDIDATES_DIR, FRONTAL_DIR, METADATA_COLUMNS, METADATA_CSV,  # noqa: E402
-                        OBLIQUE_DIR, RAW_DIR, DatasetConfig)
+from src.config import (CANDIDATES_DIR, FRONTAL_DIR, KISMI_DIR, METADATA_COLUMNS,  # noqa: E402
+                        METADATA_CSV, OBLIQUE_DIR, RAW_DIR, DatasetConfig)
 from src.io_utils import read_csv_rows, write_csv_rows  # noqa: E402
 from src.text_utils import fold  # noqa: E402
 
@@ -43,7 +43,7 @@ IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 USER_FIELDS = ["kaynak_url", "bolge", "tur", "not", "kilim_grubu"]
 COLUMNS = ["id", "dosya", "kaynak_url", "lisans", "erisim_tarihi", "bolge", "tur", "cozunurluk",
            "guvenilirlik", "not", "kilim_grubu", "kisa_kenar", "phash", "otomatik_karar", "neden"]
-TYPE_DIRS = {"frontal": FRONTAL_DIR, "oblique": OBLIQUE_DIR}
+TYPE_DIRS = {"frontal": FRONTAL_DIR, "oblique": OBLIQUE_DIR, "kismi": KISMI_DIR}
 
 
 def slug(text: str) -> str:

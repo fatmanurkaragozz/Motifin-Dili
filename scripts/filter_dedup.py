@@ -214,7 +214,7 @@ SELECTION_TEMPLATE = r"""<!doctype html>
 <title>Kilim Seçimi</title>
 <style>
 :root { --bg:#faf8f5; --fg:#1f1d1a; --muted:#6b665e; --card:#fff; --line:#e4dfd7; --accent:#2b5d8a;
-        --fr:#2f7d4f; --ob:#5a5fb0; --mu:#b7791f; --el:#9b3b3b; }
+        --fr:#2f7d4f; --ob:#5a5fb0; --mu:#b7791f; --ki:#2b7a8a; --el:#9b3b3b; }
 @media (prefers-color-scheme: dark) {
   :root { --bg:#191816; --fg:#ece8e1; --muted:#a39d93; --card:#232120; --line:#36332f; --accent:#7fb0dc; } }
 * { box-sizing:border-box; }
@@ -233,7 +233,7 @@ h2 { font-size:14px; margin:20px 0 8px; color:var(--muted); font-weight:600; }
 .card { background:var(--card); border:2px solid var(--line); border-radius:8px; overflow:hidden; }
 .card.active { border-color:var(--accent); }
 .card.k-frontal { border-color:var(--fr); } .card.k-oblique { border-color:var(--ob); }
-.card.k-coklu { border-color:var(--mu); }
+.card.k-coklu { border-color:var(--mu); } .card.k-kismi { border-color:var(--ki); }
 .card.k-ele { opacity:.5; }
 .card img { width:100%; height:220px; object-fit:contain; background:#0001; display:block; cursor:zoom-in; }
 .body { padding:8px; display:flex; flex-direction:column; gap:6px; }
@@ -249,6 +249,7 @@ h2 { font-size:14px; margin:20px 0 8px; color:var(--muted); font-weight:600; }
 .seg label:has(input[value=frontal]:checked) { background:var(--fr); color:#fff; }
 .seg label:has(input[value=oblique]:checked) { background:var(--ob); color:#fff; }
 .seg label:has(input[value=coklu]:checked) { background:var(--mu); color:#fff; }
+.seg label:has(input[value=kismi]:checked) { background:var(--ki); color:#fff; }
 .seg label:has(input[value=ele]:checked) { background:var(--el); color:#fff; }
 .row { display:flex; gap:6px; } .row input { flex:1; min-width:0; font:inherit; padding:3px 6px;
   border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
@@ -259,7 +260,7 @@ h2 { font-size:14px; margin:20px 0 8px; color:var(--muted); font-weight:600; }
   <select id="filter">
     <option value="all">Hepsi</option><option value="none">İşaretsiz</option>
     <option value="frontal">Frontal</option><option value="oblique">Oblique</option>
-    <option value="coklu">Çoklu</option>
+    <option value="coklu">Çoklu</option><option value="kismi">Kısmi</option>
     <option value="ele">Ele</option><option value="auto">Otomatik elenenler</option>
     <option value="unchecked">Kontrol edilmemiş öneriler</option>
     <option value="lowconf">Önerisi orta/düşük güvenli</option>
@@ -271,14 +272,16 @@ h2 { font-size:14px; margin:20px 0 8px; color:var(--muted); font-weight:600; }
 <p><b>Ölçüt:</b> Kilimin dört köşesi görünüyor, filigran ve yazı yok, düğümlü halı değil, Türk/Anadolu
 kilimi. <b>Frontal</b>: karşıdan, düz çekilmiş. <b>Oblique</b>: eğik, asılı ya da gerçek ortamda.
 Uymayanları <b>ele</b> olarak işaretle. Fotoğrafta <b>birden fazla kilim</b> varsa ve en az biri
-kullanılabilir durumdaysa <b>çoklu</b> işaretle. Bu kilimler sonra tek tek kırpılacak.</p>
+kullanılabilir durumdaysa <b>çoklu</b> işaretle. Bu kilimler sonra tek tek kırpılacak.
+Kilim düz duruyor ama sadece bir bölümü çekilmişse (köşeler ya da kenarlar kadraj dışında, ortadan
+yakın çekim) <b>kısmi</b> işaretle. Bunlar uygulamanın kısmi fotoğraf modunu test edecek.</p>
 <p><b>Aynı kilim</b> kutusu: Aynı kilimin birden çok fotoğrafı varsa hepsine aynı kodu yaz (ör. K1).
 Değerlendirmede bunlar tek kilim sayılır. <b>Yöre</b> kaynak metninden önerildi. "?" ipuçları büyük
 olasılıkla müzenin bulunduğu şehirdir. Emin değilsen <i>Anadolu-genel</i> ya da <i>belirsiz</i> yaz.</p>
 <p><b>Öneriler:</b> Claude 198 görsele baktı ve ön işaret koydu. Her kartta öneri, güven ve gerekçe yazar.
 Öneriye katılıyorsan <b>Enter</b> ile onayla, katılmıyorsan tuşla değiştir. Önce
 <i>Önerisi orta/düşük güvenli</i> filtresine bakmanı öneririm. Onaylanan kartlarda ✓ görünür.</p>
-<p><b>Klavye:</b> kart seçiliyken <b>f</b> frontal · <b>o</b> oblique · <b>m</b> çoklu · <b>e</b> ele · <b>j/k</b> sonraki/önceki ·
+<p><b>Klavye:</b> kart seçiliyken <b>f</b> frontal · <b>o</b> oblique · <b>m</b> çoklu · <b>p</b> kısmi · <b>e</b> ele · <b>j/k</b> sonraki/önceki ·
 görsele tıkla = tam boy. Seçimler bu tarayıcıda kendiliğinden saklanır. Bitince <b>CSV indir</b>
 ile <code>secim_commons.csv</code> dosyasını al.</p>
 </details>
@@ -302,6 +305,11 @@ for (const it of ITEMS) {
     src: userSet ? "user" : (it.sug ? "claude" : ""),
   };
 }
+// Öneri güncellendiyse kullanıcının henüz dokunmadığı kartlar yeni öneriyi alır.
+for (const it of ITEMS) {
+  const s = state[it.id];
+  if (s.src === "claude" && it.sug && s.karar !== it.sug) s.karar = it.sug;
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const main = document.getElementById("main");
@@ -322,7 +330,7 @@ for (const it of ITEMS) {
       ${it.notes ? `<div class="hint">${esc(it.notes)}</div>` : ""}
       ${it.similar ? `<div class="hint">benzer olabilir: ${esc(it.similar)}</div>` : ""}
       ${it.sug ? `<div class="sug">Öneri: <b>${esc(it.sug)}</b> · güven ${esc(it.conf)} — ${esc(it.sugWhy)} <span class="ok"></span></div>` : ""}
-      <div class="seg">${[["frontal","frontal"],["oblique","oblique"],["coklu","çoklu"],["ele","ele"]].map(([v, t]) =>
+      <div class="seg">${[["frontal","frontal"],["oblique","oblique"],["coklu","çoklu"],["kismi","kısmi"],["ele","ele"]].map(([v, t]) =>
         `<label><input type="radio" name="k${esc(it.id)}" value="${v}"><span>${t}</span></label>`).join("")}</div>
       <div class="row"><input data-f="bolge" placeholder="${esc(it.regionHint || "yöre")}" title="Yöre">
         <input data-f="kilim_no" placeholder="aynı kilim (K1)" title="Aynı kilim kodu"></div>
@@ -333,7 +341,7 @@ main.innerHTML = html + "</div>";
 const cards = [...document.querySelectorAll(".card")];
 function paint(card) {
   const s = state[card.dataset.id];
-  card.classList.remove("k-frontal", "k-oblique", "k-coklu", "k-ele");
+  card.classList.remove("k-frontal", "k-oblique", "k-coklu", "k-kismi", "k-ele");
   if (s.karar) card.classList.add("k-" + s.karar);
   card.querySelectorAll("input[type=radio]").forEach(r => r.checked = r.value === s.karar);
   card.querySelectorAll("input[data-f]").forEach(i => { if (document.activeElement !== i) i.value = s[i.dataset.f]; });
@@ -344,11 +352,11 @@ function paint(card) {
   }
 }
 function counts() {
-  const c = {frontal:0, oblique:0, coklu:0, ele:0, "":0};
+  const c = {frontal:0, oblique:0, coklu:0, kismi:0, ele:0, "":0};
   for (const it of ITEMS) c[state[it.id].karar]++;
   const unchecked = ITEMS.filter(it => state[it.id].src === "claude").length;
   document.getElementById("counts").textContent =
-    `frontal ${c.frontal} · oblique ${c.oblique} · çoklu ${c.coklu} · ele ${c.ele} · işaretsiz ${c[""]} · kontrol edilmemiş ${unchecked}`;
+    `frontal ${c.frontal} · oblique ${c.oblique} · çoklu ${c.coklu} · kısmi ${c.kismi} · ele ${c.ele} · işaretsiz ${c[""]} · kontrol edilmemiş ${unchecked}`;
 }
 function setKarar(card, v) {
   Object.assign(state[card.dataset.id], {karar: v, src: "user"});
@@ -370,7 +378,7 @@ cards.forEach((card, i) => {
 });
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.metaKey || e.ctrlKey) return;
-  const map = {f:"frontal", o:"oblique", m:"coklu", "ç":"coklu", e:"ele"};
+  const map = {f:"frontal", o:"oblique", m:"coklu", "ç":"coklu", p:"kismi", e:"ele"};
   if (map[e.key]) { setKarar(cards[active], map[e.key]); nextVisible(1); }
   else if (e.key === "Enter") { setKarar(cards[active], state[cards[active].dataset.id].karar); nextVisible(1); }
   else if (e.key === "j" || e.key === "ArrowRight") nextVisible(1);
