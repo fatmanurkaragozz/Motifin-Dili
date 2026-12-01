@@ -175,3 +175,24 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   yığılı kilimler ve desenli zemin raporda sınırlama olarak yer alır.
 - **Not:** Veri setindeki 800 px kısa kenar kuralı seçme ölçütüdür, uygulamanın sınırı değildir.
   Uygulama daha küçük kırpıntıları da işler (uyarıyla). No 067/068/070'te öneri `ele` → `çoklu` yapıldı.
+- **Gözlem (2026-12-01, orijinal 2400 px):** Bergama üç fotoğrafının dokuz parçasından yalnızca üçü
+  düz dokuma kilim gibi görünüyor, kalanlar düğümlü halı. Hangi parçanın kırpılacağına kullanıcı karar
+  verir. No 068'de birbirine yakın asılmış kilim ve iki halı tek bileşen oldu. Bu, değen kilimler
+  sınırlamasının gerçek bir örneğidir.
+
+### K-015 · 2026-12-01 · Met Open Access aday toplama
+- **Karar:** `scripts/collect_met.py` Met API'sinden yalnızca metadata okur, görsel indirmez.
+  Yalnızca `isPublicDomain=true` (CC0) ve görseli olan nesneler aday olabilir.
+- **API değişikliği:** `v1/search` 2026-10-01'de kapatıldı. Arama `v1.1/search` ile, `offset` ve
+  `limit` kullanılarak sayfa sayfa yapılır. Ayrıntılar `v1/objects/{id}` ile alınır.
+  İstekler arasında 1 sn bekleme var, User-Agent genel (kişisel bilgi yok).
+- **Ön etiket:** Commons'taki kurallar (K-005) teknik alanına uyarlandı.
+  - Kilim işareti `medium` alanından okunur:
+    - Güçlü terimler tek başına yeter: kilim, slit-tapestry, flat-woven, cicim, zili, jijim.
+    - Zayıf terimler (tapestry-woven, brocaded, weft-faced, soumak) Osmanlı ipeklilerinde de geçer.
+      Bunlar yalnızca halı/kilim sınıfındaki nesnede sayılır.
+  - Teknikte yalnızca düğüm/hav geçiyorsa nesne elenir.
+  - Köken işareti yalnızca nesnenin kendi alanlarından okunur (başlık, nesne adı, kültür, coğrafya).
+    Arama terimi kanıt sayılmaz.
+- **Neden:** Met kayıtlarında "kilim" kelimesi çoğu zaman başlıkta geçmez, teknik alanında yazar.
+  Müze künyesi güvenilir olduğu için bu kayıtlarda `guvenilirlik=yuksek` olur.

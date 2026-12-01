@@ -350,8 +350,11 @@ def build_row(page: dict, sources: list[str], today: str, relaxed: bool = False)
 
 
 # --- Çıktılar -----------------------------------------------------------------------
-def write_preview(path: Path, rows: list[dict]) -> None:
-    """Elle seçim için küçük resim ızgarası (görseller tarayıcıda Wikimedia'dan yüklenir)."""
+def write_preview(path: Path, rows: list[dict], heading: str = "Commons kilim adayları") -> None:
+    """Elle seçim için küçük resim ızgarası (görseller tarayıcıda kaynak sunucudan yüklenir).
+
+    `rows` Commons sütun adlarını kullanır; Met gibi diğer kaynaklar satırlarını bu adlara eşler.
+    """
     counts = Counter(r["on_durum"] for r in rows)
     buttons = "".join(
         f'<button data-f="{s}">{s} ({counts.get(s, 0)})</button>' for s in STATUS_ORDER)
@@ -375,7 +378,7 @@ def write_preview(path: Path, rows: list[dict]) -> None:
     page = f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commons Kilim Adayları</title>
+<title>{html.escape(heading)}</title>
 <style>
 :root {{ --bg:#faf8f5; --fg:#1f1d1a; --muted:#6b665e; --card:#fff; --line:#e4dfd7;
         --aday:#2f7d4f; --belirsiz:#b7791f; --motif:#5a5fb0; --ele:#9b3b3b; }}
@@ -398,8 +401,8 @@ small {{ display:block; color:var(--muted); margin-top:4px; }}
 .id {{ color:var(--muted); font-size:12px; }}
 .tr {{ color:var(--aday); font-size:12px; }} .mix {{ color:var(--ele); font-size:12px; margin-left:4px; }}
 </style></head><body>
-<h1>Commons kilim adayları</h1>
-<p>{len(rows)} dosya · ön durumlar otomatik, nihai seçim elle · kartlar Commons sayfasına bağlı</p>
+<h1>{html.escape(heading)}</h1>
+<p>{len(rows)} dosya · ön durumlar otomatik, nihai seçim elle · kartlar kaynak sayfasına bağlı</p>
 <nav><button data-f="hepsi" class="on">hepsi ({len(rows)})</button>{buttons}</nav>
 <div class="grid">{''.join(cards)}</div>
 <script>
