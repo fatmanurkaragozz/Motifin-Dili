@@ -1,0 +1,28 @@
+# Python / ortam
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Ham indirmeler: hiçbir zaman git'e girmez (telif + boyut)
+kilim_dataset/raw/*
+!kilim_dataset/raw/.gitkeep
+
+# Veri setindeki tüm görseller git dışında; CSV/JSON kayıtları izlenir
+kilim_dataset/**/*.jpg
+kilim_dataset/**/*.jpeg
+kilim_dataset/**/*.png
+kilim_dataset/**/*.tif
+kilim_dataset/**/*.tiff
+kilim_dataset/**/*.webp
+kilim_dataset/**/*.JPG
+kilim_dataset/**/*.JPEG
+kilim_dataset/**/*.PNG
+kilim_dataset/**/*.TIF
+kilim_dataset/**/*.TIFF
+kilim_dataset/**/*.WEBP
+
+# Aşama çıktıları (rapora girecek seçilmiş görseller docs/ altına elle kopyalanır)
+outputs/*
+!outputs/.gitkeep

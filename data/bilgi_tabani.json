@@ -1,0 +1,21 @@
+{
+  "surum": "0.1",
+  "aciklama": "Motif bilgi tabanı. Sistem kesin anlam değil, kaynaklı 'bilinen yorumlar' sunar. Kaynağı bulunamayan yorumlarda kaynak alanı \"doğrulanmadı\" olur.",
+  "sema": {
+    "id": "Motif kimliği (src/motifs.py içindeki MOTIF_CLASSES ile aynı)",
+    "adlar": "{tr, en}",
+    "diger_adlar": "Bölgesel/alternatif adlar (kaynaklı olmalı)",
+    "gorsel_tanim": "Motifin biçimsel tarifi (etiketleme sırasında doldurulacak)",
+    "yorumlar": "[{yorum, bolge, kaynak: {kunye, sayfa} | \"doğrulanmadı\", not}]"
+  },
+  "motifler": [
+    {"id": "elibelinde", "adlar": {"tr": "Elibelinde", "en": "Hands on hips"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
+    {"id": "kocboynuzu", "adlar": {"tr": "Koçboynuzu", "en": "Ram's horn"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
+    {"id": "kurt_agzi", "adlar": {"tr": "Kurt ağzı", "en": "Wolf's mouth"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
+    {"id": "el_parmak_tarak", "adlar": {"tr": "El, parmak, tarak", "en": "Hand, finger, comb"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
+    {"id": "goz", "adlar": {"tr": "Göz", "en": "Eye"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
+    {"id": "hac", "adlar": {"tr": "Haç", "en": "Cross"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
+    {"id": "yildiz", "adlar": {"tr": "Yıldız", "en": "Star"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
+    {"id": "cengel", "adlar": {"tr": "Çengel", "en": "Hook"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []}
+  ]
+}
