@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Motifin Dili işlem hattı: tek bir kilim görselini uçtan uca işler.
+"""Motifin Dili işlem hattı: tek bir kilim fotoğrafını uçtan uca işler.
 
-Her aşamanın ara çıktısı `outputs/<gorsel_id>/` altına kaydedilir.
+Her aşamanın ara çıktısı `outputs/<gorsel_id>/` altına kaydedilir. Fotoğrafta birden fazla kilim
+bulunursa (sahne ayrıştırma, K-014) her kilim `outputs/<gorsel_id>/k<n>/` altında ayrı işlenir.
 Aşamalar `src/` altındaki bağımsız modüllerdir. Bu dosya yalnızca onları sırayla çağırır.
+
+Perspektif aşaması (K-013):
+1. Sahne ayrıştırma: birden fazla kilim varsa her biri köşelerinden ayrı düzeltilir.
+2. Tek kilim: Mod A (köşe). Bulunamazsa `--interactive` ile elle köşe seçimi, yoksa Mod C (döndürme).
+3. `--manual-corners`: doğrudan elle köşe seçimi (seçim önbelleğe yazılır).
 
 Örnek:
     python run_pipeline.py --image kilim_dataset/oblique/x.jpg --id x
@@ -14,11 +20,15 @@ import argparse
 import sys
 from pathlib import Path
 
-from src import frequency, knowledge, morphology, motifs, perspective, quantize, reconstruct
+import cv2
+import numpy as np
+
+from src import frequency, knowledge, morphology, motifs, perspective, quantize, reconstruct, scene
 from src.config import PipelineConfig
-from src.io_utils import output_dir, read_image
+from src.io_utils import output_dir, read_image, resize_max_side, save_json, write_image
 
 STEPS = ["perspektif", "frekans", "kuantalama", "morfoloji", "motif", "bilgi", "yeniden"]
+MULTI_MIN_RATIO = 0.25   # ikinci bir bölge, en büyüğün en az bu oranındaysa ayrı kilim sayılır
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -27,6 +37,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--id", required=True, help="Görsel kimliği (çıktı klasörünün adı)")
     p.add_argument("--manual-corners", action="store_true",
                    help="Otomatik köşe bulma yerine köşeleri elle seç")
+    p.add_argument("--interactive", action="store_true",
+                   help="Otomatik köşe bulunamazsa Mod C yerine elle seçim penceresi aç")
+    p.add_argument("--single", action="store_true",
+                   help="Sahne ayrıştırmayı atla, fotoğrafı tek kilim say")
     p.add_argument("--k", default="auto",
                    help="Renk sayısı: 'auto' (elbow + silhouette) ya da tam sayı")
     p.add_argument("--steps", default=",".join(STEPS),
@@ -44,41 +58,103 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     out = output_dir(args.id)
-    state: dict = {"image": read_image(args.image), "out": out, "cfg": cfg}
+    image = read_image(args.image)
     k = None if args.k == "auto" else int(args.k)
 
-    # Aşama çağrıları. Her biri `state`'i okur/günceller ve ara çıktısını `out` altına yazar.
-    # Perspektif dışındakiler geçici yer tutuculardır; her aşama uygulandıkça gerçek
-    # girdileri (etiket haritası, palet, bileşenler) ve parametreleriyle değiştirilecek.
-    actions = {
-        "perspektif": lambda: _perspective(state, args.manual_corners),
-        "frekans": lambda: frequency.gaussian_lowpass(state["image"], cutoff=0.0),
-        "kuantalama": lambda: quantize.quantize(state["image"], k=k, seed=cfg.seed),
-        "morfoloji": lambda: morphology.extract_components(state["image"], min_area=0),
-        "motif": lambda: motifs.group_components([]),
-        "bilgi": lambda: knowledge.load_knowledge_base(),
-        "yeniden": lambda: reconstruct.render_label_map(state["image"], state["image"]),
-    }
-    for step in STEPS:
-        if step not in steps:
-            continue
-        try:
-            actions[step]()
-            print(f"[tamam] {step}")
-        except NotImplementedError as exc:
-            # Sonraki aşamalar öncekilerin çıktısına bağlı olduğu için burada durulur.
-            print(f"[durdu] {step}: {exc}")
-            break
+    # Perspektif aşaması bir ya da birden çok "kilim öğesi" üretir; sonraki aşamalar her biri için
+    # ayrı çalışır. Perspektif istenmemişse fotoğrafın kendisi tek öğedir.
+    if "perspektif" in steps:
+        items = _perspective(image, out, args, cfg)
+        print(f"[tamam] perspektif: {len(items)} kilim → " + ", ".join(it["mod"] for it in items))
+    else:
+        items = [{"image": image, "out": out, "mod": "yok"}]
+
+    # Perspektif dışındakiler geçici yer tutuculardır; her aşama uygulandıkça gerçek girdileri
+    # (etiket haritası, palet, bileşenler) ve parametreleriyle değiştirilecek.
+    for it in items:
+        state = {"image": it["image"], "out": it["out"], "cfg": cfg}
+        actions = {
+            "frekans": lambda: frequency.gaussian_lowpass(state["image"], cutoff=0.0),
+            "kuantalama": lambda: quantize.quantize(state["image"], k=k, seed=cfg.seed),
+            "morfoloji": lambda: morphology.extract_components(state["image"], min_area=0),
+            "motif": lambda: motifs.group_components([]),
+            "bilgi": lambda: knowledge.load_knowledge_base(),
+            "yeniden": lambda: reconstruct.render_label_map(state["image"], state["image"]),
+        }
+        for step in STEPS[1:]:
+            if step not in steps:
+                continue
+            try:
+                actions[step]()
+                print(f"[tamam] {step} ({it['out'].name})")
+            except NotImplementedError as exc:
+                # Sonraki aşamalar öncekilerin çıktısına bağlı olduğu için burada durulur.
+                print(f"[durdu] {step} ({it['out'].name}): {exc}")
+                break
     print(f"Çıktı klasörü: {out}")
     return 0
 
 
-def _perspective(state: dict, manual: bool) -> None:
-    image = state["image"]
-    corners = None if manual else perspective.find_corners(image, state["cfg"].max_side_corners)
-    if corners is None:
-        corners = perspective.select_corners_manual(image, state["out"] / "corners_manual.json")
-    state["image"], state["homography"] = perspective.rectify(image, corners)
+def _overlay(image: np.ndarray, quads: list[tuple[str, np.ndarray]], path: Path) -> None:
+    """Bulunan dörtgenleri küçültülmüş görüntü üstüne çizer."""
+    view, s = resize_max_side(image, 1600)
+    view = view.copy()
+    for label, q in quads:
+        pts = (q * s).astype(np.int32)
+        cv2.polylines(view, [pts], True, (0, 255, 0), 3, cv2.LINE_AA)
+        x, y = pts.min(axis=0)
+        cv2.putText(view, label, (int(x) + 10, int(y) + 40), cv2.FONT_HERSHEY_SIMPLEX, 1.2,
+                    (0, 255, 255), 3, cv2.LINE_AA)
+    write_image(path, view)
+
+
+def _rectified(image: np.ndarray, corners: np.ndarray, out: Path, info: dict) -> dict:
+    flat, H = perspective.rectify(image, corners)
+    write_image(out / "02_duzeltilmis.png", flat)
+    info = {**info, "koseler": np.round(corners, 1).tolist(), "homografi": H.tolist(),
+            "boyut": [flat.shape[1], flat.shape[0]]}
+    save_json(out / "perspektif.json", info)
+    return {"image": flat, "out": out, "mod": info["mod"]}
+
+
+def _perspective(image: np.ndarray, out: Path, args: argparse.Namespace, cfg: PipelineConfig
+                 ) -> list[dict]:
+    if args.manual_corners:
+        corners = perspective.select_corners_manual(image, out / "corners_manual.json")
+        if corners is not None:
+            _overlay(image, [("elle", corners)], out / "01_kose.png")
+            return [_rectified(image, corners, out, {"mod": "A", "yontem": "elle"})]
+
+    if not args.single:
+        regions = [r for r in scene.find_kilims(image)
+                   if perspective.quad_check(r.corners, image.shape)[0]]
+        if regions:
+            biggest = max(r.bbox[2] * r.bbox[3] for r in regions)
+            regions = [r for r in regions if r.bbox[2] * r.bbox[3] >= MULTI_MIN_RATIO * biggest]
+        if len(regions) >= 2:
+            _overlay(image, [(f"K{i}", r.corners) for i, r in enumerate(regions, 1)],
+                     out / "00_sahne.png")
+            return [_rectified(image, r.corners, out / f"k{i}",
+                               {"mod": "A", "yontem": "sahne", "kilim_no": i, "kilim_sayisi": len(regions)})
+                    for i, r in enumerate(regions, 1)]
+
+    res = perspective.find_corners(image, cfg.max_side_corners)
+    if res.corners is not None:
+        _overlay(image, [(f"A {res.method}", res.corners)], out / "01_kose.png")
+        return [_rectified(image, res.corners, out, {"mod": "A", "yontem": res.method,
+                                                     "skor": round(res.score, 2), "neden": res.reason})]
+    if args.interactive:
+        corners = perspective.select_corners_manual(image, out / "corners_manual.json")
+        if corners is not None:
+            _overlay(image, [("elle", corners)], out / "01_kose.png")
+            return [_rectified(image, corners, out, {"mod": "A", "yontem": "elle", "neden": res.reason})]
+
+    angle, conf = perspective.estimate_rotation(image)
+    rotated, M = perspective.rotate_image(image, angle)
+    write_image(out / "02_duzeltilmis.png", rotated)
+    save_json(out / "perspektif.json", {"mod": "C", "aci": round(angle, 2), "guven": round(conf, 2),
+                                        "neden": res.reason, "donusum": M.tolist()})
+    return [{"image": rotated, "out": out, "mod": "C"}]
 
 
 if __name__ == "__main__":

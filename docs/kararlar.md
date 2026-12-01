@@ -221,3 +221,56 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   üretimde indeksler ve görseller bayt düzeyinde aynı çıktı.
 - **Sınırlama:** Zeminler prosedürel üretildi (gerçek oda fotoğrafı yok). Perspektif, köşe
   kaydırmalı homografi ile modellendi (kamera iç parametreleri yok). Kumaş kıvrımı ve sarkma yok.
+
+### K-017 · 2026-12-02 · Perspektif düzeltme (Adım 6): yöntem seçimi ve ölçüm
+- **Mod A (köşe):**
+  - Adaylar doku + zemin rengi maskesinden gelir (`src/scene.py`).
+  - Akla yatkınlık denetimi: dışbükeylik, alan oranı, iç açılar. Görüntü sınırına dayanan köşe
+    sayısı 2 veya daha fazlaysa aday reddedilir; kilim kadrajı aşıyor olabilir.
+  - Kenarlar en dıştaki güçlü düz çizgiye oturtulur (`snap_edges`). Sonuç ancak kenar kontrastı ham
+    dörtgeninkinden düşük değilse kullanılır (`refine="duz_kenar_kontrast"`, varsayılan).
+- **Mod C (döndürme):**
+  - İzdüşüm profili: -45..45° tarama, satır ve sütun ortalamalarının varyansı.
+  - Baklava kafesleri çapraz yönde de tepe verir. Bu yüzden en iyi skorun 0,4 katını geçen tepelerden
+    0°'ye en yakını seçilir. Varsayım: kamera kabaca kilime hizalı tutulur.
+  - 0,4 eşiği aynı sentetik veriye bakılarak seçildi; sonuç iyimser olabilir.
+  - Gradyan yönü histogramı denendi ve bırakıldı: JPEG blokları 0°'ye, baklavalar 45°'ye çekiyordu.
+- **Mod B (kaybolma noktası):** uygulanmadı. Süre sınırı doldu; raporda sınırlama olarak yazılır.
+- **İşlem hattı:** Sahne ayrıştırmada en büyük bölgenin en az %25'i kadar en az 2 bölge varsa her
+  kilim ayrı düzeltilir. Tek kilimde önce Mod A denenir. O bulunamazsa `--interactive` ile elle seçim,
+  aksi hâlde Mod C uygulanır. `--manual-corners` doğrudan elle seçimdir ve önbelleğe yazılır.
+- **Ölçüm** (`scripts/eval_perspective.py`, başarı: köşe hatası < köşegenin %1'i):
+
+  | Grup | Ham maske | Seçilen yöntem |
+  |---|---|---|
+  | Sentetik tam görünüm (106) | %52 | %83 (medyan 7,3 px) |
+  | Sentetik saçaklı (101) | %21 | %57 |
+  | Sentetik zor zemin (53) | %32 | %40 |
+  | Gerçek, yöntemden bağımsız doğru cevap (42) | %29 | %26 |
+  | Gerçek oblique, köşeler kadrajda (14) | %50 | %50 |
+
+  - Mod seçimi doğruluğu:
+    - tam %98, zor zemin %76
+    - kismi_kenar %81, orta %89
+    - köşesi kadraj dışında olan gerçek görsellerde yanlış Mod A %0
+  - Mod C açı hatası: kismi_kenar medyan 1,9° (p90 7,5°), orta medyan 4,2° (p90 30°).
+  - Çoklu sahne (25 sahne, 62 kilim): kilim sayısı %80 doğru, eşleşme %92, IoU medyan 0,92,
+    köşe hatası medyan 20 px.
+  - Zemine göre başarı (10 px): düz %89, duvar %74, beton %70, ahşap %37-39, benzer renk %38,
+    desenli %0. Kilim üstünde kilim (desenli zemin) bu yöntemle çözülemiyor.
+  - SSIM (128 px): seçilen yöntem medyan 0,71; doğru köşelerle üst sınır 0,99. 512 px'te desen ince
+    olduğu için birkaç piksel kayma SSIM'i çökertiyor (0,16). Raporda 128 px değeri ve köşe hatası
+    birlikte verilir.
+- **Yanlılık uyarısı:** Gerçek görsellerin 14'ünde kullanıcı otomatik öneriyi aynen kabul etti. Bu
+  görsellerde doğru cevap, ham maske yönteminin çıktısıdır (ham maske orada %100 görünür). Adil
+  karşılaştırma yalnızca öneriyi düzeltilen 42 görselde yapıldı.
+- **Bulgu (sentetikten gerçeğe boşluk):** Zemin soyma ve düz kenar yakalama sentetik saçaklarda
+  belirgin kazanç sağladı ama gerçek fotoğraflara taşınmadı. Sentetik saçaklar seyrek ince ipliklerdir;
+  gerçek saçaklar kalın, örgülü püsküllerdir. Gerçek fotoğraflarda zemin dokusu (ahşap zemin, galeri)
+  ve zemine benzer açık bordür baskın hata kaynaklarıdır. Gerçek fotoğrafta ilk deneme başarısı ~%30;
+  pratikte elle köşe yedeği gereklidir.
+- **GrabCut adayı (ham maske + GrabCut):** sentetik tam %63, zor zemin %36, gerçek bağımsız %26.
+  265 sentetiğin 70'inde seçildi. Düz kenar yönteminin gerisinde kaldığı ve süreyi artırdığı için
+  varsayılan kapalı (`use_grabcut=False`).
+- **Karar:** Varsayılan `duz_kenar_kontrast`. Gerekçe: sentetikte büyük kazanç; gerçekte fark tek
+  görsel (11'e karşı 12 / 42), gürültü düzeyinde.
