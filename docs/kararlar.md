@@ -274,3 +274,44 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   varsayılan kapalı (`use_grabcut=False`).
 - **Karar:** Varsayılan `duz_kenar_kontrast`. Gerekçe: sentetikte büyük kazanç; gerçekte fark tek
   görsel (11'e karşı 12 / 42), gürültü düzeyinde.
+
+### K-018 · 2026-12-02 · Frekans süzgeci ve renk kuantalama (Adım 7)
+- **Sıra:** Perspektif → frekans süzgeci → kuantalama. Süzgeç kuantalamadan önce uygulanır.
+- **Frekans süzgeci:**
+  - Gauss alçak geçiren süzgeç frekans uzayında uygulanır: H = exp(-f²/2f0²). Kenarda yansıtmalı dolgu.
+  - Otomatik σ = uzun kenar × 0,0015 (1-4 px aralığında); 1000 px'te 1,5 px, 2000 px'te 3 px.
+    f0 = 1/(2πσ).
+  - Konvolüsyon teoremi testle doğrulandı: uzamsal Gauss ile ortalama fark < 0,1 (0-255 ölçeği).
+  - İdeal alçak geçiren süzgeç halka (ringing) yaptığı için kullanılmadı.
+- **Motif tekrar aralığı:**
+  - Wiener–Khinchin otokorelasyonu, sıfır dolgulu, örtüşme sayısıyla normalize.
+  - Eksen profilinde (±2 px bant içindeki en büyük değer) merkez tepeden sonraki ilk belirgin tepe.
+  - Bilinen cevaplı testler: 37×23 rastgele karo, 2° dönmüş 64×48 desen, saf gürültü (tepe yok).
+- **Kuantalama:**
+  - Lab'da K-means (30k örnek, tohum 42).
+  - Otomatik K: K=12 ile aşırı bölme, sonra CIEDE2000 < 8 olan renkler birleştirilir. En yakın çift
+    önce, piksel ağırlıklı.
+  - Dirsek ve silhouette yalnızca tanı olarak hesaplanır ve raporlanır (`06_k_secimi.png`).
+- **Neden dirsek/silhouette değil:**
+  - 53 kilimde silhouette 44 kez K=3, dirsek 40 kez K=6 verdi.
+  - Görsel karşılaştırmada K=3-6 kilimin küçük alanlı vurgu renklerini (mavi, yeşil, sarı) kaybettiriyor.
+    K-means geniş alanları bölmeyi tercih ediyor.
+  - Bu vurgu renkleri motif ayrımı için kritik.
+- **Birleştirme eşiği:** Eşik 12 ve 16'da zincirleme birleşme oldu: kırmızı kahveye karıştı, bir kilim
+  2 renge indi. Eşik 8 vurgu renklerini korudu.
+- **Ölçüm** (`scripts/eval_quantize.py`, 53 temiz kaynak, 1000 px, medyan):
+
+  | Süzgeç | K | ΔE00 ort. | ΔE00 %95 | Sınır pikseli oranı | Kırıntı/MP |
+  |---|---|---|---|---|---|
+  | yok | 11 | 8,06 | 20,9 | 0,45 | 98 bin |
+  | otomatik (σ 1,5) | 10 | 7,21 | 16,2 | 0,28 | 14 bin |
+  | σ 3 px | 9 | 8,26 | 17,8 | 0,17 | 2,7 bin |
+
+  - Otomatik süzgeç sadakati de artırıyor, çünkü K-means kümelerini dokuma gürültüsüne harcamıyor.
+  - σ 3 daha temiz bölge veriyor ama renk sadakati düşüyor. Kalan kırıntıları morfoloji (Adım 8)
+    temizler.
+- **Kararlılık:** Kaynak ile sentetik (tam, kolay; doğru köşelerle düzeltilmiş) karşılaştırıldı.
+  - K aynı: %57; |ΔK| ≤ 1: %89.
+  - Palet farkı medyan ΔE00 2,6. Piksel başına medyan ΔE00 4,7; fotometrik bozulma dahil.
+- **Motif tekrar aralığı bulunan kaynak:** yatayda 24/53, dikeyde 19/53. Tek madalyonlu ya da
+  düzensiz kompozisyonda belirgin tepe yok; bu beklenen bir durum.

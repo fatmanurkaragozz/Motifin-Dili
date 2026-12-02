@@ -26,6 +26,7 @@ import numpy as np
 from src import frequency, knowledge, morphology, motifs, perspective, quantize, reconstruct, scene
 from src.config import PipelineConfig
 from src.io_utils import output_dir, read_image, resize_max_side, save_json, write_image
+from src.plots import plot_k_selection
 
 STEPS = ["perspektif", "frekans", "kuantalama", "morfoloji", "motif", "bilgi", "yeniden"]
 MULTI_MIN_RATIO = 0.25   # ikinci bir bölge, en büyüğün en az bu oranındaysa ayrı kilim sayılır
@@ -72,10 +73,11 @@ def main(argv: list[str] | None = None) -> int:
     # Perspektif dışındakiler geçici yer tutuculardır; her aşama uygulandıkça gerçek girdileri
     # (etiket haritası, palet, bileşenler) ve parametreleriyle değiştirilecek.
     for it in items:
-        state = {"image": it["image"], "out": it["out"], "cfg": cfg}
+        proc, _ = resize_max_side(it["image"], cfg.max_side_process)   # bellek/süre sınırı
+        state = {"image": proc, "out": it["out"], "cfg": cfg}
         actions = {
-            "frekans": lambda: frequency.gaussian_lowpass(state["image"], cutoff=0.0),
-            "kuantalama": lambda: quantize.quantize(state["image"], k=k, seed=cfg.seed),
+            "frekans": lambda: _frequency(state),
+            "kuantalama": lambda: _quantize(state, k),
             "morfoloji": lambda: morphology.extract_components(state["image"], min_area=0),
             "motif": lambda: motifs.group_components([]),
             "bilgi": lambda: knowledge.load_knowledge_base(),
@@ -93,6 +95,43 @@ def main(argv: list[str] | None = None) -> int:
                 break
     print(f"Çıktı klasörü: {out}")
     return 0
+
+
+def _frequency(state: dict) -> None:
+    """Spektrum, Gauss alçak geçiren süzgeç (otomatik σ) ve motif tekrar aralığı."""
+    img, out = state["image"], state["out"]
+    sigma = frequency.auto_sigma(img.shape)
+    f0 = frequency.sigma_to_cutoff(sigma)
+    write_image(out / "03_spektrum.png", frequency.spectrum_image(img))
+    filtered = frequency.gaussian_lowpass(img, f0)
+    write_image(out / "04_filtreli.png", filtered)
+    px, py = frequency.estimate_period(filtered)
+    save_json(out / "frekans.json", {
+        "sigma_px": round(sigma, 2), "kesim_dongu_piksel": round(f0, 4),
+        "periyot_x_px": None if px is None else round(px, 1),
+        "periyot_y_px": None if py is None else round(py, 1),
+        "boyut": [img.shape[1], img.shape[0]]})
+    state["filtered"] = filtered
+
+
+def _quantize(state: dict, k: int | None) -> None:
+    """K-means renk kuantalama; palet, kuantalanmış görüntü ve K seçimi tanısı."""
+    src = state.get("filtered", state["image"])
+    out = state["out"]
+    q = quantize.quantize(src, k=k, seed=state["cfg"].seed, k_min=state["cfg"].k_min,
+                          k_max=state["cfg"].k_max, sample=state["cfg"].kmeans_sample,
+                          sil_sample=state["cfg"].silhouette_sample)
+    write_image(out / "05_kuantalanmis.png", q.quantized)
+    write_image(out / "05_palet.png", quantize.palette_strip(q))
+    if q.scores:
+        plot_k_selection(q.scores, q.k, out / "06_k_secimi.png")
+    order = np.argsort(-q.counts)
+    save_json(out / "kuantalama.json", {
+        "k": q.k, "bilgi": q.info,
+        "palet": [{"indeks": int(i), "hex": "#%02x%02x%02x" % tuple(int(c) for c in q.palette_bgr[i][::-1]),
+                   "lab": [round(float(v), 1) for v in q.palette_lab[i]],
+                   "oran": round(float(q.counts[i] / q.counts.sum()), 4)} for i in order]})
+    state["quant"] = q
 
 
 def _overlay(image: np.ndarray, quads: list[tuple[str, np.ndarray]], path: Path) -> None:
