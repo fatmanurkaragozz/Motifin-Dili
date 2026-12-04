@@ -9,7 +9,7 @@ Tuşlar (pencere seçiliyken):
                 4 el-parmak-tarak 5 göz 6 haç 7 yıldız 8 çengel 9 diğer
     fare        basılı tut + sürükle + bırak = kutu (seçili sınıfta)
     + / -       yakınlaş / uzaklaş (en çok 4 kat); i j k l: yakınken yukarı/aşağı/sola/sağa kay
-    r           son kutunun sınıfını seçili sınıfla değiştir
+    r           imlecin altındaki (yoksa son) kutunun sınıfını seçili sınıfla değiştir
     z           son kutuyu sil
     x           imlecin altındaki kutuyu sil
     ENTER / n   kaydet, sonraki görsel
@@ -26,6 +26,7 @@ Rehber: kilim_dataset/candidates/motif_rehberi.html (scripts/motif_guide.py).
 Kullanım:
     python scripts/label_motifs.py
     python scripts/label_motifs.py --redo commons_123
+    python scripts/label_motifs.py --oneriler   # yalnız Claude önerili görselleri kontrol et
 """
 from __future__ import annotations
 
@@ -47,8 +48,12 @@ from src.motifs import MOTIF_CLASSES  # noqa: E402
 ANNOT_DIR = DATASET_DIR / "annotations"
 BOX_CSV = ANNOT_DIR / "motifler.csv"
 STATUS_CSV = ANNOT_DIR / "motifler_durum.csv"
-BOX_COLUMNS = ["id", "kutu_no", "sinif", "x", "y", "w", "h", "genislik", "yukseklik", "tarih"]
-STATUS_COLUMNS = ["id", "durum", "kutu", "tarih"]
+BOX_COLUMNS = ["id", "kutu_no", "sinif", "x", "y", "w", "h", "genislik", "yukseklik", "kaynak", "tarih"]
+STATUS_COLUMNS = ["id", "durum", "kutu", "kabul", "duzeltilen", "eklenen", "reddedilen", "tarih"]
+REJECT_CSV = ANNOT_DIR / "motifler_reddedilen.csv"
+REJECT_COLUMNS = ["id", "sinif", "x", "y", "w", "h", "tarih"]
+# Kutu kaynağı: claude_oneri (öneri, kullanıcı kabul etti), kullanici (kullanıcı çizdi),
+# kullanici_duzeltme (öneri, sınıfı kullanıcı değiştirdi). Reddedilen öneriler REJECT_CSV'de.
 WINDOW = "motif etiketleme"
 SCREEN = (1400, 760)
 SHORT = ["elibel", "koc", "kurt", "tarak", "goz", "hac", "yildiz", "cengel", "diger"]
@@ -119,7 +124,8 @@ class Labeler:
             (x0, y0), (x1, y1) = self.to_img(*self.start), self.to_img(x, y)
             if abs(x1 - x0) * self.scale > 6 and abs(y1 - y0) * self.scale > 6:
                 self.boxes.append({"sinif": MOTIF_CLASSES[self.cls], "x": int(min(x0, x1)),
-                                   "y": int(min(y0, y1)), "w": int(abs(x1 - x0)), "h": int(abs(y1 - y0))})
+                                   "y": int(min(y0, y1)), "w": int(abs(x1 - x0)), "h": int(abs(y1 - y0)),
+                                   "kaynak": "kullanici"})
             self.start = self.cur = None
 
     def box_under_mouse(self) -> int | None:
@@ -140,8 +146,9 @@ class Labeler:
             p0 = self.to_view(b["x"], b["y"])
             p1 = self.to_view(b["x"] + b["w"], b["y"] + b["h"])
             cv2.rectangle(view, p0, p1, COLORS[ci], 2)
+            text = SHORT[ci] + ("?" if b.get("kaynak") == "claude_oneri" else "")   # ? = öneri
             for col, th in (((255, 255, 255), 3), (COLORS[ci], 1)):
-                cv2.putText(view, SHORT[ci], (p0[0] + 2, p0[1] + 14), cv2.FONT_HERSHEY_SIMPLEX, 0.45,
+                cv2.putText(view, text, (p0[0] + 2, p0[1] + 14), cv2.FONT_HERSHEY_SIMPLEX, 0.45,
                             col, th, cv2.LINE_AA)
         if self.start:
             cv2.rectangle(view, self.start, self.cur, COLORS[self.cls], 1)
@@ -167,6 +174,8 @@ class Labeler:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Motif etiketleme aracı.")
     p.add_argument("--redo", default="", help="Yeniden açılacak id'ler (virgülle)")
+    p.add_argument("--oneriler", action="store_true",
+                   help="Yalnızca Claude önerisi olan ve henüz onaylanmamış görselleri aç")
     args = p.parse_args(argv)
 
     images = sorted((SYNTHETIC_DIR / "kaynak").glob("*.jpg"))
@@ -174,7 +183,11 @@ def main(argv: list[str] | None = None) -> int:
     all_boxes = read_csv_rows(BOX_CSV) if BOX_CSV.exists() else []
     status = {r["id"]: r for r in read_csv_rows(STATUS_CSV)} if STATUS_CSV.exists() else {}
     redo = {s.strip() for s in args.redo.split(",") if s.strip()}
+    rejected = read_csv_rows(REJECT_CSV) if REJECT_CSV.exists() else []
+    suggested = {b["id"] for b in all_boxes if b.get("kaynak") == "claude_oneri"}
     todo = [p for p in images if p.stem not in status or p.stem in redo]
+    if args.oneriler:
+        todo = [p for p in todo if p.stem in suggested]
     print(f"{len(images)} görsel · etiketlenecek: {len(todo)} · tamam: "
           f"{sum(r['durum'] == 'tamam' for r in status.values())} → {BOX_CSV.relative_to(ROOT)}",
           flush=True)
@@ -183,6 +196,7 @@ def main(argv: list[str] | None = None) -> int:
 
     def save():
         write_csv_rows(BOX_CSV, all_boxes, BOX_COLUMNS)
+        write_csv_rows(REJECT_CSV, rejected, REJECT_COLUMNS)
         write_csv_rows(STATUS_CSV, sorted(status.values(), key=lambda r: r["id"]), STATUS_COLUMNS)
 
     cv2.namedWindow(WINDOW, cv2.WINDOW_AUTOSIZE)
@@ -191,8 +205,10 @@ def main(argv: list[str] | None = None) -> int:
         path = todo[i]
         sid = path.stem
         image = read_image(path)
-        boxes = [{k: (int(v) if k in "xywh" else v) for k, v in b.items() if k in ("sinif", "x", "y", "w", "h")}
+        boxes = [{**{k: (int(v) if k in "xywh" else v) for k, v in b.items() if k in ("sinif", "x", "y", "w", "h")},
+                  "kaynak": b.get("kaynak") or "kullanici"}
                  for b in all_boxes if b["id"] == sid]
+        dropped: list[dict] = []
         totals: dict = {}
         for b in all_boxes:
             if b["id"] != sid:
@@ -216,13 +232,18 @@ def main(argv: list[str] | None = None) -> int:
             elif ord("1") <= key <= ord("9"):
                 lab.cls = cls = key - ord("1")
             elif key == ord("r") and lab.boxes:
-                lab.boxes[-1]["sinif"] = MOTIF_CLASSES[lab.cls]
+                hit = lab.box_under_mouse()
+                target = lab.boxes[hit if hit is not None else -1]
+                if target["sinif"] != MOTIF_CLASSES[lab.cls]:
+                    target["sinif"] = MOTIF_CLASSES[lab.cls]
+                    if target["kaynak"] == "claude_oneri":
+                        target["kaynak"] = "kullanici_duzeltme"
             elif key == ord("z") and lab.boxes:
-                lab.boxes.pop()
+                dropped.append(lab.boxes.pop())
             elif key == ord("x"):
                 hit = lab.box_under_mouse()
                 if hit is not None:
-                    lab.boxes.pop(hit)
+                    dropped.append(lab.boxes.pop(hit))
             elif key in (13, 10, ord("n")):
                 action = "tamam"
             elif key == ord("b"):
@@ -234,20 +255,34 @@ def main(argv: list[str] | None = None) -> int:
         # kaydet (çıkışta da bu görselin kutuları korunur)
         all_boxes[:] = [b for b in all_boxes if b["id"] != sid]
         today = date.today().isoformat()
-        if action != "atla":
-            for n, b in enumerate(lab.boxes, 1):
-                all_boxes.append({"id": sid, "kutu_no": n, **b, "genislik": lab.w, "yukseklik": lab.h,
-                                  "tarih": today})
+        reviewed = action == "tamam"
+        keep = lab.boxes if action != "atla" else []
+        if not reviewed and action in ("cik", "geri"):
+            # onaylanmadan çıkıldı: öneriler öneri olarak kalır, silinenler geri gelir
+            keep = lab.boxes + [b for b in dropped if b["kaynak"] == "claude_oneri"]
+            dropped = []
+        for n, b in enumerate(keep, 1):
+            all_boxes.append({"id": sid, "kutu_no": n, **b, "genislik": lab.w, "yukseklik": lab.h,
+                              "tarih": today})
+        for b in dropped:
+            if b["kaynak"] in ("claude_oneri", "kullanici_duzeltme"):
+                rejected.append({"id": sid, **{k: b[k] for k in ("sinif", "x", "y", "w", "h")}, "tarih": today})
+        counts = {"kabul": sum(b["kaynak"] == "claude_oneri" for b in keep),
+                  "duzeltilen": sum(b["kaynak"] == "kullanici_duzeltme" for b in keep),
+                  "eklenen": sum(b["kaynak"] == "kullanici" for b in keep),
+                  "reddedilen": sum(1 for b in dropped if b["kaynak"] in ("claude_oneri", "kullanici_duzeltme"))}
         if action == "atla":
-            status[sid] = {"id": sid, "durum": "atla", "kutu": 0, "tarih": today}
-        elif action == "tamam" or (action in ("cik", "geri") and lab.boxes):
-            status[sid] = {"id": sid, "durum": "tamam", "kutu": len(lab.boxes), "tarih": today}
+            status[sid] = {"id": sid, "durum": "atla", "kutu": 0, **counts, "tarih": today}
+        elif reviewed:
+            status[sid] = {"id": sid, "durum": "tamam", "kutu": len(keep), **counts, "tarih": today}
         save()
         if action == "cik":
             break
         i = max(0, i - 1) if action == "geri" else i + 1
-        if action != "geri":
-            print(f"  {sid}: {status[sid]['durum']} ({status[sid]['kutu']} kutu)", flush=True)
+        if action not in ("geri", "cik") and sid in status:
+            st = status[sid]
+            print(f"  {sid}: {st['durum']} ({st['kutu']} kutu; kabul {st['kabul']}, düzeltilen "
+                  f"{st['duzeltilen']}, eklenen {st['eklenen']}, reddedilen {st['reddedilen']})", flush=True)
     cv2.destroyAllWindows()
     done = [r for r in status.values() if r["durum"] == "tamam"]
     per = {}
