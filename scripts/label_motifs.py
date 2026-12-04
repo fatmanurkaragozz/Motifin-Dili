@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Motif etiketleme aracı (OpenCV): düzleştirilmiş kilimlerde motif kutuları (plan Adım 9).
+
+Görseller: `kilim_dataset/synthetic/kaynak/` (53 Commons frontal kilim, köşelerinden düzleştirilmiş,
+saçaksız gövde). Satıcı görselleri dahil değil (yayımlanmaz).
+
+Tuşlar (pencere seçiliyken):
+    1-9         sınıf seç (sonraki kutular bu sınıfta): 1 elibelinde 2 koçboynuzu 3 kurt ağzı
+                4 el-parmak-tarak 5 göz 6 haç 7 yıldız 8 çengel 9 diğer
+    fare        basılı tut + sürükle + bırak = kutu (seçili sınıfta)
+    + / -       yakınlaş / uzaklaş (en çok 4 kat); i j k l: yakınken yukarı/aşağı/sola/sağa kay
+    r           son kutunun sınıfını seçili sınıfla değiştir
+    z           son kutuyu sil
+    x           imlecin altındaki kutuyu sil
+    ENTER / n   kaydet, sonraki görsel
+    b           önceki görsel
+    s           bu görseli atla (etiketlenmeyecek)
+    q / ESC     kaydet ve çık (kaldığın yerden devam edilir)
+
+Rehber: kilim_dataset/candidates/motif_rehberi.html (scripts/motif_guide.py).
+
+Çıktı:
+    kilim_dataset/annotations/motifler.csv        kutu başına satır (kaynak piksel koordinatı)
+    kilim_dataset/annotations/motifler_durum.csv  görsel başına durum (tamam/atla) ve kutu sayısı
+
+Kullanım:
+    python scripts/label_motifs.py
+    python scripts/label_motifs.py --redo commons_123
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from datetime import date
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.config import DATASET_DIR, SYNTHETIC_DIR  # noqa: E402
+from src.io_utils import read_csv_rows, read_image, write_csv_rows  # noqa: E402
+from src.motifs import MOTIF_CLASSES  # noqa: E402
+
+ANNOT_DIR = DATASET_DIR / "annotations"
+BOX_CSV = ANNOT_DIR / "motifler.csv"
+STATUS_CSV = ANNOT_DIR / "motifler_durum.csv"
+BOX_COLUMNS = ["id", "kutu_no", "sinif", "x", "y", "w", "h", "genislik", "yukseklik", "tarih"]
+STATUS_COLUMNS = ["id", "durum", "kutu", "tarih"]
+WINDOW = "motif etiketleme"
+SCREEN = (1400, 760)
+SHORT = ["elibel", "koc", "kurt", "tarak", "goz", "hac", "yildiz", "cengel", "diger"]
+# Sınıf renkleri (BGR), birbirinden ayırt edilebilir tonlar
+COLORS = [(232, 125, 37), (48, 114, 244), (148, 184, 0), (0, 166, 242), (172, 127, 238),
+          (23, 138, 0), (226, 76, 106), (71, 70, 236), (160, 160, 160)]
+
+
+class Labeler:
+    """Görüntü + kutular; yakınlaştırma (z) ve kaydırma (ox, oy) destekli görünüm."""
+
+    def __init__(self, image: np.ndarray, boxes: list[dict], header: str, cls: int, totals: dict):
+        self.image = image
+        self.h, self.w = image.shape[:2]
+        self.fit = min(SCREEN[0] / self.w, SCREEN[1] / self.h, 2.0)
+        self.zoom = 1.0
+        self.ox = self.oy = 0.0
+        self.boxes = boxes
+        self.header = header
+        self.cls = cls
+        self.totals = totals
+        self.start = None
+        self.cur = None
+        self.mouse = (0, 0)
+
+    @property
+    def scale(self) -> float:
+        return self.fit * self.zoom
+
+    def view_size(self) -> tuple[float, float]:
+        return min(self.w, SCREEN[0] / self.scale), min(self.h, SCREEN[1] / self.scale)
+
+    def clamp(self) -> None:
+        vw, vh = self.view_size()
+        self.ox = float(np.clip(self.ox, 0, self.w - vw))
+        self.oy = float(np.clip(self.oy, 0, self.h - vh))
+
+    def zoom_by(self, f: float) -> None:
+        vw, vh = self.view_size()
+        cx, cy = self.ox + vw / 2, self.oy + vh / 2
+        self.zoom = float(np.clip(self.zoom * f, 1.0, 4.0))
+        vw, vh = self.view_size()
+        self.ox, self.oy = cx - vw / 2, cy - vh / 2
+        self.clamp()
+
+    def pan(self, dx: float, dy: float) -> None:
+        vw, vh = self.view_size()
+        self.ox += dx * vw / 3
+        self.oy += dy * vh / 3
+        self.clamp()
+
+    def to_img(self, x: int, y: int) -> tuple[float, float]:
+        return self.ox + x / self.scale, self.oy + y / self.scale
+
+    def to_view(self, x: float, y: float) -> tuple[int, int]:
+        return int((x - self.ox) * self.scale), int((y - self.oy) * self.scale)
+
+    def on_mouse(self, event, x, y, _flags, _param):
+        vw, vh = self.view_size()
+        x = int(np.clip(x, 0, vw * self.scale - 1))
+        y = int(np.clip(y, 0, vh * self.scale - 1))
+        self.mouse = (x, y)
+        if event == cv2.EVENT_LBUTTONDOWN:
+            self.start, self.cur = (x, y), (x, y)
+        elif event == cv2.EVENT_MOUSEMOVE and self.start:
+            self.cur = (x, y)
+        elif event == cv2.EVENT_LBUTTONUP and self.start:
+            (x0, y0), (x1, y1) = self.to_img(*self.start), self.to_img(x, y)
+            if abs(x1 - x0) * self.scale > 6 and abs(y1 - y0) * self.scale > 6:
+                self.boxes.append({"sinif": MOTIF_CLASSES[self.cls], "x": int(min(x0, x1)),
+                                   "y": int(min(y0, y1)), "w": int(abs(x1 - x0)), "h": int(abs(y1 - y0))})
+            self.start = self.cur = None
+
+    def box_under_mouse(self) -> int | None:
+        mx, my = self.to_img(*self.mouse)
+        hits = [i for i, b in enumerate(self.boxes)
+                if b["x"] <= mx <= b["x"] + b["w"] and b["y"] <= my <= b["y"] + b["h"]]
+        return min(hits, key=lambda i: self.boxes[i]["w"] * self.boxes[i]["h"]) if hits else None
+
+    def render(self) -> np.ndarray:
+        vw, vh = self.view_size()
+        x0, y0 = int(self.ox), int(self.oy)
+        crop = self.image[y0:int(y0 + vh), x0:int(x0 + vw)]
+        out_w, out_h = max(1, int(crop.shape[1] * self.scale)), max(1, int(crop.shape[0] * self.scale))
+        view = cv2.resize(crop, (out_w, out_h),
+                          interpolation=cv2.INTER_AREA if self.scale < 1 else cv2.INTER_NEAREST)
+        for b in self.boxes:
+            ci = MOTIF_CLASSES.index(b["sinif"])
+            p0 = self.to_view(b["x"], b["y"])
+            p1 = self.to_view(b["x"] + b["w"], b["y"] + b["h"])
+            cv2.rectangle(view, p0, p1, COLORS[ci], 2)
+            for col, th in (((255, 255, 255), 3), (COLORS[ci], 1)):
+                cv2.putText(view, SHORT[ci], (p0[0] + 2, p0[1] + 14), cv2.FONT_HERSHEY_SIMPLEX, 0.45,
+                            col, th, cv2.LINE_AA)
+        if self.start:
+            cv2.rectangle(view, self.start, self.cur, COLORS[self.cls], 1)
+        width = max(view.shape[1], 900)
+        bar = np.full((70, width, 3), 32, np.uint8)
+        x = 6
+        for i, name in enumerate(SHORT):
+            label = f"{i + 1} {name} ({self.totals.get(MOTIF_CLASSES[i], 0)})"
+            (tw, _), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1)
+            if i == self.cls:
+                cv2.rectangle(bar, (x - 4, 4), (x + tw + 4, 26), COLORS[i], -1)
+            cv2.putText(bar, label, (x, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (240, 240, 240), 1, cv2.LINE_AA)
+            x += tw + 14
+        zoom = f"yakinlik x{self.zoom:.1f}" + (" (ijkl: gez)" if self.zoom > 1 else "")
+        cv2.putText(bar, f"{self.header} | {len(self.boxes)} kutu | {zoom} | +/-: yakinlas  r: sinif "
+                         "degistir  z: geri al  x: imlecteki kutuyu sil  ENTER: sonraki  b: geri  s: atla  q: cik",
+                    (6, 54), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (200, 200, 200), 1, cv2.LINE_AA)
+        if view.shape[1] < width:
+            view = np.hstack([view, np.full((view.shape[0], width - view.shape[1], 3), 32, np.uint8)])
+        return np.vstack([view, bar])
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="Motif etiketleme aracı.")
+    p.add_argument("--redo", default="", help="Yeniden açılacak id'ler (virgülle)")
+    args = p.parse_args(argv)
+
+    images = sorted((SYNTHETIC_DIR / "kaynak").glob("*.jpg"))
+    ANNOT_DIR.mkdir(parents=True, exist_ok=True)
+    all_boxes = read_csv_rows(BOX_CSV) if BOX_CSV.exists() else []
+    status = {r["id"]: r for r in read_csv_rows(STATUS_CSV)} if STATUS_CSV.exists() else {}
+    redo = {s.strip() for s in args.redo.split(",") if s.strip()}
+    todo = [p for p in images if p.stem not in status or p.stem in redo]
+    print(f"{len(images)} görsel · etiketlenecek: {len(todo)} · tamam: "
+          f"{sum(r['durum'] == 'tamam' for r in status.values())} → {BOX_CSV.relative_to(ROOT)}",
+          flush=True)
+    if not todo:
+        return 0
+
+    def save():
+        write_csv_rows(BOX_CSV, all_boxes, BOX_COLUMNS)
+        write_csv_rows(STATUS_CSV, sorted(status.values(), key=lambda r: r["id"]), STATUS_COLUMNS)
+
+    cv2.namedWindow(WINDOW, cv2.WINDOW_AUTOSIZE)
+    cls, i = 0, 0
+    while 0 <= i < len(todo):
+        path = todo[i]
+        sid = path.stem
+        image = read_image(path)
+        boxes = [{k: (int(v) if k in "xywh" else v) for k, v in b.items() if k in ("sinif", "x", "y", "w", "h")}
+                 for b in all_boxes if b["id"] == sid]
+        totals: dict = {}
+        for b in all_boxes:
+            if b["id"] != sid:
+                totals[b["sinif"]] = totals.get(b["sinif"], 0) + 1
+        lab = Labeler(image, boxes, f"[{i + 1}/{len(todo)}] {sid}", cls, totals)
+        cv2.setMouseCallback(WINDOW, lab.on_mouse)
+        action = None
+        while action is None:
+            live = dict(totals)
+            for b in lab.boxes:
+                live[b["sinif"]] = live.get(b["sinif"], 0) + 1
+            lab.totals = live
+            cv2.imshow(WINDOW, lab.render())
+            key = cv2.waitKey(20) & 0xFF
+            if key in (ord("+"), ord("=")):
+                lab.zoom_by(1.5)
+            elif key == ord("-"):
+                lab.zoom_by(1 / 1.5)
+            elif key in (ord("i"), ord("k"), ord("j"), ord("l")):
+                lab.pan(*{"i": (0, -1), "k": (0, 1), "j": (-1, 0), "l": (1, 0)}[chr(key)])
+            elif ord("1") <= key <= ord("9"):
+                lab.cls = cls = key - ord("1")
+            elif key == ord("r") and lab.boxes:
+                lab.boxes[-1]["sinif"] = MOTIF_CLASSES[lab.cls]
+            elif key == ord("z") and lab.boxes:
+                lab.boxes.pop()
+            elif key == ord("x"):
+                hit = lab.box_under_mouse()
+                if hit is not None:
+                    lab.boxes.pop(hit)
+            elif key in (13, 10, ord("n")):
+                action = "tamam"
+            elif key == ord("b"):
+                action = "geri"
+            elif key == ord("s"):
+                action = "atla"
+            elif key in (ord("q"), 27):
+                action = "cik"
+        # kaydet (çıkışta da bu görselin kutuları korunur)
+        all_boxes[:] = [b for b in all_boxes if b["id"] != sid]
+        today = date.today().isoformat()
+        if action != "atla":
+            for n, b in enumerate(lab.boxes, 1):
+                all_boxes.append({"id": sid, "kutu_no": n, **b, "genislik": lab.w, "yukseklik": lab.h,
+                                  "tarih": today})
+        if action == "atla":
+            status[sid] = {"id": sid, "durum": "atla", "kutu": 0, "tarih": today}
+        elif action == "tamam" or (action in ("cik", "geri") and lab.boxes):
+            status[sid] = {"id": sid, "durum": "tamam", "kutu": len(lab.boxes), "tarih": today}
+        save()
+        if action == "cik":
+            break
+        i = max(0, i - 1) if action == "geri" else i + 1
+        if action != "geri":
+            print(f"  {sid}: {status[sid]['durum']} ({status[sid]['kutu']} kutu)", flush=True)
+    cv2.destroyAllWindows()
+    done = [r for r in status.values() if r["durum"] == "tamam"]
+    per = {}
+    for b in all_boxes:
+        per[b["sinif"]] = per.get(b["sinif"], 0) + 1
+    print(f"Etiketli görsel: {len(done)} · kutu: {len(all_boxes)} · sınıf: {per}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
