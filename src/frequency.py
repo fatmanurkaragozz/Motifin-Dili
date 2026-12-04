@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import numpy as np
 
-AUTO_SIGMA_RATIO = 0.0015      # otomatik süzgeç: σ = uzun kenar × oran (px)
+AUTO_SIGMA_RATIO = 0.0015      # otomatik süzgeç: σ = √(genişlik × yükseklik) × oran (px)
 AUTO_SIGMA_RANGE = (1.0, 4.0)
 
 
@@ -51,8 +51,12 @@ def sigma_to_cutoff(sigma_px: float) -> float:
 
 
 def auto_sigma(shape: tuple[int, ...]) -> float:
-    """Görüntü boyutuna göre süzgeç σ'sı: dokuma ipliklerini bastırır, motif ayrıntısını korur."""
-    return float(np.clip(AUTO_SIGMA_RATIO * max(shape[:2]), *AUTO_SIGMA_RANGE))
+    """Görüntü boyutuna göre süzgeç σ'sı: dokuma ipliklerini bastırır, motif ayrıntısını korur.
+
+    Ölçek √(g×y): uzun kenar kullanılırsa 6:1 oranlı uzun kilimlerde kısa kenara göre fazla
+    bulanıklık olur (K-019).
+    """
+    return float(np.clip(AUTO_SIGMA_RATIO * np.sqrt(shape[0] * shape[1]), *AUTO_SIGMA_RANGE))
 
 
 def gaussian_lowpass(image: np.ndarray, cutoff: float) -> np.ndarray:

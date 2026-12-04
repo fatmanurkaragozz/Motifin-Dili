@@ -304,14 +304,71 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   | Süzgeç | K | ΔE00 ort. | ΔE00 %95 | Sınır pikseli oranı | Kırıntı/MP |
   |---|---|---|---|---|---|
   | yok | 11 | 8,06 | 20,9 | 0,45 | 98 bin |
-  | otomatik (σ 1,5) | 10 | 7,21 | 16,2 | 0,28 | 14 bin |
+  | otomatik (σ ≈ 1,25) | 11 | 7,19 | 16,4 | 0,31 | 21 bin |
   | σ 3 px | 9 | 8,26 | 17,8 | 0,17 | 2,7 bin |
 
   - Otomatik süzgeç sadakati de artırıyor, çünkü K-means kümelerini dokuma gürültüsüne harcamıyor.
   - σ 3 daha temiz bölge veriyor ama renk sadakati düşüyor. Kalan kırıntıları morfoloji (Adım 8)
     temizler.
 - **Kararlılık:** Kaynak ile sentetik (tam, kolay; doğru köşelerle düzeltilmiş) karşılaştırıldı.
-  - K aynı: %57; |ΔK| ≤ 1: %89.
-  - Palet farkı medyan ΔE00 2,6. Piksel başına medyan ΔE00 4,7; fotometrik bozulma dahil.
-- **Motif tekrar aralığı bulunan kaynak:** yatayda 24/53, dikeyde 19/53. Tek madalyonlu ya da
+  - K aynı: %58,5.
+  - Palet farkı medyan ΔE00 2,6. Piksel başına medyan ΔE00 4,8; fotometrik bozulma dahil.
+- **Motif tekrar aralığı bulunan kaynak:** yatayda 21/53, dikeyde 19/53.
+- **Güncelleme (2026-12-05, K-019):** Otomatik σ artık √(g×y) × 0,0015 ile hesaplanıyor (önce uzun
+  kenar × 0,0015 idi). Yukarıdaki otomatik satırı ve kararlılık sayıları yeni ölçeklemeyle yeniden
+  ölçüldü. Tek madalyonlu ya da
   düzensiz kompozisyonda belirgin tepe yok; bu beklenen bir durum.
+
+### K-019 · 2026-12-05 · Morfoloji ve yeniden oluşturma (Adım 8)
+- **Ölçek düzeltmesi:**
+  - Süzgeç σ'sı ve morfoloji çekirdeği uzun kenara göre ölçekleniyordu. Bu, 6:1 oranlı uzun duvar
+    kilimlerinde (2000×330 px) kısa kenara göre aşırı bulanıklık ve kalın çekirdek veriyordu (σ 3 px,
+    çekirdek 9).
+  - Ölçek artık √(genişlik × yükseklik): aynı kilimde σ 1,2, çekirdek 3. Kare görsellerde fark yok.
+  - Fark uçtan uca panelde görüldü, `make_panels.py`.
+- **Temizlik:**
+  - Kuantalanmış harita bir bölümlemedir, temizlik sonrası da öyle kalır (testli).
+  - Çoğunluk (mod) filtresi kullanılır: her renk için k×k kutu süzgeci, en çok oy alan renk; eşitlikte
+    mevcut renk korunur.
+  - Ardından kırıntı emme: alanı eşiğin altındaki bileşen silinmez, çevresindeki 1 px halkada en
+    yaygın renge katılır.
+  - Çekirdek ≈ √(g×y) × 0,004; kırıntı eşiği ≈ (√(g×y) × 0,004)² px.
+- **Alternatif:** Renk başına açma + kapama.
+  - Çakışma kuralı: özgün renk hâlâ kapsıyorsa o korunur; değilse sahiplenen renk alır; boşta kalan
+    piksel çoğunluk rengine verilir.
+  - Sonuçlar çoğunluk filtresiyle neredeyse aynı (aşağıda). Daha basit olduğu için çoğunluk seçildi.
+- **Ölçüm** (`scripts/eval_morphology.py`, 53 kaynak, 1000 px, medyan):
+
+  | Yöntem | ΔE00 ort. | ΔE00 %95 | Sınır oranı | Kırıntı/MP | Bileşen | SVG nokta |
+  |---|---|---|---|---|---|---|
+  | yalnız kırıntı emme | 7,21 | 16,5 | 0,269 | 10,0 bin | 3276 | 31,4 bin |
+  | çoğunluk + emme | 7,24 | 17,3 | 0,229 | 4,3 bin | 3429 | 25,7 bin |
+  | açma-kapama + emme | 7,26 | 17,4 | 0,225 | 4,3 bin | 3403 | 25,7 bin |
+
+  - Temizlik kırıntıları yarıdan fazla azaltıyor, SVG'yi %18 küçültüyor.
+  - Renk sadakatinden neredeyse hiç kaybettirmiyor: ortalama ΔE00 +0,03.
+- **Uçtan uca yeniden çizim** (sentetik tam → düzeltme → süzgeç → kuantalama → temizlik → çizim):
+  - Referans, temiz kaynağın aynı hattan geçmiş çizimidir. SSIM gri 256 px'te, ΔE00 piksel başına.
+
+  | Köşe | Zorluk | SSIM ham | SSIM yeniden | ΔE00 ham | ΔE00 yeniden |
+  |---|---|---|---|---|---|
+  | doğru | kolay | 0,991 | 0,959 | 2,34 | 2,62 |
+  | doğru | orta | 0,971 | 0,920 | 5,33 | 5,75 |
+  | tahmin | kolay | 0,489 | 0,566 | 8,62 | 7,44 |
+  | tahmin | orta | 0,459 | 0,544 | 10,61 | 9,21 |
+
+  - Doğru köşelerle yeniden çizim referansa çok yakın. Ham görüntüye göre küçük kayıp, renk
+    azaltmanın bedeli.
+  - Tahmin edilen köşelerle SSIM düşüyor: kilim deseni ince olduğu için birkaç piksellik hizalama
+    kayması bile SSIM'i düşürür.
+  - Bu durumda yeniden çizim ham görüntüden daha tutarlı (SSIM 0,49 → 0,57; ΔE00 8,6 → 7,4).
+    Kuantalama gürültüyü ve fotometrik sapmayı bastırıyor.
+  - Uçtan uca kalitenin darboğazı perspektif adımıdır (K-017).
+- **SVG:**
+  - Renk başına dış kontur + delikler (`RETR_CCOMP`), `approxPolyDP` ε = 1,5 px, `evenodd`.
+  - Baskın renk arka plan dikdörtgeni olarak çizilir.
+  - Yeniden tarandığında etiket haritasıyla %98'den fazla örtüşür (testli).
+  - Kilim başına yaklaşık 150-300 KB.
+- **Sınırlamalar:**
+  - İnce ve küçük alanlı renkler (ör. gri-mavi ince çizgiler) kuantalamada komşu kümeye karışabilir.
+  - İşlem hattı halı ile kilimi ayırt etmez: Bergama sahnesinde halılar da kilim gibi işlendi.

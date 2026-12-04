@@ -70,18 +70,18 @@ def main(argv: list[str] | None = None) -> int:
     else:
         items = [{"image": image, "out": out, "mod": "yok"}]
 
-    # Perspektif dışındakiler geçici yer tutuculardır; her aşama uygulandıkça gerçek girdileri
-    # (etiket haritası, palet, bileşenler) ve parametreleriyle değiştirilecek.
+    # Motif ve bilgi aşamaları henüz yer tutucudur (Adım 9-10). Her aşama kendi ön koşulunu
+    # denetler; uygulanmamış aşama atlanır, ona bağlı olmayanlar çalışmaya devam eder.
     for it in items:
         proc, _ = resize_max_side(it["image"], cfg.max_side_process)   # bellek/süre sınırı
         state = {"image": proc, "out": it["out"], "cfg": cfg}
         actions = {
             "frekans": lambda: _frequency(state),
             "kuantalama": lambda: _quantize(state, k),
-            "morfoloji": lambda: morphology.extract_components(state["image"], min_area=0),
-            "motif": lambda: motifs.group_components([]),
+            "morfoloji": lambda: _morphology(state),
+            "motif": lambda: motifs.group_components(state.get("components", [])),
             "bilgi": lambda: knowledge.load_knowledge_base(),
-            "yeniden": lambda: reconstruct.render_label_map(state["image"], state["image"]),
+            "yeniden": lambda: _reconstruct(state),
         }
         for step in STEPS[1:]:
             if step not in steps:
@@ -90,11 +90,51 @@ def main(argv: list[str] | None = None) -> int:
                 actions[step]()
                 print(f"[tamam] {step} ({it['out'].name})")
             except NotImplementedError as exc:
-                # Sonraki aşamalar öncekilerin çıktısına bağlı olduğu için burada durulur.
-                print(f"[durdu] {step} ({it['out'].name}): {exc}")
-                break
+                print(f"[atlandı] {step} ({it['out'].name}): {exc}")
+            except MissingInput as exc:
+                print(f"[atlandı] {step} ({it['out'].name}): {exc}")
     print(f"Çıktı klasörü: {out}")
     return 0
+
+
+class MissingInput(RuntimeError):
+    """Aşamanın ön koşulu (önceki aşamanın çıktısı) yok."""
+
+
+def _need(state: dict, key: str, step: str) -> None:
+    if key not in state:
+        raise MissingInput(f"önce '{step}' aşaması çalışmalı")
+
+
+def _morphology(state: dict) -> None:
+    """Çoğunluk filtresi + kırıntı emme; bağlantılı bileşenler."""
+    _need(state, "quant", "kuantalama")
+    q, out = state["quant"], state["out"]
+    kernel, min_area = morphology.auto_params(q.labels.shape)
+    clean = morphology.clean_label_map(q.labels, kernel, method="cogunluk", min_area=min_area)
+    comps = morphology.extract_components(clean, min_area)
+    view = reconstruct.render_label_map(clean, q.palette_bgr).copy()
+    big = [c for c in comps if c.area >= 0.001 * clean.size and c.area <= 0.2 * clean.size]
+    for c in big:                                        # motif ölçeğindeki bileşenler
+        x, y, w, h = c.bbox
+        cv2.rectangle(view, (x, y), (x + w, y + h), (0, 255, 255), 1)
+    write_image(out / "07_bilesenler.png", view)
+    per_color = np.bincount([c.label for c in comps], minlength=len(q.palette_bgr))
+    save_json(out / "morfoloji.json", {
+        "yontem": "cogunluk + kirinti emme", "cekirdek_px": kernel, "en_kucuk_alan_px": min_area,
+        "degisen_piksel_orani": round(float((clean != q.labels).mean()), 4),
+        "bilesen_sayisi": len(comps), "motif_olcekli_bilesen": len(big),
+        "renk_basina_bilesen": per_color.tolist()})
+    state["clean_labels"], state["components"] = clean, comps
+
+
+def _reconstruct(state: dict) -> None:
+    """Temiz palet haritasından keskin PNG ve SVG."""
+    _need(state, "clean_labels", "morfoloji")
+    labels, palette, out = state["clean_labels"], state["quant"].palette_bgr, state["out"]
+    write_image(out / "09_yeniden.png", reconstruct.render_label_map(labels, palette))
+    stats = reconstruct.to_svg(labels, palette, out / "09_yeniden.svg")
+    save_json(out / "yeniden.json", {"svg": stats, "boyut": [labels.shape[1], labels.shape[0]]})
 
 
 def _frequency(state: dict) -> None:
