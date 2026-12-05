@@ -400,6 +400,11 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
     doğrudan okundu. 5 başlık, kaynakça yok, halk inancı dili. GoTürkiye sayfası bunun çevirisi.
   - Wikipedia "Kilim motifs" üzerinden ikincil atıflar:
     - Erbek, *Kilim Catalogue No. 1* (1998), s. 4–30: 21 motifin çoğu.
+      - **Düzeltme (2026-12-05):** "1998, May Selçuk" künyesi Wikipedia'dan geliyor ve bağımsız
+        kaynaklarla çelişiyor. Uğurlu (2018, *Hars Akademi* 1(1)) kaynakçası "1990, İstanbul: Selçuk A.Ş.
+        Yayınları" diyor; sahaf ilanları 1988 ilk baskı ve 1990 gösteriyor; 1995'te yazarın anısına bir
+        derleme çıkmış. Bilgi tabanı ve raporda künye 1990 olarak düzeltildi, kimlik `erbek` yapıldı.
+        Yıl ve s. 4–30 kütüphanede doğrulanmalı.
     - Hull ve Luczyc-Wyhowska (1993).
     - Özyurt.
   - İkincil atıflar `dogrulama: ikincil_atif` olarak işaretlendi: 26 yorum. Birincil kaynaktan

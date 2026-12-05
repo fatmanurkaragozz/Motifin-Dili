@@ -131,7 +131,7 @@ Kaynak: `outputs/eval/ozet_motif.json`, `motif_karisiklik_{knn,svm}.png` (`scrip
 
 ## 6. Bilgi tabanı (K-021)
 
-21 motif, 32 yorum. 6 yorum doğrudan okunan kaynaktan (Kültür Portalı). 26 yorum ikincil atıf (Erbek 1998,
+21 motif, 32 yorum. 6 yorum doğrudan okunan kaynaktan (Kültür Portalı). 26 yorum ikincil atıf (Erbek, *Kilim Catalogue No. 1*;
 Hull 1993, Özyurt; Wikipedia üzerinden): künye ve sayfa birincil kaynaktan doğrulanmalı.
 Kaynaksız yorum yok.
 

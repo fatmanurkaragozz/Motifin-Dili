@@ -6,7 +6,7 @@
   {
    "metin": "Motiflerin görünüşü dokuyucuya göre büyük ölçüde değişir; renk, boyut ve biçim zevke ve köy ya da aşiret geleneğine bağlıdır.",
    "kaynak": {
-    "id": "erbek1998",
+    "id": "erbek",
     "sayfa": "4–30",
     "uzerinden": "wikipedia_kilim_motifs"
    },
@@ -43,12 +43,12 @@
    "url": "https://en.wikipedia.org/wiki/Kilim_motifs",
    "erisim": "2026-12-05",
    "tur": "ansiklopedi",
-   "not": "Anlamların çoğunu Erbek (1998) kaynağına dayandırır. Bu bilgi tabanında Wikipedia, birincil kaynaklara erişim yolu olarak kullanıldı."
+   "not": "Anlamların çoğunu Erbek (Kilim Catalogue No. 1) kaynağına dayandırır. Bu bilgi tabanında Wikipedia, birincil kaynaklara erişim yolu olarak kullanıldı."
   },
-  "erbek1998": {
-   "kunye": "Erbek, Güran (1998). Kilim Catalogue No. 1 (1. baskı). May Selçuk A.Ş., s. 4–30.",
+  "erbek": {
+   "kunye": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990.",
    "tur": "kitap",
-   "not": "Doğrudan görülmedi; Wikipedia 'Kilim motifs' üzerinden ikincil atıf. Sayfa numaraları Wikipedia'daki atıftan alınmıştır, doğrulanmalıdır."
+   "not": "Doğrudan görülmedi; Wikipedia 'Kilim motifs' üzerinden ikincil atıf. Wikipedia eseri '1998, 1. baskı, May Selçuk A.S., s. 4–30' olarak verir. Bağımsız kaynaklar farklı: Uğurlu (2018, Hars Akademi 1(1)) kaynakçası '1990, İstanbul: Selçuk A.Ş. Yayınları', sahaf ilanları 1988 ilk baskı ve 1990 gösterir; 1995'te yazarın anısına bir derleme yayımlanmıştır. Yıl ve sayfa numaraları (4–30) kütüphanede doğrulanmalıdır."
   },
   "hull1993": {
    "kunye": "Hull, Alastair; Luczyc-Wyhowska, José (1993). Kilim: The Complete Guide: History, Pattern, Technique, Identification. San Francisco: Chronicle Books. ISBN 978-0-8118-0359-5.",
@@ -86,7 +86,7 @@
      "yorum": "Annelik ve doğurganlığı simgeleyen stilize kadın figürü; evlilikle ilişkilendirilir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -119,7 +119,7 @@
      "yorum": "Doğurganlık, güç ve erkekliği simgeler (erkek ilkesi); evlilikle ilişkilendirilir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -144,7 +144,7 @@
      "yorum": "Sürüleri kurtlardan koruma dileğini ifade eder.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -169,7 +169,7 @@
      "yorum": "Koruma; doğum ve evlilikte kullanılır. Yağmuru ve hayat suyunu da simgeleyebilir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -192,7 +192,7 @@
      "yorum": "Nazardan korunma: kem gözü savuşturmak için insan gözü tasvir edilir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -215,7 +215,7 @@
      "yorum": "Nazara karşı koruma; nazarı dörde bölerek etkisizleştirdiği düşünülür.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -238,7 +238,7 @@
      "yorum": "Doğurganlık ve mutluluk; evlilikle ilişkilendirilir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -261,7 +261,7 @@
      "yorum": "Koruma; nazarı yok etmek için kullanılır.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -293,7 +293,7 @@
      "yorum": "Nazara karşı koruma ve şans. Muskalar, içine kutsal bir metin dikilmiş ve üçgen biçiminde katlanmış kareler olarak taşınırdı.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -317,7 +317,7 @@
      "yorum": "Temiz suyu ve hayatı simgeler; aşiret yaşamında suyun önemine işaret eder.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -340,7 +340,7 @@
      "yorum": "Akrep sokmasından korunma dileği.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -372,7 +372,7 @@
      "yorum": "Ölümsüzlük arzusunu simgeler; motifte yer alan nar çok çocuk dileğine işaret eder.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -395,7 +395,7 @@
      "yorum": "Evlilikle ilişkilendirilir; yaygın bir düğün hediyesidir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -427,7 +427,7 @@
      "yorum": "Doğurganlık; Elibelinde (dişi) ve Koçboynuzu (eril) ilkelerinin birleşimidir, evlilikle ilişkilendirilir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -460,7 +460,7 @@
      "yorum": "Aşk ve uyum; evlilikle ilişkilendirilir. Kaynak, motifin Doğu'nun yin-yang motifinden türediğini belirtir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -492,7 +492,7 @@
      "yorum": "Nazara karşı koruma.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -515,7 +515,7 @@
      "yorum": "Şans, mutluluk, güç ve öteki dünya ile ilişkilendirilir. Baykuş ve kuzgun kötü şansı, güvercin ve bülbül iyi şansı simgeler; ölülerin ruhlarını ve haber beklentisini de ifade edebilir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -548,7 +548,7 @@
      "yorum": "Birlik: aileyi ya da sevgilileri birbirine bağlama dileği; evlilikle ilişkilendirilir. Bukağı, keçinin ön ve arka ayaklarını bağlayan bağdır.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -583,7 +583,7 @@
      "yorum": "Evlilik ve çocuk; bekâr kızların çeyizlerini sandıkta hazırlamasına işaret eder ve doğurganlık motifi olarak görülür.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -606,7 +606,7 @@
      "yorum": "Havanın ve suyun efendisi, ay tutulmasının nedeni ve hazinenin bekçisi olarak anlatılır; Wikipedia tablosunda anlamı doğurganlık olarak verilir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },
@@ -649,7 +649,7 @@
      "yorum": "Çok çiçekli hâliyle bolluğu simgeler.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek1998",
+      "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
      },

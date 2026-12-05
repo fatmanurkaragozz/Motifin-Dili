@@ -40,11 +40,12 @@ def source_text(kb: dict, source) -> str:
     if not isinstance(source, dict):
         return str(source or UNVERIFIED)
     ref = kb["kaynaklar"].get(source.get("id", ""), {})
-    parts = [ref.get("kunye") or source.get("id", UNVERIFIED)]
+    # künyeler noktayla biter; "; " ile birleştirirken ".;" olmasın
+    parts = [(ref.get("kunye") or source.get("id", UNVERIFIED)).rstrip(".")]
     if source.get("sayfa") and "s. " not in parts[0]:
         parts.append(f"s. {source['sayfa']}")
     if source.get("uzerinden"):
-        via = kb["kaynaklar"].get(source["uzerinden"], {}).get("kunye", source["uzerinden"])
+        via = kb["kaynaklar"].get(source["uzerinden"], {}).get("kunye", source["uzerinden"]).rstrip(".")
         parts.append(f"{via} üzerinden")
     if ref.get("url") and not source.get("uzerinden"):
         parts.append(ref["url"])
