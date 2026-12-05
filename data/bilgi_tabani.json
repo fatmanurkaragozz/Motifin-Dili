@@ -43,7 +43,7 @@
    "url": "https://en.wikipedia.org/wiki/Kilim_motifs",
    "erisim": "2026-12-05",
    "tur": "ansiklopedi",
-   "not": "Anlamların çoğunu Erbek (Kilim Catalogue No. 1) kaynağına dayandırır. Bu bilgi tabanında Wikipedia, birincil kaynaklara erişim yolu olarak kullanıldı."
+   "not": "Anlamların çoğunu Erbek (Kilim Catalogue No. 1) kaynağına dayandırır. Bu bilgi tabanında Wikipedia, birincil kaynaklara erişim yolu olarak kullanıldı. 2026-12-05'te 26 yorum sayfayla tek tek karşılaştırıldı: yıldız yorumunun kaynağı Erbek değil kilim.com olarak düzeltildi; tarak, haç, sandık ve ejder yorumları sayfa metnine uyduruldu."
   },
   "erbek": {
    "kunye": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990.",
@@ -61,6 +61,11 @@
    "tur": "web_belge",
    "not": "Doğrudan görülmedi; Wikipedia 'Kilim motifs' üzerinden ikincil atıf (Wikipedia erişimi 2016-01-22). Wikipedia bu kaynağı yalnız elibelinde + koçboynuzu birleşimi (cinsiyetlerin kutsal birliği) cümlesi için gösterir; bilgi tabanında da yalnız bu yorum (bereket) ona dayanır. Özgün bağlantı 2026-12-05'te PDF döndürmüyor (114 baytlık HTML); arşiv kopyası 2024-11-25 tarihli, içeriği açılmadı.",
    "arsiv_url": "http://web.archive.org/web/20241125141330/http://dervishbrothers.com/kilimsymbology/Kilimingilizce.pdf"
+  },
+  "kilimcom_yildiz": {
+   "kunye": "\"Star - Yildiz\". kilim.com.",
+   "tur": "ticari_web",
+   "not": "Doğrudan görülmedi; Wikipedia 'Kilim motifs' üzerinden ikincil atıf (Wikipedia kaynak [11], erişim 2025-12-31). Halı/kilim satıcısının sitesidir; akademik kaynak değildir."
   }
  },
  "motifler": [
@@ -167,7 +172,7 @@
    "gorsel_tanim": "",
    "yorumlar": [
     {
-     "yorum": "Koruma; doğum ve evlilikte kullanılır. Yağmuru ve hayat suyunu da simgeleyebilir.",
+     "yorum": "Tarak motifi: koruma; doğum ve evlilikte kullanılır. Yağmuru ve hayat suyunu da simgeleyebilir. (Kaynak yalnız tarak motifini anlatır; el ve parmak için ayrı yorum yoktur.)",
      "bolge": "Anadolu-genel",
      "kaynak": {
       "id": "erbek",
@@ -213,7 +218,7 @@
    "gorsel_tanim": "",
    "yorumlar": [
     {
-     "yorum": "Nazara karşı koruma; nazarı dörde bölerek etkisizleştirdiği düşünülür.",
+     "yorum": "Nazara karşı koruma; nazarı dörde bölmek için kullanılır.",
      "bolge": "Anadolu-genel",
      "kaynak": {
       "id": "erbek",
@@ -239,8 +244,7 @@
      "yorum": "Doğurganlık ve mutluluk; evlilikle ilişkilendirilir.",
      "bolge": "Anadolu-genel",
      "kaynak": {
-      "id": "erbek",
-      "sayfa": "4–30",
+      "id": "kilimcom_yildiz",
       "uzerinden": "wikipedia_kilim_motifs"
      },
      "dogrulama": "ikincil_atif",
@@ -581,7 +585,7 @@
    "gorsel_tanim": "",
    "yorumlar": [
     {
-     "yorum": "Evlilik ve çocuk; bekâr kızların çeyizlerini sandıkta hazırlamasına işaret eder ve doğurganlık motifi olarak görülür.",
+     "yorum": "Evlilik ve çocuk; bekâr kadınların çeyizlerini sandıkta hazırlamasına işaret eder.",
      "bolge": "Anadolu-genel",
      "kaynak": {
       "id": "erbek",

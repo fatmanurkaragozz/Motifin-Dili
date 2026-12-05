@@ -477,3 +477,20 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   - Veri kartı şablonu `docs/kaggle_veri_karti.md`; sayılar paket kurulurken doldurulur.
 - **Not:** 4 Commons görselinde yazar "Photo by auctioneer". Dördü de Commons'ta kamu malı olarak
   işaretli (eski kilimin düz fotoğrafı). Yayımdan önce kullanıcıya bildirildi.
+
+### K-023 · 2026-12-05 · Kaynak denetimi (rapor kaynakçası ve bilgi tabanı)
+- Rapordaki [6]–[22] akademik künyeleri çevrimiçi kayıtlarla karşılaştırıldı; hata yok. [13]'e cilt
+  (vol. 1) eklendi, [17]'de derginin 1973'teki adı (*The Canadian Cartographer*) yazıldı.
+- Erbek: Wikipedia'daki "1998, May Selçuk" künyesi bağımsız kaynaklarla çelişiyor; 1990, İstanbul:
+  Selçuk A.Ş. Yayınları olarak düzeltildi (ayrıntı K-021 düzeltme notu).
+- Hull 1993: doğru (Chronicle Books, ISBN 0-8118-0359-7).
+- Özyurt: künye Wikipedia ile tutarlı; özgün PDF bağlantısı ölü, Wayback arşiv kopyası (2024-11-25) eklendi.
+  İçeriği açılamadı. Wikipedia onu yalnız elibelinde + koçboynuzu birleşimi cümlesi için gösteriyor;
+  bilgi tabanında da yalnız bu yorum ona dayanıyor.
+- Kültür Portalı: sayfa yerinde; 6 yorumun 5'i birebir örtüşüyor. Hayat ağacında "gökyüzü = alt dallar ve
+  gövde" olarak düzeltildi.
+- Wikipedia: 26 ikincil atıf sayfa metni ve atıf numarasıyla karşılaştırıldı. Yıldız yorumunu Wikipedia
+  Erbek'e değil kilim.com "Star - Yildiz" sayfasına dayandırıyor; kaynak `kilimcom_yildiz` olarak
+  düzeltildi, rapora [24] eklendi. Tarak (yalnız tarak motifi anlatılıyor), haç ("etkisizleştirir"
+  çıkarımı kaldırıldı), sandık ("kadınlar"; kaynaksız doğurganlık ibaresi kaldırıldı) ve ejder
+  ("ay tutulması") yorumları sayfa metnine uyduruldu.
