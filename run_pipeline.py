@@ -128,7 +128,7 @@ def _morphology(state: dict) -> None:
     state["clean_labels"], state["components"] = clean, comps
 
 
-MOTIF_MODEL = OUTPUTS_DIR / "model" / "motif_svm.joblib"
+MOTIF_MODEL = OUTPUTS_DIR / "model" / "motif_knn.joblib"   # K-020: k-NN daha dengeli
 MOTIF_MIN_CONF = 0.5
 
 

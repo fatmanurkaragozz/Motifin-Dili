@@ -415,3 +415,43 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   gözle fark edildi. Ham fotoğraflarda kırpım farkı yüzünden pHash eşiği aşılmamıştı. Düzleştirilmiş
   kaynaklarda fark 4'tür. İkisi `kilim_grubu=S7` yapıldı (metadata, synthetic_index, coklu_index);
   gruplanmış değerlendirmede birlikte hareket ederler.
+- **Sonuçlar (2026-12-05, `scripts/train_motifs.py`):**
+  - **Etiketler:** 15 kilimde 245 kutu.
+    - Claude 160 kutu önerdi. Kullanıcı 155'ini kabul etti (%97), 5'ini reddetti, sınıf düzeltmesi
+      yapmadı; 90 kutuyu kendisi ekledi.
+    - Kabul, uzman doğrulaması değil kullanıcı kontrolüdür; raporda böyle belirtilir.
+    - Kullanıcı bir kilimi yanlışlıkla atladı (s); öneriler geri yüklendi ve "kilimi atla" iki
+      basışa bağlandı.
+  - **Negatif örnekler:** 490 aday; hiçbir etiketle örtüşmeyen, görsel başına 2 × pozitif.
+  - **Gruplanmış CV:** 15 kilim grubu, 5 kat.
+    - Ölçülebilen 8 sınıf (en az 2 kilim): göz, el-parmak-tarak, çengel, kurt ağzı, küpe,
+      hayat ağacı, koçboynuzu, yıldız.
+    - Tek kilimde kalan 5 sınıf ölçülemedi: akrep, elibelinde, haç, muska, su yolu. Son modelde
+      yer alırlar.
+  - **Tür sınıflandırması** (8 sınıf):
+
+    | Model | Doğruluk | Makro-F1 |
+    |---|---|---|
+    | çoğunluk tabanı | %23,1 | 0,05 |
+    | k-NN | %51,4 | 0,42 |
+    | SVM | %52,4 | 0,34 |
+
+    - k-NN sınıf F1: göz 0,81, el-parmak-tarak 0,63, küpe 0,61, kurt ağzı 0,52, hayat ağacı 0,47,
+      yıldız 0,29, çengel 0, koçboynuzu 0.
+    - Çengel ve koçboynuzu her kilimde farklı biçimde dokunmuş: S kanca, iri kıvrım ve beyaz Z
+      formları var. Model bir kilimden öğrendiğini diğerine taşıyamıyor.
+  - **Tespit** (motif mi?):
+
+    | Model | Kesinlik | Duyarlılık |
+    |---|---|---|
+    | k-NN | 0,59 | 0,55 |
+    | SVM | 0,85 | 0,21 |
+
+  - **Aday kapsaması:** Etiket kutularının %57'si IoU ≥ 0,5, %85'i IoU ≥ 0,3 ile bir adayla yakalanıyor.
+  - **Karar:** İşlem hattında k-NN kullanılır (`outputs/model/motif_knn.joblib`, güven eşiği 0,5).
+    Hem tür F1'i hem tespit duyarlılığı daha dengeli.
+  - **Sınırlamalar:**
+    - Az etiket.
+    - Etiketlenmemiş gerçek motiflerin negatif sayılması (etiket gürültüsü).
+    - Tek kilimlik sınıflar.
+    - Motif sınırlarının belirsizliği: iç içe motifler, bantlar.
