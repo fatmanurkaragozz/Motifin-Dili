@@ -5,7 +5,7 @@ Her fotoğraf işlem hattından geçirilir; satır başına: fotoğraf (+ buluna
 düzeltilmiş, kuantalanmış, yeniden çizim. Çoklu kilim fotoğrafında sahne ve kilim başına yeniden
 çizim ayrı panele çizilir.
 
-Çıktı: outputs/eval/uctan_uca_panel.jpg (+ uctan_uca_coklu.jpg)
+Çıktı: outputs/eval/<ad>_panel.jpg (+ <ad>_coklu.jpg); varsayılan ad `uctan_uca`
 
 Kullanım:
     python scripts/make_panels.py kilim_dataset/oblique/a.png:uu_a kilim_dataset/kismi/b.jpg:uu_b
@@ -75,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("cases", nargs="+", help="görsel_yolu:çıktı_id")
     p.add_argument("--skip-run", action="store_true")
+    p.add_argument("--name", default="uctan_uca", help="Çıktı adı öneki: outputs/eval/<ad>_panel.jpg, <ad>_coklu.jpg")
     args = p.parse_args(argv)
     rows, multi = [], []
     for case in args.cases:
@@ -92,9 +93,9 @@ def main(argv: list[str] | None = None) -> int:
             rows.append(row_for(Path(src), out))
     (OUTPUTS_DIR / "eval").mkdir(parents=True, exist_ok=True)
     if rows:
-        write_image(OUTPUTS_DIR / "eval" / "uctan_uca_panel.jpg", vstack(rows))
+        write_image(OUTPUTS_DIR / "eval" / f"{args.name}_panel.jpg", vstack(rows))
     if multi:
-        write_image(OUTPUTS_DIR / "eval" / "uctan_uca_coklu.jpg", vstack(multi))
+        write_image(OUTPUTS_DIR / "eval" / f"{args.name}_coklu.jpg", vstack(multi))
     print(f"panel: {len(rows)} satır, çoklu: {len(multi)}")
     return 0
 
