@@ -43,7 +43,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--single", action="store_true",
                    help="Sahne ayrıştırmayı atla, fotoğrafı tek kilim say")
     p.add_argument("--k", default="auto",
-                   help="Renk sayısı: 'auto' (elbow + silhouette) ya da tam sayı")
+                   help="Renk sayısı: 'auto' (K=12 aşırı bölme + CIEDE2000<8 birleştirme, K-018) ya da tam sayı (birleştirme yok)")
     p.add_argument("--steps", default=",".join(STEPS),
                    help=f"Çalıştırılacak aşamalar, virgülle ayrılmış. Seçenekler: {','.join(STEPS)}")
     return p.parse_args(argv)

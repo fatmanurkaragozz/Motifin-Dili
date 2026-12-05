@@ -3,11 +3,19 @@
 Görüntü işleme ile Anadolu kilimlerinin okunması ve dijital olarak yeniden oluşturulması
 (YMH463 Görüntü İşleme dönem projesi).
 
-İnternetten toplanan kilim görsellerine klasik yöntemlerle şu adımlar uygulanır:
-perspektif düzeltme → frekans analizi → renk kuantalama → morfolojik işlemler → motif tanıma →
-bilgi tabanı eşleştirme → dijital yeniden oluşturma.
+İnternetten toplanan kilim fotoğraflarına klasik görüntü işleme yöntemleri uygulanır. Derin öğrenme kullanılmaz.
+
+```
+fotoğraf → sahne ayrıştırma (çoklu kilim) → perspektif düzeltme → Gauss alçak geçiren süzgeç (FFT)
+        → renk kuantalama (Lab K-means) → morfolojik temizlik → motif tanıma (k-NN)
+        → bilgi tabanı ("bilinen yorumlar" + kaynak) → dijital yeniden oluşturma (PNG + SVG)
+```
+
+Sonuçlar: [docs/sonuclar.md](docs/sonuclar.md) · Yöntem kararları: [docs/kararlar.md](docs/kararlar.md)
 
 ## Kurulum
+
+Python 3.11+ gerekir (geliştirme 3.14 ile yapıldı).
 
 ```bash
 python3 -m venv .venv
@@ -15,26 +23,120 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Hızlı kullanım: tek fotoğraf
+
+```bash
+python run_pipeline.py --image kilim_dataset/oblique/commons_145591822.jpg --id deneme
+```
+
+Çıktılar `outputs/deneme/` altına yazılır. Fotoğrafta birden fazla kilim bulunursa her kilim
+`outputs/deneme/k1/`, `k2/` … klasörüne ayrı ayrı işlenir.
+
+| Dosya | İçerik |
+|---|---|
+| `00_sahne.png` | Bulunan kilimler (yalnız çoklu sahnede, klasörün kökünde) |
+| `01_kose.png` | Bulunan köşeler (tek kilimli fotoğrafta) |
+| `02_duzeltilmis.png` | Perspektifi düzeltilmiş kilim |
+| `03_spektrum.png`, `04_filtreli.png` | Genlik spektrumu ve süzülmüş görüntü |
+| `05_kuantalanmis.png`, `05_palet.png`, `06_k_secimi.png` | Renk kuantalama, palet, K tanı grafiği |
+| `07_bilesenler.png` | Morfolojik temizlik sonrası renk bölgeleri |
+| `08_motifler.png`, `motifler.json` | Tanınan motifler (kutu, sınıf, güven) |
+| `bilgi.md` | Tanınan motifler için kaynaklı "bilinen yorumlar" |
+| `09_yeniden.png`, `09_yeniden.svg` | Dijital yeniden çizim |
+| `*.json` | Her aşamanın sayısal sonuçları (mod, K, bileşen sayısı …) |
+
+Seçenekler:
+
+| Seçenek | Anlamı |
+|---|---|
+| `--manual-corners` | Köşeleri fareyle seç (sürükle, büyüteç, ENTER onay) |
+| `--interactive` | Otomatik köşe bulunamazsa döndürme (Mod C) yerine elle seçim penceresi aç |
+| `--single` | Sahne ayrıştırmayı atla, fotoğrafı tek kilim say |
+| `--k 8` | Renk sayısını sabitle (varsayılan `auto`) |
+| `--steps perspektif,frekans,kuantalama` | Yalnız bu aşamaları çalıştır |
+
+Perspektif modları: **A** dört köşe bulundu, homografi uygulandı. **C** köşe bulunamadı (kısmi
+fotoğraf): dokuma yönüne göre döndürüldü. Kullanılan mod `perspektif.json` içinde yazar.
+
+## Veri seti
+
+Görseller git'e alınmaz (telif ve boyut; bkz. `docs/kararlar.md` K-001). Kayıtlar izlenir:
+
+| Dosya | İçerik |
+|---|---|
+| `kilim_dataset/metadata.csv` | 148 görsel: kaynak, lisans, tür (`frontal`/`oblique`/`kismi`), bölge, `kilim_grubu` |
+| `kilim_dataset/candidates/` | Commons aday listeleri, eleme ve seçim kayıtları |
+| `kilim_dataset/annotations/corners_*.csv` | Elle doğrulanmış kilim köşeleri |
+| `kilim_dataset/annotations/motifler.csv` | Motif kutuları (15 kilim, 245 kutu, 13 sınıf) |
+| `kilim_dataset/synthetic/*_index.csv` | Sentetik görsellerin homografisi, köşeleri, tohumu |
+| `data/bilgi_tabani.json` | 21 motif, kaynaklı yorumlar (doğrudan / ikincil atıf) |
+
+128 görsel Wikimedia Commons'tan (CC BY-SA 4.0 / 3.0, kamu malı), 20 görsel satıcı sitesinden alınan
+ekran görüntüsüdür. Satıcı görsellerinin lisansı belirsizdir: yalnız iç ölçümde kullanılır, sentetik veriye
+kaynak olmaz ve yayımlanmaz.
+
+## Baştan yeniden üretme
+
+Adımlar sırayla. İndirme ve elle işaretleme adımları zaman alır; köşe ve motif kayıtları repoda olduğu
+için çoğu adım atlanabilir.
+
+```bash
+# 1) Veri: aday listesi (indirmez) → onaylı indirme → eleme → elle seçim
+python scripts/collect_commons.py
+python scripts/download_candidates.py            # istekler arası bekleme, User-Agent; üzerine yazmaz
+python scripts/filter_dedup.py                   # kısa kenar ≥ 800 px, pHash/dHash kopya eleme
+python scripts/apply_selection.py --selection <secim_commons.csv>
+python scripts/crop_multi.py --selection <secim_commons.csv>   # çoklu kilim fotoğraflarını kırp
+python scripts/add_manual.py --apply             # raw/ altına elle konan görseller
+
+# 2) Elle doğruluk: köşeler (repoda hazır)
+python scripts/mark_corners.py                   # frontal
+python scripts/mark_corners.py --tur oblique
+
+# 3) Sentetik veri (tohumla bayt bayt aynı çıkar)
+python scripts/make_synthetic.py
+
+# 4) Ölçümler → outputs/eval/
+python scripts/eval_perspective.py
+python scripts/plot_perspective.py --methods yok,duz_kenar_kontrast
+python scripts/eval_quantize.py
+python scripts/eval_morphology.py
+
+# 5) Motif tanıma: etiketleme (repoda hazır) → eğitim + gruplanmış CV → outputs/model/
+python scripts/label_motifs.py
+python scripts/train_motifs.py
+
+# 6) Toplu koşu ve paneller
+OMP_NUM_THREADS=3 nice -n 15 python scripts/batch_run.py     # outputs/toplu_ozet.csv
+python scripts/make_panels.py kilim_dataset/oblique/commons_145591822.jpg:uu_145591822
+
+# 7) Kaggle paketi (yükleme yapmaz)
+python scripts/export_kaggle.py
+```
+
+Uzun ölçümler makineyi ısıtabilir; `OMP_NUM_THREADS=3 nice -n 15` ile çekirdek sayısını sınırlayın.
+
+## Testler
+
+```bash
+python -m tests.test_frequency_quantize
+python -m tests.test_morphology_reconstruct
+```
+
 ## Klasör yapısı
 
 | Klasör | İçerik |
 |---|---|
-| `src/` | Aşama modülleri (`perspective`, `frequency`, `quantize`, `morphology`, `motifs`, `knowledge`, `reconstruct`) |
-| `scripts/` | Veri toplama, eleme, sentetik veri ve değerlendirme script'leri |
-| `kilim_dataset/` | `raw/` (orijinaller), `frontal/`, `oblique/`, `synthetic/`, `candidates/`, `metadata.csv` |
-| `data/` | `bilgi_tabani.json` (motif yorumları ve kaynakları) |
-| `docs/` | `kararlar.md` (yöntem kararları ve gerekçeleri) |
-| `outputs/` | Her görselin aşama çıktıları (`outputs/<gorsel_id>/`) |
-| `notebooks/` | Denemeler |
+| `src/` | Aşama modülleri: `scene`, `perspective`, `corner_ui`, `frequency`, `quantize`, `morphology`, `motifs`, `knowledge`, `reconstruct`, `synthetic` |
+| `scripts/` | Veri toplama, etiketleme, sentetik veri, ölçüm, toplu koşu ve dışa aktarım |
+| `kilim_dataset/` | `raw/` (orijinaller, değiştirilmez), `frontal/`, `oblique/`, `kismi/`, `crops/`, `synthetic/`, `annotations/`, `candidates/` |
+| `data/` | `bilgi_tabani.json` |
+| `docs/` | `kararlar.md`, `sonuclar.md`, `kaggle_veri_karti.md` |
+| `outputs/` | Aşama çıktıları, `eval/` ölçümleri, `model/`, `toplu/` (git'e alınmaz) |
+| `tests/` | Birim testleri |
 
-Görseller git'e alınmaz (bkz. `docs/kararlar.md`, K-001).
+## Motif yorumları hakkında
 
-## Kullanım
-
-```bash
-# Wikimedia Commons'tan aday listesi (indirme yapmaz)
-python scripts/collect_commons.py
-
-# İşlem hattı (aşamalar tamamlandıkça)
-python run_pipeline.py --image <gorsel_yolu> --id <gorsel_id>
-```
+Sistem bir motife kesin anlam vermez. Tanınan motif için bilgi tabanındaki **bilinen yorumları**
+kaynağıyla gösterir. Yorumlar bölgeye ve dokuyana göre değişir. Kaynağı bu projede doğrudan okunmayan
+yorumlar "ikincil atıf" olarak işaretlidir.

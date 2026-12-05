@@ -455,3 +455,20 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
     - Etiketlenmemiş gerçek motiflerin negatif sayılması (etiket gürültüsü).
     - Tek kilimlik sınıflar.
     - Motif sınırlarının belirsizliği: iç içe motifler, bantlar.
+
+### K-022 · 2026-12-05 · Toplu koşu ve Kaggle dışa aktarım paketi (Adım 11)
+- **Toplu koşu** (`scripts/batch_run.py`): 148 görselin hepsi işlem hattından geçti, 0 hata,
+  görsel başına medyan 3,0 sn. Özet `outputs/toplu_ozet.csv`. Sonuçlar `docs/sonuclar.md` bölüm 7.
+- **Kaggle paketi** (`scripts/export_kaggle.py` → `outputs/kaggle/motifin-dili-kilim/`, ~390 MB):
+  - Yalnız Commons görselleri (128) ve onlardan üretilen sentetik set (265 + 25 sahne + 53 kaynak).
+    Satıcı görselleri ve ek açıklamalardaki satıcı satırları (`corners_oblique` 9 satır) çıkarılır.
+  - Lisans dosya başınadır: gerçek fotoğraflar Commons'taki özgün lisanslarıyla (CC BY-SA 4.0 / 3.0,
+    kamu malı), sentetik görseller ve ek açıklamalar CC BY-SA 4.0 ile. BY-SA 3.0 kaynaktan türetilen
+    görselin 4.0 ile dağıtılmasına 3.0 lisansı izin verir (sonraki sürüm, aynı öğeler).
+  - `CREDITS.csv`: her dosya için yazar, lisans, kaynak bağlantısı ve yapılan değişiklik (BY-SA atıf şartı).
+  - Kaggle'daki paket lisansı alanı `CC-BY-SA-4.0`; ayrıntı `LICENSE.txt` ve `CREDITS.csv`'de.
+  - `dataset-metadata.json` içinde `isPrivate: true` ve kullanıcı adı yer tutucusu
+    (`KULLANICI_ADI`). Yükleme yapılmadı; yayımlama kararı kullanıcınındır.
+  - Veri kartı şablonu `docs/kaggle_veri_karti.md`; sayılar paket kurulurken doldurulur.
+- **Not:** 4 Commons görselinde yazar "Photo by auctioneer". Dördü de Commons'ta kamu malı olarak
+  işaretli (eski kilimin düz fotoğrafı). Yayımdan önce kullanıcıya bildirildi.
