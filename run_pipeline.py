@@ -9,10 +9,14 @@ Perspektif aşaması (K-013):
 1. Sahne ayrıştırma: birden fazla kilim varsa her biri köşelerinden ayrı düzeltilir.
 2. Tek kilim: Mod A (köşe). Bulunamazsa `--interactive` ile elle köşe seçimi, yoksa Mod C (döndürme).
 3. `--manual-corners`: doğrudan elle köşe seçimi (seçim önbelleğe yazılır).
+4. `--corners x1,y1,…,x4,y4`: köşeler dışarıdan verilir (web arayüzü, K-025); `--rotate`: doğrudan Mod C.
+
+Programdan kullanım: `run(image, out_dir, ...)` (web sunucusu bunu çağırır); `main()` yalnız CLI'dir.
 
 Örnek:
     python run_pipeline.py --image kilim_dataset/oblique/x.jpg --id x
     python run_pipeline.py --image ... --id ... --manual-corners --k 6 --steps perspektif,frekans
+    python run_pipeline.py --image ... --out-dir /tmp/a --corners 10,12,900,30,880,700,20,690
 """
 from __future__ import annotations
 
@@ -30,6 +34,12 @@ from src.plots import plot_k_selection
 
 STEPS = ["perspektif", "frekans", "kuantalama", "morfoloji", "motif", "bilgi", "yeniden"]
 MULTI_MIN_RATIO = 0.25   # ikinci bir bölge, en büyüğün en az bu oranındaysa ayrı kilim sayılır
+# Motif modelleri: klasik (varsayılan, K-020) ve derin öğrenme karşılaştırmaları (K-024)
+MOTIF_MODELS = {
+    "klasik": OUTPUTS_DIR / "model" / "motif_knn.joblib",
+    "dinov2": OUTPUTS_DIR / "model" / "motif_knn_dinov2.joblib",
+    "birlesik": OUTPUTS_DIR / "model" / "motif_knn_birlesik.joblib",
+}
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -46,35 +56,58 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                    help="Renk sayısı: 'auto' (K=12 aşırı bölme + CIEDE2000<8 birleştirme, K-018) ya da tam sayı (birleştirme yok)")
     p.add_argument("--steps", default=",".join(STEPS),
                    help=f"Çalıştırılacak aşamalar, virgülle ayrılmış. Seçenekler: {','.join(STEPS)}")
+    p.add_argument("--out-dir", type=Path, default=None,
+                   help="Çıktı klasörü (verilmezse outputs/<id>/)")
+    p.add_argument("--corners", default=None,
+                   help="Köşeler x1,y1,x2,y2,x3,y3,x4,y4 (özgün görsel pikseli); otomatik köşe bulma atlanır")
+    p.add_argument("--rotate", action="store_true", help="Köşe arama, doğrudan Mod C (döndürme)")
+    p.add_argument("--motif-oznitelik", default="klasik", choices=sorted(MOTIF_MODELS),
+                   help="Motif modeli: klasik (varsayılan) ya da karşılaştırma modelleri (K-024)")
     return p.parse_args(argv)
 
 
-def main(argv: list[str] | None = None) -> int:
-    args = parse_args(argv)
+def parse_corners(text: str) -> np.ndarray:
+    """'x1,y1,…,x4,y4' → 4×2 dizi. Hatalı girdide ValueError."""
+    vals = [float(v) for v in text.split(",")]
+    if len(vals) != 8 or not all(np.isfinite(vals)):
+        raise ValueError("köşeler 8 sayı olmalı: x1,y1,x2,y2,x3,y3,x4,y4")
+    return np.array(vals, np.float64).reshape(4, 2)
+
+
+def run(image: np.ndarray, out: Path, *, steps: list[str] | None = None, k: int | None = None,
+        corners: np.ndarray | None = None, rotate: bool = False, single: bool = False,
+        manual: bool = False, interactive: bool = False, motif_oznitelik: str = "klasik",
+        verbose: bool = True) -> dict:
+    """İşlem hattını bir görsel üzerinde çalıştırır; çıktılar `out` altına yazılır.
+
+    Dönüş: {"cikti": out, "kilimler": [{"cikti", "mod", "atlanan": [...]}]}.
+    """
     cfg = PipelineConfig()
-    steps = [s.strip() for s in args.steps.split(",") if s.strip()]
+    steps = list(STEPS) if steps is None else steps
     unknown = set(steps) - set(STEPS)
     if unknown:
-        print(f"Bilinmeyen aşama(lar): {', '.join(sorted(unknown))}", file=sys.stderr)
-        return 2
-
-    out = output_dir(args.id)
-    image = read_image(args.image)
-    k = None if args.k == "auto" else int(args.k)
+        raise ValueError(f"Bilinmeyen aşama(lar): {', '.join(sorted(unknown))}")
+    if motif_oznitelik not in MOTIF_MODELS:
+        raise ValueError(f"Bilinmeyen motif özniteliği: {motif_oznitelik}")
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    say = print if verbose else (lambda *a, **kw: None)
 
     # Perspektif aşaması bir ya da birden çok "kilim öğesi" üretir; sonraki aşamalar her biri için
     # ayrı çalışır. Perspektif istenmemişse fotoğrafın kendisi tek öğedir.
     if "perspektif" in steps:
-        items = _perspective(image, out, args, cfg)
-        print(f"[tamam] perspektif: {len(items)} kilim → " + ", ".join(it["mod"] for it in items))
+        items = _perspective(image, out, cfg, corners=corners, rotate=rotate, single=single,
+                             manual=manual, interactive=interactive)
+        say(f"[tamam] perspektif: {len(items)} kilim → " + ", ".join(it["mod"] for it in items))
     else:
         items = [{"image": image, "out": out, "mod": "yok"}]
 
-    # Motif ve bilgi aşamaları henüz yer tutucudur (Adım 9-10). Her aşama kendi ön koşulunu
-    # denetler; uygulanmamış aşama atlanır, ona bağlı olmayanlar çalışmaya devam eder.
+    # Her aşama kendi ön koşulunu denetler; koşulu sağlanmayan aşama atlanır, ona bağlı olmayanlar
+    # çalışmaya devam eder.
+    result = {"cikti": out, "kilimler": []}
     for it in items:
         proc, _ = resize_max_side(it["image"], cfg.max_side_process)   # bellek/süre sınırı
-        state = {"image": proc, "out": it["out"], "cfg": cfg}
+        state = {"image": proc, "out": it["out"], "cfg": cfg, "motif_oznitelik": motif_oznitelik}
         actions = {
             "frekans": lambda: _frequency(state),
             "kuantalama": lambda: _quantize(state, k),
@@ -83,17 +116,38 @@ def main(argv: list[str] | None = None) -> int:
             "bilgi": lambda: _knowledge(state),
             "yeniden": lambda: _reconstruct(state),
         }
+        skipped = []
         for step in STEPS[1:]:
             if step not in steps:
                 continue
             try:
                 actions[step]()
-                print(f"[tamam] {step} ({it['out'].name})")
-            except NotImplementedError as exc:
-                print(f"[atlandı] {step} ({it['out'].name}): {exc}")
-            except MissingInput as exc:
-                print(f"[atlandı] {step} ({it['out'].name}): {exc}")
-    print(f"Çıktı klasörü: {out}")
+                say(f"[tamam] {step} ({it['out'].name})")
+            except (NotImplementedError, MissingInput) as exc:
+                skipped.append(step)
+                say(f"[atlandı] {step} ({it['out'].name}): {exc}")
+        result["kilimler"].append({"cikti": it["out"], "mod": it["mod"], "atlanan": skipped})
+    say(f"Çıktı klasörü: {out}")
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    steps = [s.strip() for s in args.steps.split(",") if s.strip()]
+    unknown = set(steps) - set(STEPS)
+    if unknown:
+        print(f"Bilinmeyen aşama(lar): {', '.join(sorted(unknown))}", file=sys.stderr)
+        return 2
+    try:
+        corners = parse_corners(args.corners) if args.corners else None
+    except ValueError as exc:
+        print(f"--corners: {exc}", file=sys.stderr)
+        return 2
+    out = args.out_dir if args.out_dir else output_dir(args.id)
+    image = read_image(args.image)
+    k = None if args.k == "auto" else int(args.k)
+    run(image, out, steps=steps, k=k, corners=corners, rotate=args.rotate, single=args.single,
+        manual=args.manual_corners, interactive=args.interactive, motif_oznitelik=args.motif_oznitelik)
     return 0
 
 
@@ -128,7 +182,6 @@ def _morphology(state: dict) -> None:
     state["clean_labels"], state["components"] = clean, comps
 
 
-MOTIF_MODEL = OUTPUTS_DIR / "model" / "motif_knn.joblib"   # K-020: k-NN daha dengeli
 MOTIF_MIN_CONF = 0.5
 
 
@@ -137,21 +190,30 @@ def _motifs(state: dict) -> None:
     import joblib
 
     _need(state, "components", "morfoloji")
-    if not MOTIF_MODEL.exists():
-        raise MissingInput(f"motif modeli yok ({MOTIF_MODEL.name}); önce scripts/train_motifs.py")
-    bundle = joblib.load(MOTIF_MODEL)
+    model_path = MOTIF_MODELS[state.get("motif_oznitelik", "klasik")]
+    if not model_path.exists():
+        raise MissingInput(f"motif modeli yok ({model_path.name}); önce scripts/train_motifs.py")
+    bundle = joblib.load(model_path)
+    feats = bundle.get("oznitelik", "klasik")
     labels, out = state["clean_labels"], state["out"]
     cands = motifs.group_components(state["components"], image_area=labels.size)
     dets = []
     if cands:
-        X = np.stack([motifs.box_features(labels, c.bbox) for c in cands])
+        boxes = [c.bbox for c in cands]
+        parts = []
+        if feats in ("klasik", "birlesik"):
+            parts.append(np.stack([motifs.box_features(labels, b) for b in boxes]))
+        if feats in ("dinov2", "birlesik"):
+            from src.deep_features import box_deep_features
+            parts.append(box_deep_features(state["image"], boxes))
+        X = np.hstack(parts)
         for c, (cls, conf) in zip(cands, motifs.predict(bundle["model"], X, MOTIF_MIN_CONF)):
             if cls not in (bundle["negatif"], "diger"):
                 dets.append({"sinif": cls, "bbox": tuple(int(v) for v in c.bbox), "guven": round(conf, 3)})
     dets = motifs.nms(dets, 0.3)
     base = reconstruct.render_label_map(labels, state["quant"].palette_bgr)
     write_image(out / "08_motifler.png", reconstruct.overlay_motifs(base, dets))
-    save_json(out / "motifler.json", {"model": MOTIF_MODEL.name, "esik": MOTIF_MIN_CONF, "aday": len(cands),
+    save_json(out / "motifler.json", {"model": model_path.name, "esik": MOTIF_MIN_CONF, "aday": len(cands),
                                       "tespit": [{**d, "bbox": list(d["bbox"])} for d in dets]})
     state["detections"] = dets
 
@@ -245,15 +307,33 @@ def _rectified(image: np.ndarray, corners: np.ndarray, out: Path, info: dict) ->
     return {"image": flat, "out": out, "mod": info["mod"]}
 
 
-def _perspective(image: np.ndarray, out: Path, args: argparse.Namespace, cfg: PipelineConfig
+def _rotation_mode(image: np.ndarray, out: Path, reason: str) -> list[dict]:
+    """Mod C: köşe yok; dokuma yönüne göre döndürme."""
+    angle, conf = perspective.estimate_rotation(image)
+    rotated, M = perspective.rotate_image(image, angle)
+    write_image(out / "02_duzeltilmis.png", rotated)
+    save_json(out / "perspektif.json", {"mod": "C", "aci": round(angle, 2), "guven": round(conf, 2),
+                                        "neden": reason, "donusum": M.tolist()})
+    return [{"image": rotated, "out": out, "mod": "C"}]
+
+
+def _perspective(image: np.ndarray, out: Path, cfg: PipelineConfig, *, corners: np.ndarray | None = None,
+                 rotate: bool = False, single: bool = False, manual: bool = False, interactive: bool = False
                  ) -> list[dict]:
-    if args.manual_corners:
+    if corners is not None:                              # dışarıdan verilen köşeler (web arayüzü)
+        corners = perspective.order_corners(np.asarray(corners, np.float64))
+        _overlay(image, [("kullanici", corners)], out / "01_kose.png")
+        return [_rectified(image, corners, out, {"mod": "A", "yontem": "kullanici"})]
+    if rotate:
+        return _rotation_mode(image, out, "kullanıcı köşe görünmüyor dedi")
+
+    if manual:
         corners = perspective.select_corners_manual(image, out / "corners_manual.json")
         if corners is not None:
             _overlay(image, [("elle", corners)], out / "01_kose.png")
             return [_rectified(image, corners, out, {"mod": "A", "yontem": "elle"})]
 
-    if not args.single:
+    if not single:
         regions = [r for r in scene.find_kilims(image)
                    if perspective.quad_check(r.corners, image.shape)[0]]
         if regions:
@@ -271,18 +351,12 @@ def _perspective(image: np.ndarray, out: Path, args: argparse.Namespace, cfg: Pi
         _overlay(image, [(f"A {res.method}", res.corners)], out / "01_kose.png")
         return [_rectified(image, res.corners, out, {"mod": "A", "yontem": res.method,
                                                      "skor": round(res.score, 2), "neden": res.reason})]
-    if args.interactive:
+    if interactive:
         corners = perspective.select_corners_manual(image, out / "corners_manual.json")
         if corners is not None:
             _overlay(image, [("elle", corners)], out / "01_kose.png")
             return [_rectified(image, corners, out, {"mod": "A", "yontem": "elle", "neden": res.reason})]
-
-    angle, conf = perspective.estimate_rotation(image)
-    rotated, M = perspective.rotate_image(image, angle)
-    write_image(out / "02_duzeltilmis.png", rotated)
-    save_json(out / "perspektif.json", {"mod": "C", "aci": round(angle, 2), "guven": round(conf, 2),
-                                        "neden": res.reason, "donusum": M.tolist()})
-    return [{"image": rotated, "out": out, "mod": "C"}]
+    return _rotation_mode(image, out, res.reason)
 
 
 if __name__ == "__main__":

@@ -58,7 +58,11 @@ class Candidate:
 def motif_mask(labels: np.ndarray, bbox: tuple[int, int, int, int]) -> np.ndarray:
     """Kutu içindeki motif maskesi: kutunun dış halkasındaki baskın renk dışındaki pikseller."""
     x, y, w, h = bbox
-    crop = labels[y:y + h, x:x + w]
+    return crop_mask(labels[y:y + h, x:x + w])
+
+
+def crop_mask(crop: np.ndarray) -> np.ndarray:
+    """Etiket kesitinin motif maskesi (bkz. motif_mask); döndürülmüş/aynalanmış kesitlerde de kullanılır."""
     if crop.size == 0:
         return np.zeros((1, 1), np.uint8)
     ring = np.concatenate([crop[0], crop[-1], crop[:, 0], crop[:, -1]])
@@ -194,12 +198,15 @@ def nms(dets: list[dict], thr: float = 0.3) -> list[dict]:
 
 
 # --- Sınıflandırıcı ---------------------------------------------------------------------------
-def make_classifier(kind: str):
+def make_classifier(kind: str, features: str = "klasik"):
+    """`features="dinov2"`: L2 normlu ağ öznitelikleri; k-NN kosinüs uzaklığıyla, ölçeklemesiz (K-024)."""
     from sklearn.neighbors import KNeighborsClassifier
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
     from sklearn.svm import SVC
 
+    if kind == "knn" and features == "dinov2":
+        return KNeighborsClassifier(n_neighbors=3, weights="distance", metric="cosine")
     if kind == "knn":
         return make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=3, weights="distance"))
     if kind == "svm":

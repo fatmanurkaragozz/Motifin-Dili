@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Motif tanıma: veri hazırlama, gruplanmış çapraz doğrulama, son model (plan Adım 9, K-020).
+"""Motif tanıma: veri hazırlama, gruplanmış çapraz doğrulama, son model (plan Adım 9, K-020, K-024).
 
 Veri:
 - Etiketler: annotations/motifler.csv (yalnızca durum=tamam olan görseller; kullanıcı kontrolünden
@@ -9,17 +9,29 @@ Veri:
   (IoU < 0,1 ve merkezi etiket kutusunda değil) aday bölgeler; görsel başına en çok 2 × pozitif.
   Not: kullanıcının etiketlemediği gerçek motifler de negatif olabilir (etiket gürültüsü).
 
-Ölçümler (kilim grubuna göre gruplanmış k katlı CV; aynı kilimin örnekleri aynı katta):
-1. Tür sınıflandırması: yalnız pozitif örnekler, motif sınıfları arasında. Makro-F1, doğruluk,
-   sınıf başına P/R/F1, karışıklık matrisi; taban: çoğunluk sınıfı. Örneği 2'den az kilimde olan
-   sınıflar ayrıca raporlanır (gruplanmış CV'de test edilemez).
+Öznitelikler (`--oznitelik`, virgülle birden çok):
+- klasik: Hu momentleri, kontur ölçüleri, simetri, HOG, Fourier tanımlayıcıları, renk sayısı (352 boyut).
+- dinov2: hazır eğitilmiş DINOv2 ViT-S/14 CLS vektörü (384 boyut, kosinüs k-NN); yalnız karşılaştırma
+  amaçlıdır, ağ eğitilmez (src/deep_features.py).
+- birlesik: ikisinin yan yana birleşimi.
+
+Çoğaltma (`--cogaltma`): yalnız eğitim katındaki pozitiflere yatay/dikey aynalama ve 180° döndürme
+eklenir. Test katına girmez (sızıntı yok). 90° döndürme kullanılmaz: dik duran motiflerin yönü anlamlıdır.
+
+Ölçümler (kilim grubuna göre gruplanmış k katlı CV; aynı kilimin örnekleri aynı katta; katlar öznitelikten
+bağımsızdır, üç öznitelik türü aynı katlarla ölçülür):
+1. Tür sınıflandırması: yalnız pozitif örnekler, en az 2 kilimde görülen sınıflar. Makro-F1, doğruluk,
+   sınıf başına P/R/F1, karışıklık matrisi; taban: çoğunluk sınıfı.
 2. Tespit: pozitif + negatif; "motif mi?" ikili P/R ve tüm sınıflarda makro-F1.
 3. Aday kapsaması: etiket kutularının ne kadarı bir adayla (IoU ≥ 0,5 / 0,3) yakalanıyor.
 
-Çıktılar: outputs/eval/motif_*.csv/json/png, outputs/model/motif_<tür>.joblib
+Çıktılar: outputs/eval/ozet_motif[_<etiket>].json, motif_karisiklik_<model>[_<etiket>].png,
+motif_karsilastirma.csv (birden çok koşu), outputs/model/motif_<model>[_<etiket>].joblib.
+Etiket: öznitelik + çoğaltma (ör. "dinov2_cog"); klasik ve çoğaltmasız koşu eski dosya adlarını kullanır.
 
 Kullanım:
     python scripts/train_motifs.py
+    python scripts/train_motifs.py --oznitelik klasik,dinov2,birlesik --cogaltma
 """
 from __future__ import annotations
 
@@ -29,7 +41,6 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-import cv2
 import joblib
 import numpy as np
 
@@ -40,11 +51,14 @@ from src.config import DATASET_DIR, METADATA_CSV, OUTPUTS_DIR, SEED, SYNTHETIC_D
 from src.frequency import auto_sigma, gaussian_lowpass, sigma_to_cutoff  # noqa: E402
 from src.io_utils import read_csv_rows, read_image, write_csv_rows  # noqa: E402
 from src.morphology import auto_params, clean_label_map, extract_components  # noqa: E402
-from src.motifs import NEGATIVE, box_features, group_components, iou, make_classifier  # noqa: E402
+from src.motifs import (NEGATIVE, box_features, crop_mask, extract_features, group_components,  # noqa: E402
+                        iou, make_classifier)
 from src.quantize import quantize  # noqa: E402
 
 EVAL_DIR = OUTPUTS_DIR / "eval"
 MODEL_DIR = OUTPUTS_DIR / "model"
+FEATURE_KINDS = ("klasik", "dinov2", "birlesik")
+AUG_TRANSFORMS = ("yatay", "dikey", "r180")
 
 
 def label_map(img: np.ndarray) -> np.ndarray:
@@ -52,7 +66,19 @@ def label_map(img: np.ndarray) -> np.ndarray:
     return clean_label_map(q.labels, method="cogunluk")
 
 
-def build_dataset(rng: np.random.Generator) -> tuple[list[dict], dict]:
+def _transform(arr: np.ndarray, t: str) -> np.ndarray:
+    from src.deep_features import apply_transform  # torch gerektirmez
+    return apply_transform(arr, t)
+
+
+def klasik_aug(L: np.ndarray, bbox) -> np.ndarray:
+    """Pozitif kutunun aynalanmış/döndürülmüş kesitlerinden klasik öznitelikler (3 satır)."""
+    x, y, w, h = bbox
+    crop = L[y:y + h, x:x + w]
+    return np.stack([extract_features(crop_mask(c), c) for c in (_transform(crop, t) for t in AUG_TRANSFORMS)])
+
+
+def build_dataset(rng: np.random.Generator, augment: bool) -> tuple[list[dict], dict]:
     status = {r["id"]: r for r in read_csv_rows(DATASET_DIR / "annotations" / "motifler_durum.csv")}
     boxes = [b for b in read_csv_rows(DATASET_DIR / "annotations" / "motifler.csv")
              if status.get(b["id"], {}).get("durum") == "tamam"]
@@ -68,7 +94,8 @@ def build_dataset(rng: np.random.Generator) -> tuple[list[dict], dict]:
         gts = [(int(b["x"]), int(b["y"]), int(b["w"]), int(b["h"])) for b in bs]
         for b, bb in zip(bs, gts):
             samples.append({"id": sid, "grup": group, "sinif": b["sinif"], "bbox": bb,
-                            "kaynak": b.get("kaynak", ""), "x": box_features(L, bb)})
+                            "kaynak": b.get("kaynak", ""), "x": box_features(L, bb),
+                            "aug": klasik_aug(L, bb) if augment else None})
         _, min_area = auto_params(L.shape)
         cands = group_components(extract_components(L, min_area), image_area=L.size)
         for bb in gts:                                   # aday kapsaması
@@ -84,17 +111,63 @@ def build_dataset(rng: np.random.Generator) -> tuple[list[dict], dict]:
         take = rng.permutation(len(negs))[: 2 * len(gts)]
         for j in take:
             samples.append({"id": sid, "grup": group, "sinif": NEGATIVE, "bbox": negs[j].bbox,
-                            "kaynak": "aday", "x": box_features(L, negs[j].bbox)})
+                            "kaynak": "aday", "x": box_features(L, negs[j].bbox), "aug": None})
         print(f"  {sid}: {len(gts)} motif, {len(take)} negatif (aday {len(cands)})", flush=True)
     return samples, coverage
 
 
-def grouped_cv(X, y, groups, kind: str, n_splits: int):
+def dinov2_features(samples: list[dict], augment: bool) -> tuple[np.ndarray, list]:
+    """Görsel başına önbellekli DINOv2 öznitelikleri; çoğaltmada pozitiflerin dönüşümleri de."""
+    from src.deep_features import DIM, box_deep_features
+    X = np.zeros((len(samples), DIM), np.float32)
+    aug: list = [None] * len(samples)
+    by_id: dict[str, list[int]] = {}
+    for i, s in enumerate(samples):
+        by_id.setdefault(s["id"], []).append(i)
+    for sid, idx in by_id.items():
+        img = read_image(SYNTHETIC_DIR / "kaynak" / f"{sid}.jpg")
+        X[idx] = box_deep_features(img, [samples[i]["bbox"] for i in idx], cache_id=sid)
+        if augment:
+            pos = [i for i in idx if samples[i]["sinif"] != NEGATIVE]
+            per_t = [box_deep_features(img, [samples[i]["bbox"] for i in pos], cache_id=sid, transform=t)
+                     for t in AUG_TRANSFORMS]
+            for k, i in enumerate(pos):
+                aug[i] = np.stack([m[k] for m in per_t])
+        print(f"  dinov2 {sid}: {len(idx)} kesit", flush=True)
+    return X, aug
+
+
+def feature_matrix(samples: list[dict], kind: str, augment: bool, cache: dict) -> tuple[np.ndarray, list]:
+    if kind not in cache:
+        if kind == "klasik":
+            cache[kind] = (np.stack([s["x"] for s in samples]), [s["aug"] for s in samples])
+        elif kind == "dinov2":
+            cache[kind] = dinov2_features(samples, augment)
+        elif kind == "birlesik":
+            Xk, Ak = feature_matrix(samples, "klasik", augment, cache)
+            Xd, Ad = feature_matrix(samples, "dinov2", augment, cache)
+            A = [None if a is None else np.hstack([a, b]) for a, b in zip(Ak, Ad)]
+            cache[kind] = (np.hstack([Xk, Xd]), A)
+        else:
+            raise ValueError(kind)
+    return cache[kind]
+
+
+def _fit(kind: str, feats: str, X, y, aug):
+    """Eğitim katı + (varsa) pozitiflerin çoğaltılmış kopyaları."""
+    extra = [(a, lab) for a, lab in zip(aug, y) if a is not None] if aug is not None else []
+    if extra:
+        X = np.vstack([X] + [a for a, _ in extra])
+        y = np.concatenate([y] + [np.array([lab] * len(a), dtype=object) for a, lab in extra])
+    return make_classifier(kind, "dinov2" if feats == "dinov2" else "klasik").fit(X, y)
+
+
+def grouped_cv(X, y, groups, kind: str, feats: str, n_splits: int, aug=None):
     from sklearn.model_selection import GroupKFold
     pred = np.empty(len(y), dtype=object)
     proba_max = np.zeros(len(y))
     for tr, te in GroupKFold(n_splits=n_splits).split(X, y, groups):
-        model = make_classifier(kind).fit(X[tr], y[tr])
+        model = _fit(kind, feats, X[tr], y[tr], [aug[i] for i in tr] if aug is not None else None)
         p = model.predict_proba(X[te])
         pred[te] = model.classes_[np.argmax(p, axis=1)]
         proba_max[te] = p.max(axis=1)
@@ -134,15 +207,10 @@ def plot_confusion(y_true, y_pred, labels, path: Path, title: str) -> None:
     plt.close(fig)
 
 
-def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--folds", type=int, default=5)
-    args = p.parse_args(argv)
-    EVAL_DIR.mkdir(parents=True, exist_ok=True)
-    MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    rng = np.random.default_rng(SEED)
-    samples, coverage = build_dataset(rng)
-    X = np.stack([s["x"] for s in samples])
+def evaluate(samples, coverage, feats: str, augment: bool, folds_arg: int, cache: dict) -> dict:
+    tag = "" if (feats == "klasik" and not augment) else f"_{feats}{'_cog' if augment else ''}"
+    X, aug = feature_matrix(samples, feats, augment, cache)
+    aug = aug if augment else None
     y = np.array([s["sinif"] for s in samples], dtype=object)
     g = np.array([s["grup"] for s in samples], dtype=object)
     pos = y != NEGATIVE
@@ -150,44 +218,77 @@ def main(argv: list[str] | None = None) -> int:
     groups_per_class = {c: len({s["grup"] for s in samples if s["sinif"] == c}) for c in set(y[pos])}
     testable = sorted(c for c, n in groups_per_class.items() if n >= 2)
     n_groups = len(set(g[pos]))
-    folds = min(args.folds, n_groups)
-    summary: dict = {"ornek": {"pozitif": int(pos.sum()), "negatif": int((~pos).sum()),
+    folds = min(folds_arg, n_groups)
+    summary: dict = {"oznitelik": feats, "cogaltma": augment, "boyut": int(X.shape[1]),
+                     "ornek": {"pozitif": int(pos.sum()), "negatif": int((~pos).sum()),
                                "kilim_grubu": n_groups, "kat": folds},
                      "sinif_ornek": dict(Counter(y[pos])), "sinif_kilim": groups_per_class,
                      "gruplu_cv_ile_olculemeyen": sorted(c for c, n in groups_per_class.items() if n < 2),
                      "aday_kapsamasi": {"iou>=0.5": round(coverage["iou50"] / max(coverage["n"], 1), 3),
                                         "iou>=0.3": round(coverage["iou30"] / max(coverage["n"], 1), 3),
                                         "n": coverage["n"]}}
-    majority = Counter(y[pos]).most_common(1)[0][0]
     rows = []
     for kind in ("knn", "svm"):
-        # 1) Tür: yalnız pozitif, yalnız en az 2 kilimde görülen sınıflar
         mask = pos & np.isin(y, testable)
-        pred, conf = grouped_cv(X[mask], y[mask], g[mask], kind, folds)
-        rep = report(y[mask], pred, testable)
-        base = report(y[mask], np.array([Counter(y[mask]).most_common(1)[0][0]] * mask.sum(), dtype=object), testable)
+        idx = np.flatnonzero(mask)
+        sub_aug = [aug[i] for i in idx] if aug is not None else None
+        pred, conf = grouped_cv(X[idx], y[idx], g[idx], kind, feats, folds, sub_aug)
+        rep = report(y[idx], pred, testable)
+        base = report(y[idx], np.array([Counter(y[idx]).most_common(1)[0][0]] * len(idx), dtype=object), testable)
         summary[f"tur_{kind}"] = {**rep, "taban_cogunluk_makro_f1": base["makro_f1"],
                                   "taban_cogunluk_dogruluk": base["dogruluk"]}
-        plot_confusion(y[mask], pred, testable, EVAL_DIR / f"motif_karisiklik_{kind}.png",
-                       f"Motif türü ({kind.upper()}), gruplanmış CV")
-        # 2) Tespit: pozitif + negatif
-        dmask = np.isin(y, testable + [NEGATIVE])
-        dpred, _ = grouped_cv(X[dmask], y[dmask], g[dmask], kind, folds)
-        is_m, pred_m = y[dmask] != NEGATIVE, dpred != NEGATIVE
+        plot_confusion(y[idx], pred, testable, EVAL_DIR / f"motif_karisiklik_{kind}{tag}.png",
+                       f"Motif türü ({kind.upper()}, {feats}{', çoğaltma' if augment else ''}), gruplanmış CV")
+        didx = np.flatnonzero(np.isin(y, testable + [NEGATIVE]))
+        d_aug = [aug[i] for i in didx] if aug is not None else None
+        dpred, _ = grouped_cv(X[didx], y[didx], g[didx], kind, feats, folds, d_aug)
+        is_m, pred_m = y[didx] != NEGATIVE, dpred != NEGATIVE
         tp = int((is_m & pred_m).sum())
         summary[f"tespit_{kind}"] = {
             "motif_kesinlik": round(tp / max(pred_m.sum(), 1), 3), "motif_duyarlilik": round(tp / max(is_m.sum(), 1), 3),
-            **{k: v for k, v in report(y[dmask], dpred, testable + [NEGATIVE]).items() if k != "sinif"}}
-        for s_i, (yt, yp, c) in enumerate(zip(y[mask], pred, conf)):
+            **{k: v for k, v in report(y[didx], dpred, testable + [NEGATIVE]).items() if k != "sinif"}}
+        for yt, yp, c in zip(y[idx], pred, conf):
             rows.append({"model": kind, "dogru": yt, "tahmin": yp, "guven": round(float(c), 3)})
-        # Son model: tüm sınıflar (test edilemeyenler dahil) + negatif
-        model = make_classifier(kind).fit(X, y)
+        # Son model: tüm sınıflar (test edilemeyenler dahil) + negatif (+ çoğaltma)
+        model = _fit(kind, feats, X, y, aug)
         joblib.dump({"model": model, "siniflar": list(model.classes_), "negatif": NEGATIVE,
-                     "oznitelik_boyutu": X.shape[1]}, MODEL_DIR / f"motif_{kind}.joblib")
-    summary["taban_sinif"] = majority
-    write_csv_rows(EVAL_DIR / "motif_tahminler.csv", rows, ["model", "dogru", "tahmin", "guven"])
-    (EVAL_DIR / "ozet_motif.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({k: v for k, v in summary.items() if not k.startswith("tur_") or True}, ensure_ascii=False, indent=1)[:4000])
+                     "oznitelik": feats, "cogaltma": augment, "oznitelik_boyutu": X.shape[1]},
+                    MODEL_DIR / f"motif_{kind}{tag}.joblib")
+    summary["taban_sinif"] = Counter(y[pos]).most_common(1)[0][0]
+    write_csv_rows(EVAL_DIR / f"motif_tahminler{tag}.csv", rows, ["model", "dogru", "tahmin", "guven"])
+    (EVAL_DIR / f"ozet_motif{tag}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    return summary
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--folds", type=int, default=5)
+    p.add_argument("--oznitelik", default="klasik", help="klasik, dinov2, birlesik (virgülle birden çok)")
+    p.add_argument("--cogaltma", action="store_true", help="Eğitim katında aynalama + 180° döndürme")
+    args = p.parse_args(argv)
+    kinds = [k.strip() for k in args.oznitelik.split(",") if k.strip()]
+    bad = [k for k in kinds if k not in FEATURE_KINDS]
+    if bad:
+        p.error(f"bilinmeyen öznitelik: {bad}")
+    EVAL_DIR.mkdir(parents=True, exist_ok=True)
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    samples, coverage = build_dataset(np.random.default_rng(SEED), args.cogaltma)
+    cache: dict = {}
+    table = []
+    for feats in kinds:
+        s = evaluate(samples, coverage, feats, args.cogaltma, args.folds, cache)
+        row = {"oznitelik": feats, "cogaltma": int(args.cogaltma)}
+        for kind in ("knn", "svm"):
+            t, d = s[f"tur_{kind}"], s[f"tespit_{kind}"]
+            row |= {f"{kind}_dogruluk": t["dogruluk"], f"{kind}_makro_f1": t["makro_f1"],
+                    f"{kind}_kesinlik": d["motif_kesinlik"], f"{kind}_duyarlilik": d["motif_duyarlilik"]}
+        row |= {f"f1_{c}": v["f1"] for c, v in s["tur_knn"]["sinif"].items()}
+        table.append(row)
+        print(json.dumps({k: row[k] for k in list(row)[:10]}, ensure_ascii=False), flush=True)
+    if len(table) > 1 or args.cogaltma:
+        out = EVAL_DIR / f"motif_karsilastirma{'_cog' if args.cogaltma else ''}.csv"
+        write_csv_rows(out, table, list(dict.fromkeys(k for r in table for k in r)))
+        print(f"Yazıldı: {out}")
     return 0
 
 
