@@ -16,7 +16,7 @@ Tuşlar (pencere seçiliyken):
     x           imlecin altındaki kutuyu sil
     ENTER / n   kaydet, sonraki görsel
     b           önceki görsel
-    s           bu görseli atla (etiketlenmeyecek)
+    s           TÜM görseli atla (iki kez bas; kutuları silinir). Tek etiketi silmek için: imleç + x
     q / ESC     iki kez bas: kaydet ve çık (kaldığın yerden devam edilir); pencereyi kapatmak da kaydeder
 
 Rehber: kilim_dataset/candidates/motif_rehberi.html (scripts/motif_guide.py).
@@ -86,6 +86,7 @@ class Labeler:
         self.class_rects: list[tuple[int, int, int, int]] = []   # alt çubukta sınıf etiketi kutuları
         self.view_h = 0
         self.quit_armed = False   # q/ESC bir kez basıldı mı
+        self.skip_armed = False   # s bir kez basıldı mı (tüm kilimi atlama)
 
     @property
     def scale(self) -> float:
@@ -185,14 +186,16 @@ class Labeler:
             self.class_rects.append((x - 4, x + tw + 4, y0, y0 + 22))
             x += tw + 14
         zoom = f"yakinlik x{self.zoom:.1f}" + (" (ijkl: gez)" if self.zoom > 1 else "")
-        if self.quit_armed:
+        if self.quit_armed or self.skip_armed:
+            msg = ("Cikmak icin q/ESC'ye TEKRAR bas (kaydedilir). Devam etmek icin baska bir tusa bas."
+                   if self.quit_armed else
+                   "TUM KILIMI atlamak icin s'ye TEKRAR bas (kutular silinir!). Tek etiket icin: imlec + x.")
             cv2.rectangle(bar, (0, 66), (width, 96), (40, 40, 180), -1)
-            cv2.putText(bar, "Cikmak icin q/ESC'ye TEKRAR bas (kaydedilir). Devam etmek icin baska bir tusa bas.",
-                        (6, 86), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
+            cv2.putText(bar, msg, (6, 86), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
             return np.vstack([view, bar]) if view.shape[1] == width else np.vstack(
                 [np.hstack([view, np.full((view.shape[0], width - view.shape[1], 3), 32, np.uint8)]), bar])
         cv2.putText(bar, f"{self.header} | {len(self.boxes)} kutu | {zoom} | sinif: tikla ya da kisayol | +/-: yakinlas  r: sinif "
-                         "degistir  z: geri al  x: imlecteki kutuyu sil  ENTER: sonraki  b: geri  s: atla  q: cik",
+                         "degistir  z: geri al  x: imlecteki kutuyu sil  ENTER: sonraki  b: geri  s: kilimi atla  q: cik",
                     (6, 84), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (200, 200, 200), 1, cv2.LINE_AA)
         if view.shape[1] < width:
             view = np.hstack([view, np.full((view.shape[0], width - view.shape[1], 3), 32, np.uint8)])
@@ -260,6 +263,8 @@ def main(argv: list[str] | None = None) -> int:
                 break
             if key != 255 and key not in (ord("q"), 27):
                 lab.quit_armed = False
+            if key != 255 and key != ord("s"):
+                lab.skip_armed = False
             if key in (ord("+"), ord("=")):
                 lab.zoom_by(1.5)
             elif key == ord("-"):
@@ -285,8 +290,11 @@ def main(argv: list[str] | None = None) -> int:
                 action = "tamam"
             elif key == ord("b"):
                 action = "geri"
-            elif key == ord("s"):
-                action = "atla"
+            elif key == ord("s"):                        # tüm kilimi atlar: iki kez basılmalı
+                if lab.skip_armed:
+                    action = "atla"
+                else:
+                    lab.skip_armed = True
             elif key in (ord("q"), 27):                  # yanlışlıkla çıkmasın: iki kez bas
                 if lab.quit_armed:
                     action = "cik"
