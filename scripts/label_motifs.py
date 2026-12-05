@@ -17,7 +17,7 @@ Tuşlar (pencere seçiliyken):
     ENTER / n   kaydet, sonraki görsel
     b           önceki görsel
     s           bu görseli atla (etiketlenmeyecek)
-    q / ESC     kaydet ve çık (kaldığın yerden devam edilir)
+    q / ESC     iki kez bas: kaydet ve çık (kaldığın yerden devam edilir); pencereyi kapatmak da kaydeder
 
 Rehber: kilim_dataset/candidates/motif_rehberi.html (scripts/motif_guide.py).
 
@@ -85,6 +85,7 @@ class Labeler:
         self.mouse = (0, 0)
         self.class_rects: list[tuple[int, int, int, int]] = []   # alt çubukta sınıf etiketi kutuları
         self.view_h = 0
+        self.quit_armed = False   # q/ESC bir kez basıldı mı
 
     @property
     def scale(self) -> float:
@@ -184,6 +185,12 @@ class Labeler:
             self.class_rects.append((x - 4, x + tw + 4, y0, y0 + 22))
             x += tw + 14
         zoom = f"yakinlik x{self.zoom:.1f}" + (" (ijkl: gez)" if self.zoom > 1 else "")
+        if self.quit_armed:
+            cv2.rectangle(bar, (0, 66), (width, 96), (40, 40, 180), -1)
+            cv2.putText(bar, "Cikmak icin q/ESC'ye TEKRAR bas (kaydedilir). Devam etmek icin baska bir tusa bas.",
+                        (6, 86), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
+            return np.vstack([view, bar]) if view.shape[1] == width else np.vstack(
+                [np.hstack([view, np.full((view.shape[0], width - view.shape[1], 3), 32, np.uint8)]), bar])
         cv2.putText(bar, f"{self.header} | {len(self.boxes)} kutu | {zoom} | sinif: tikla ya da kisayol | +/-: yakinlas  r: sinif "
                          "degistir  z: geri al  x: imlecteki kutuyu sil  ENTER: sonraki  b: geri  s: atla  q: cik",
                     (6, 84), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (200, 200, 200), 1, cv2.LINE_AA)
@@ -244,6 +251,15 @@ def main(argv: list[str] | None = None) -> int:
             lab.totals = live
             cv2.imshow(WINDOW, lab.render())
             key = cv2.waitKey(20) & 0xFF
+            try:                                         # pencere kırmızı düğmeyle kapatıldıysa kaydet, çık
+                closed = cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1
+            except cv2.error:
+                closed = True
+            if closed:
+                action = "cik"
+                break
+            if key != 255 and key not in (ord("q"), 27):
+                lab.quit_armed = False
             if key in (ord("+"), ord("=")):
                 lab.zoom_by(1.5)
             elif key == ord("-"):
@@ -271,8 +287,11 @@ def main(argv: list[str] | None = None) -> int:
                 action = "geri"
             elif key == ord("s"):
                 action = "atla"
-            elif key in (ord("q"), 27):
-                action = "cik"
+            elif key in (ord("q"), 27):                  # yanlışlıkla çıkmasın: iki kez bas
+                if lab.quit_armed:
+                    action = "cik"
+                else:
+                    lab.quit_armed = True
         # kaydet (çıkışta da bu görselin kutuları korunur)
         all_boxes[:] = [b for b in all_boxes if b["id"] != sid]
         today = date.today().isoformat()
