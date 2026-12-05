@@ -33,8 +33,9 @@ REFERENCES = {
     "su_yolu": ("Su yolu", ["Running Water"]),
     "akrep": ("Akrep", ["Scorpion kilim"]),
     "hayat_agaci": ("Hayat ağacı", ["Tree of Life"]),
+    "kupe": ("Küpe", ["Earring Kilim"]),
 }
-KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "a", "h", "d"]
+KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "a", "h", "e", "d"]
 
 
 def main() -> int:

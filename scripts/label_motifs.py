@@ -7,7 +7,7 @@ saçaksız gövde). Satıcı görselleri dahil değil (yayımlanmaz).
 Tuşlar (pencere seçiliyken):
     tık / tuş   sınıf seç: alt çubuktaki sınıf adına tıkla ya da kısayol (sonraki kutular bu sınıfta):
                 1 elibelinde 2 koçboynuzu 3 kurt ağzı 4 el-parmak-tarak 5 göz 6 haç 7 yıldız
-                8 çengel 9 muska 0 su yolu a akrep h hayat ağacı d diğer: 1 elibelinde 2 koçboynuzu 3 kurt ağzı
+                8 çengel 9 muska 0 su yolu a akrep h hayat ağacı e küpe d diğer: 1 elibelinde 2 koçboynuzu 3 kurt ağzı
                 4 el-parmak-tarak 5 göz 6 haç 7 yıldız 8 çengel 9 diğer
     fare        basılı tut + sürükle + bırak = kutu (seçili sınıfta)
     + / -       yakınlaş / uzaklaş (en çok 4 kat); i j k l: yakınken yukarı/aşağı/sola/sağa kay
@@ -59,12 +59,12 @@ REJECT_COLUMNS = ["id", "sinif", "x", "y", "w", "h", "tarih"]
 WINDOW = "motif etiketleme"
 SCREEN = (1400, 760)
 SHORT = ["elibel", "koc", "kurt", "tarak", "goz", "hac", "yildiz", "cengel", "muska", "suyolu",
-         "akrep", "agac", "diger"]
-KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "a", "h", "d"]   # sınıf kısayolları
+         "akrep", "agac", "kupe", "diger"]
+KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "a", "h", "e", "d"]   # sınıf kısayolları
 # Sınıf renkleri (BGR), birbirinden ayırt edilebilir tonlar
 COLORS = [(232, 125, 37), (48, 114, 244), (148, 184, 0), (0, 166, 242), (172, 127, 238),
           (23, 138, 0), (226, 76, 106), (71, 70, 236), (0, 200, 200), (200, 160, 0),
-          (60, 60, 200), (40, 160, 90), (160, 160, 160)]
+          (60, 60, 200), (40, 160, 90), (180, 90, 200), (160, 160, 160)]
 
 
 class Labeler:

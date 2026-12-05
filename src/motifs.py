@@ -25,7 +25,8 @@ import cv2
 import numpy as np
 from skimage.feature import hog
 
-# Tanıma sınıfları (K-020): 8 temel + veri setinde sık görülen 4 motif + bilinmeyenler için "diger".
+# Tanıma sınıfları (K-020): 8 temel + veri setinde sık görülen 4 motif + küpe (kullanıcı önerisi)
+# + bilinmeyenler için "diger".
 # Bilgi tabanı 21 motifi kapsar; tanınmayanlar uygulamada "diger" olarak gösterilir.
 MOTIF_CLASSES = [
     "elibelinde",
@@ -40,6 +41,7 @@ MOTIF_CLASSES = [
     "su_yolu",
     "akrep",
     "hayat_agaci",
+    "kupe",
     "diger",
 ]
 NEGATIVE = "motif_degil"    # etiketlenmemiş aday bölgeler (eğitimde negatif örnek)
