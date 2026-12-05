@@ -66,6 +66,13 @@
    "kunye": "\"Star - Yildiz\". kilim.com.",
    "tur": "ticari_web",
    "not": "Doğrudan görülmedi; Wikipedia 'Kilim motifs' üzerinden ikincil atıf (Wikipedia kaynak [11], erişim 2025-12-31). Halı/kilim satıcısının sitesidir; akademik kaynak değildir."
+  },
+  "unal2009": {
+   "kunye": "Ünal, Şahika. \"Symbolic Meanings and Characteristics of Anatolian Kilims (summary of contents)\". Sunum, ecm25, İstanbul, Ağustos 2009.",
+   "url": "http://www.crystallography.fr/mathcryst/pdf/istanbul/Unal.pdf",
+   "erisim": "2026-12-05",
+   "tur": "sunum",
+   "not": "Doğrudan okundu (47 sayfalık sunum; PDF izin parolalı, metin boş kullanıcı parolasıyla okundu, dosya değiştirilmedi). Hakemli makale değildir; kendisi de Davies (2000) ve kilim.com'dan alıntı yapar. Ana tanrıça görüşünü 'some scholars believe' diye temkinli aktarır."
   }
  },
  "motifler": [
@@ -98,6 +105,16 @@
      },
      "dogrulama": "ikincil_atif",
      "not": ""
+    },
+    {
+     "yorum": "Bazı araştırmacılar Elibelinde motifini ana tanrıçanın karşılığı sayar ve kadının baskın olduğu eski kültürlerden beri annelik ve doğurganlığı simgelemek için kullanıldığını ileri sürer.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "unal2009",
+      "sayfa": "35"
+     },
+     "dogrulama": "dogrudan",
+     "not": "Kaynak bu görüşü 'bazı araştırmacılara göre' diye aktarır; görüş literatürde tartışmalıdır."
     }
    ],
    "gorsel_tanim_kaynak": "kulturportali"

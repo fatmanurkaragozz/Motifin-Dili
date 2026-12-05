@@ -131,7 +131,7 @@ Kaynak: `outputs/eval/ozet_motif.json`, `motif_karisiklik_{knn,svm}.png` (`scrip
 
 ## 6. Bilgi tabanı (K-021)
 
-21 motif, 32 yorum. 6 yorum doğrudan okunan kaynaktan (Kültür Portalı). 26 yorum ikincil atıf (Erbek, *Kilim Catalogue No. 1*;
+21 motif, 33 yorum. 7 yorum doğrudan okunan kaynaktan (Kültür Portalı 6, Ünal 2009 sunumu 1). 26 yorum ikincil atıf (Erbek, *Kilim Catalogue No. 1*;
 Hull 1993, Özyurt, kilim.com; Wikipedia üzerinden): künye ve sayfa birincil kaynaktan doğrulanmalı.
 26 ikincil atıf Wikipedia metniyle tek tek karşılaştırıldı (2026-12-05): yıldız yorumunun kaynağı Erbek değil
 kilim.com olarak düzeltildi; tarak, haç, sandık ve ejder yorumları sayfa metnine uyduruldu.

@@ -494,3 +494,8 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   düzeltildi, rapora [24] eklendi. Tarak (yalnız tarak motifi anlatılıyor), haç ("etkisizleştirir"
   çıkarımı kaldırıldı), sandık ("kadınlar"; kaynaksız doğurganlık ibaresi kaldırıldı) ve ejder
   ("ay tutulması") yorumları sayfa metnine uyduruldu.
+- **Ek (2026-12-05):** Ünal (2009, ecm25 İstanbul sunumu; Wikipedia kaynak [6]) doğrudan okundu (PDF izin
+  parolalı; metin boş kullanıcı parolasıyla, dosya değiştirilmeden çıkarıldı). Elibelinde'ye temkinli bir yorum
+  eklendi: "bazı araştırmacılar ana tanrıçanın karşılığı sayar" (slayt 35), `dogrulama: dogrudan`. Bilgi tabanı:
+  21 motif, 33 yorum (7 doğrudan, 26 ikincil). Rapora [25] eklendi. Davies (2000) ve Taşkıran (yayımlanmamış
+  metin, ~2006) denetlendi; projede kullanılmıyor.
