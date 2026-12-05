@@ -5,7 +5,7 @@ Görseller: `kilim_dataset/synthetic/kaynak/` (53 Commons frontal kilim, köşel
 saçaksız gövde). Satıcı görselleri dahil değil (yayımlanmaz).
 
 Tuşlar (pencere seçiliyken):
-    1-9         sınıf seç (sonraki kutular bu sınıfta): 1 elibelinde 2 koçboynuzu 3 kurt ağzı
+    1-9 / tık   sınıf seç: rakam tuşu ya da alt çubuktaki sınıf adına tıkla (sonraki kutular bu sınıfta): 1 elibelinde 2 koçboynuzu 3 kurt ağzı
                 4 el-parmak-tarak 5 göz 6 haç 7 yıldız 8 çengel 9 diğer
     fare        basılı tut + sürükle + bırak = kutu (seçili sınıfta)
     + / -       yakınlaş / uzaklaş (en çok 4 kat); i j k l: yakınken yukarı/aşağı/sola/sağa kay
@@ -78,6 +78,8 @@ class Labeler:
         self.start = None
         self.cur = None
         self.mouse = (0, 0)
+        self.class_rects: list[tuple[int, int]] = []   # alt çubukta sınıf etiketlerinin x aralıkları
+        self.view_h = 0
 
     @property
     def scale(self) -> float:
@@ -112,6 +114,13 @@ class Labeler:
         return int((x - self.ox) * self.scale), int((y - self.oy) * self.scale)
 
     def on_mouse(self, event, x, y, _flags, _param):
+        if y >= self.view_h and self.view_h > 0:          # alt çubuk: sınıfa tıklayarak seç
+            if event == cv2.EVENT_LBUTTONDOWN and y < self.view_h + 30:
+                for i, (x0, x1) in enumerate(self.class_rects):
+                    if x0 <= x <= x1:
+                        self.cls = i
+            self.start = self.cur = None
+            return
         vw, vh = self.view_size()
         x = int(np.clip(x, 0, vw * self.scale - 1))
         y = int(np.clip(y, 0, vh * self.scale - 1))
@@ -153,6 +162,8 @@ class Labeler:
         if self.start:
             cv2.rectangle(view, self.start, self.cur, COLORS[self.cls], 1)
         width = max(view.shape[1], 900)
+        self.view_h = view.shape[0]
+        self.class_rects = []
         bar = np.full((70, width, 3), 32, np.uint8)
         x = 6
         for i, name in enumerate(SHORT):
@@ -161,9 +172,10 @@ class Labeler:
             if i == self.cls:
                 cv2.rectangle(bar, (x - 4, 4), (x + tw + 4, 26), COLORS[i], -1)
             cv2.putText(bar, label, (x, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (240, 240, 240), 1, cv2.LINE_AA)
+            self.class_rects.append((x - 4, x + tw + 4))
             x += tw + 14
         zoom = f"yakinlik x{self.zoom:.1f}" + (" (ijkl: gez)" if self.zoom > 1 else "")
-        cv2.putText(bar, f"{self.header} | {len(self.boxes)} kutu | {zoom} | +/-: yakinlas  r: sinif "
+        cv2.putText(bar, f"{self.header} | {len(self.boxes)} kutu | {zoom} | sinif: tikla ya da 1-9 | +/-: yakinlas  r: sinif "
                          "degistir  z: geri al  x: imlecteki kutuyu sil  ENTER: sonraki  b: geri  s: atla  q: cik",
                     (6, 54), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (200, 200, 200), 1, cv2.LINE_AA)
         if view.shape[1] < width:
