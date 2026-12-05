@@ -73,6 +73,18 @@
    "erisim": "2026-12-05",
    "tur": "sunum",
    "not": "Doğrudan okundu (47 sayfalık sunum; PDF izin parolalı, metin boş kullanıcı parolasıyla okundu, dosya değiştirilmedi). Hakemli makale değildir; kendisi de Davies (2000) ve kilim.com'dan alıntı yapar. Ana tanrıça görüşünü 'some scholars believe' diye temkinli aktarır."
+  },
+  "oyman2019": {
+   "kunye": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119.",
+   "url": "https://aris.gov.tr/tam-metin/873/tur",
+   "erisim": "2026-12-06",
+   "tur": "makale",
+   "not": "Hakemli makale. Tam metin derginin sitesindeki HTML sürümünden doğrudan okundu. HTML'de basılı sayfa numaraları görünmediği için cümle bazında sayfa verilemedi; makale aralığı (4–22) yazıldı."
+  },
+  "alp2000": {
+   "kunye": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351.",
+   "tur": "bildiri",
+   "not": "Doğrudan görülmedi; Oyman (2019) üzerinden ikincil atıf. Oyman, Alp'in sembolik motifleri anlamlarına göre gruplandırdığını aktarır (a–q listesi)."
   }
  },
  "motifler": [
@@ -115,6 +127,27 @@
      },
      "dogrulama": "dogrudan",
      "not": "Kaynak bu görüşü 'bazı araştırmacılara göre' diye aktarır; görüş literatürde tartışmalıdır."
+    },
+    {
+     "yorum": "Stilize olmasına rağmen anne olmayı ve kadının doğurganlığını simgeler.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "oyman2019",
+      "sayfa": "4–22"
+     },
+     "dogrulama": "dogrudan",
+     "not": "Cümle bazında sayfa doğrulanmadı (makale aralığı verildi)."
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Doğurganlık-üreme; Mutluluk.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ],
    "gorsel_tanim_kaynak": "kulturportali"
@@ -148,6 +181,27 @@
      },
      "dogrulama": "ikincil_atif",
      "not": ""
+    },
+    {
+     "yorum": "Farklı bölgelerde erkekliği, baba olmayı ve cesareti temsil eder; bu yüzden çeşitli adlarla anılır.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "oyman2019",
+      "sayfa": "4–22"
+     },
+     "dogrulama": "dogrudan",
+     "not": "Cümle bazında sayfa doğrulanmadı (makale aralığı verildi)."
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Güç-kuvvet-yiğitlik; Damgalar (Oğuz boyu damgası).",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ]
   },
@@ -170,6 +224,17 @@
       "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Korku-korunma; Nazar-uğur-muska.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
      },
      "dogrulama": "ikincil_atif",
      "not": ""
@@ -198,6 +263,37 @@
      },
      "dogrulama": "ikincil_atif",
      "not": "Kaynakta 'Tarak' (comb) adıyla geçer; bu bilgi tabanında el ve parmak motifleriyle aynı sınıfta tutulur."
+    },
+    {
+     "yorum": "El motifinin kem gözü uzaklaştırdığına inanılır; Anadolu'da nazara karşı koruyucu olarak kullanılır. El ayrıca verimlilik ve iyi şansı, kuvvet ve hükmetme gücünü simgeler.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "oyman2019",
+      "sayfa": "4–22"
+     },
+     "dogrulama": "dogrudan",
+     "not": "Cümle bazında sayfa doğrulanmadı (makale aralığı verildi)."
+    },
+    {
+     "yorum": "Tarak motifi genellikle evlilik ve doğumla ilişkilidir; evlenme arzusunu ve doğumu kem gözlere karşı korumayı ifade eder.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "oyman2019",
+      "sayfa": "4–22"
+     },
+     "dogrulama": "dogrudan",
+     "not": "Cümle bazında sayfa doğrulanmadı (makale aralığı verildi)."
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi (tarak); İbadet ve tapınma (el); Nazar-uğur-muska (el-parmak-tarak).",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ]
   },
@@ -218,6 +314,17 @@
       "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Nazar-uğur-muska.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
      },
      "dogrulama": "ikincil_atif",
      "not": ""
@@ -244,6 +351,17 @@
      },
      "dogrulama": "ikincil_atif",
      "not": ""
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Nazar-uğur-muska; Güneş.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ]
   },
@@ -266,6 +384,17 @@
      },
      "dogrulama": "ikincil_atif",
      "not": "Wikipedia, Frigyalıların Süleyman mührünü ana tanrıça ile birlikte kullandığını bu yoruma dayanak olarak not eder (kilim.com'a atıfla)."
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Mutluluk.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ]
   },
@@ -286,6 +415,17 @@
       "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Birlik beraberlik; Nazar-uğur-muska; Damgalar (Oğuz boyu damgası).",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
      },
      "dogrulama": "ikincil_atif",
      "not": ""
@@ -321,6 +461,27 @@
      },
      "dogrulama": "ikincil_atif",
      "not": ""
+    },
+    {
+     "yorum": "Dokuyucu, kötülükten duyduğu korkuyu muska ya da nazar biçiminde betimlemiştir.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "oyman2019",
+      "sayfa": "4–22"
+     },
+     "dogrulama": "dogrudan",
+     "not": "Cümle bazında sayfa doğrulanmadı (makale aralığı verildi)."
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Nazar-uğur-muska.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ],
    "gorsel_tanim_kaynak": "kulturportali"
@@ -345,6 +506,27 @@
      },
      "dogrulama": "ikincil_atif",
      "not": ""
+    },
+    {
+     "yorum": "Dokuyucu ailesini, toprağını ve konumunu koruma arzusunu su yolu motifiyle ifade etmiştir.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "oyman2019",
+      "sayfa": "4–22"
+     },
+     "dogrulama": "dogrudan",
+     "not": "Cümle bazında sayfa doğrulanmadı (makale aralığı verildi)."
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Hayatın devamlılığı-ölümsüzlük-evren-sonsuzluk; Aydınlık-temizlik.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": "Su yolu için Alp listesinde 'su' geçer."
     }
    ]
   },
@@ -368,6 +550,17 @@
      },
      "dogrulama": "ikincil_atif",
      "not": "Wikipedia'ya göre (Arastan ve Anquetil 2003'e atıfla) akrep, örümcek ve ejder motifleri aynı temel baklava biçimini paylaşır ve çoğu zaman birbirinden ayırt edilmesi zordur."
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Ölüm; Korku-korunma; Hastalık-acı-keder.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ]
   },
@@ -400,6 +593,27 @@
      },
      "dogrulama": "ikincil_atif",
      "not": ""
+    },
+    {
+     "yorum": "Evrenin üç bölümünü (yer altı, insanların dünyası, gökyüzü) birbirine bağlayan dünya eksenini temsil eder; yaratılış ve doğumun, doğurganlığın, gençlik ve ölümsüzlüğün, güç ve iktidarın sembolü olarak yorumlanır.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "oyman2019",
+      "sayfa": "4–22"
+     },
+     "dogrulama": "dogrudan",
+     "not": "Cümle bazında sayfa doğrulanmadı (makale aralığı verildi)."
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Hayatın devamlılığı-ölümsüzlük-evren-sonsuzluk.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ]
   },
@@ -420,6 +634,17 @@
       "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
      },
      "dogrulama": "ikincil_atif",
      "not": ""
@@ -465,6 +690,17 @@
      },
      "dogrulama": "ikincil_atif",
      "not": ""
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ]
   },
@@ -485,6 +721,27 @@
       "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Aşkın sonsuz olması dileği yin-yang biçiminde ifade edilmiştir.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "oyman2019",
+      "sayfa": "4–22"
+     },
+     "dogrulama": "dogrudan",
+     "not": "Cümle bazında sayfa doğrulanmadı (makale aralığı verildi)."
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi; Hayatın devamlılığı-ölümsüzlük-evren-sonsuzluk.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
      },
      "dogrulama": "ikincil_atif",
      "not": ""
@@ -553,6 +810,27 @@
      },
      "dogrulama": "ikincil_atif",
      "not": ""
+    },
+    {
+     "yorum": "Uçabilmesi, evrenin sınırlarını aşan ruhları simgeler. Baykuş ve kara karga kötü şansı; kumru, güvercin ve bülbül iyi şansı simgeler. Kuş mutluluk, keyif ve sevginin, güç ve kuvvetin sembolüdür.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "oyman2019",
+      "sayfa": "4–22"
+     },
+     "dogrulama": "dogrudan",
+     "not": "Cümle bazında sayfa doğrulanmadı (makale aralığı verildi)."
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Ölüm; Nazar-uğur-muska; Mutluluk.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ]
   },
@@ -586,6 +864,17 @@
      },
      "dogrulama": "ikincil_atif",
      "not": ""
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Birlik beraberlik.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ]
   },
@@ -608,6 +897,17 @@
       "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi; Ölüm.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
      },
      "dogrulama": "ikincil_atif",
      "not": ""
@@ -644,6 +944,17 @@
      },
      "dogrulama": "ikincil_atif",
      "not": ""
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Güç-kuvvet-yiğitlik; Şifa.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
     }
    ]
   },
@@ -674,6 +985,17 @@
       "id": "erbek",
       "sayfa": "4–30",
       "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Nazar-uğur-muska.",
+     "bolge": "Konya yöresi",
+     "kaynak": {
+      "id": "alp2000",
+      "sayfa": "351",
+      "uzerinden": "oyman2019"
      },
      "dogrulama": "ikincil_atif",
      "not": ""
