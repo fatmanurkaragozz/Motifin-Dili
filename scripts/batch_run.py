@@ -7,7 +7,7 @@ yazdığı JSON'lardan özet satırı derlenir. Bir görselin hatası koşuyu du
 Çıktı: outputs/toplu_ozet.csv (id, tür, kaynak, mod, kilim sayısı, K, bileşen, motif, süre, hata)
 
 Kullanım (makine ısınmasın diye az çekirdekle):
-    OMP_NUM_THREADS=3 nice -n 15 python scripts/batch_run.py [--limit 5] [--tur oblique]
+    OMP_NUM_THREADS=3 nice -n 15 python scripts/batch_run.py [--limit 5] [--tur oblique] [--yeniden]
 """
 from __future__ import annotations
 
@@ -56,6 +56,8 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--tur", default="", help="Yalnız bu tür (frontal/oblique/kismi)")
+    p.add_argument("--yeniden", action="store_true",
+                   help="Hatasız bitmiş görselleri de yeniden işle (özet satırları sırayla yenilenir)")
     args = p.parse_args(argv)
     rows = [r for r in read_csv_rows(METADATA_CSV) if not args.tur or r["tur"] == args.tur]
     rows = rows[: args.limit] if args.limit else rows
@@ -63,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
     done = {r["id"]: r for r in read_csv_rows(out_csv)} if out_csv.exists() else {}
     results = list(done.values())
     for i, r in enumerate(rows, 1):
-        if r["id"] in done and not done[r["id"]].get("hata"):
+        if not args.yeniden and r["id"] in done and not done[r["id"]].get("hata"):
             continue
         oid = f"toplu/{r['id']}"
         t0 = time.perf_counter()
