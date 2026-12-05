@@ -73,6 +73,42 @@ def to_svg(labels: np.ndarray, palette_bgr: np.ndarray, path: Path, epsilon: flo
     return {"cokgen": n_poly, "nokta": n_pts, "bayt": len(text.encode("utf-8"))}
 
 
-def overlay_motifs(image: np.ndarray, detections: list[dict]) -> np.ndarray:
-    """Tanınan motiflerin kutularını ve sınıf adlarını görselin üzerine çizer."""
-    raise NotImplementedError("Henüz uygulanmadı (plan: Adım 9).")
+# Motif sınıfı renkleri (BGR): birbirinden ayırt edilebilir tonlar; metin her zaman koyu/açık zeminde
+MOTIF_COLORS = [(232, 125, 37), (48, 114, 244), (148, 184, 0), (0, 166, 242), (172, 127, 238),
+                (23, 138, 0), (226, 76, 106), (71, 70, 236), (0, 200, 200), (200, 160, 0),
+                (60, 60, 200), (40, 160, 90), (180, 90, 200), (160, 160, 160)]
+
+
+def overlay_motifs(image: np.ndarray, detections: list[dict], names: dict | None = None,
+                   classes: list[str] | None = None) -> np.ndarray:
+    """Tanınan motiflerin kutularını çizer ve sağa sınıf lejantı (adet ile) ekler.
+
+    `detections`: [{"sinif", "bbox": (x, y, w, h), "guven"}]. `names`: sınıf → görünen ad.
+    """
+    from src.motifs import MOTIF_CLASSES
+
+    classes = classes or MOTIF_CLASSES
+    names = names or {}
+    view = image.copy()
+    th = max(2, int(round(max(image.shape[:2]) / 600)))
+    for d in detections:
+        ci = classes.index(d["sinif"]) if d["sinif"] in classes else len(classes) - 1
+        x, y, w, h = d["bbox"]
+        cv2.rectangle(view, (x, y), (x + w, y + h), MOTIF_COLORS[ci % len(MOTIF_COLORS)], th)
+    counts: dict[str, int] = {}
+    for d in detections:
+        counts[d["sinif"]] = counts.get(d["sinif"], 0) + 1
+    rows = sorted(counts.items(), key=lambda kv: -kv[1])
+    panel_w = 260
+    panel = np.full((view.shape[0], panel_w, 3), 250, np.uint8)
+    cv2.putText(panel, "Bulunan motifler", (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (25, 25, 25), 1, cv2.LINE_AA)
+    for k, (cls, n) in enumerate(rows):
+        ci = classes.index(cls) if cls in classes else len(classes) - 1
+        y0 = 50 + k * 28
+        cv2.rectangle(panel, (12, y0), (30, y0 + 18), MOTIF_COLORS[ci % len(MOTIF_COLORS)], -1)
+        label = names.get(cls, cls)
+        label = label if label.isascii() else cls      # OpenCV yazısı ASCII dışını basamaz
+        cv2.putText(panel, f"{label}: {n}", (38, y0 + 15), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (25, 25, 25), 1, cv2.LINE_AA)
+    if not rows:
+        cv2.putText(panel, "(yok)", (12, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (100, 100, 100), 1, cv2.LINE_AA)
+    return np.hstack([view, panel])

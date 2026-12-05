@@ -24,7 +24,7 @@ import cv2
 import numpy as np
 
 from src import frequency, knowledge, morphology, motifs, perspective, quantize, reconstruct, scene
-from src.config import PipelineConfig
+from src.config import OUTPUTS_DIR, PipelineConfig
 from src.io_utils import output_dir, read_image, resize_max_side, save_json, write_image
 from src.plots import plot_k_selection
 
@@ -79,8 +79,8 @@ def main(argv: list[str] | None = None) -> int:
             "frekans": lambda: _frequency(state),
             "kuantalama": lambda: _quantize(state, k),
             "morfoloji": lambda: _morphology(state),
-            "motif": lambda: motifs.group_components(state.get("components", [])),
-            "bilgi": lambda: knowledge.load_knowledge_base(),
+            "motif": lambda: _motifs(state),
+            "bilgi": lambda: _knowledge(state),
             "yeniden": lambda: _reconstruct(state),
         }
         for step in STEPS[1:]:
@@ -126,6 +126,55 @@ def _morphology(state: dict) -> None:
         "bilesen_sayisi": len(comps), "motif_olcekli_bilesen": len(big),
         "renk_basina_bilesen": per_color.tolist()})
     state["clean_labels"], state["components"] = clean, comps
+
+
+MOTIF_MODEL = OUTPUTS_DIR / "model" / "motif_svm.joblib"
+MOTIF_MIN_CONF = 0.5
+
+
+def _motifs(state: dict) -> None:
+    """Adaylar → öznitelik → sınıflandırıcı; "motif değil" ve düşük güvenliler atılır, çakışanlar elenir."""
+    import joblib
+
+    _need(state, "components", "morfoloji")
+    if not MOTIF_MODEL.exists():
+        raise MissingInput(f"motif modeli yok ({MOTIF_MODEL.name}); önce scripts/train_motifs.py")
+    bundle = joblib.load(MOTIF_MODEL)
+    labels, out = state["clean_labels"], state["out"]
+    cands = motifs.group_components(state["components"], image_area=labels.size)
+    dets = []
+    if cands:
+        X = np.stack([motifs.box_features(labels, c.bbox) for c in cands])
+        for c, (cls, conf) in zip(cands, motifs.predict(bundle["model"], X, MOTIF_MIN_CONF)):
+            if cls not in (bundle["negatif"], "diger"):
+                dets.append({"sinif": cls, "bbox": tuple(int(v) for v in c.bbox), "guven": round(conf, 3)})
+    dets = motifs.nms(dets, 0.3)
+    base = reconstruct.render_label_map(labels, state["quant"].palette_bgr)
+    write_image(out / "08_motifler.png", reconstruct.overlay_motifs(base, dets))
+    save_json(out / "motifler.json", {"model": MOTIF_MODEL.name, "esik": MOTIF_MIN_CONF, "aday": len(cands),
+                                      "tespit": [{**d, "bbox": list(d["bbox"])} for d in dets]})
+    state["detections"] = dets
+
+
+def _knowledge(state: dict) -> None:
+    """Bulunan her motif için bilgi tabanındaki kaynaklı 'bilinen yorumlar' (bilgi.md)."""
+    _need(state, "detections", "motif")
+    kb = knowledge.load_knowledge_base()
+    found: dict[str, int] = {}
+    for d in state["detections"]:
+        found[d["sinif"]] = found.get(d["sinif"], 0) + 1
+    lines = ["# Bilinen yorumlar", "",
+             "Sistem kesin anlam vermez; motif yorumları bölgeye ve dokuyana göre değişir. Aşağıdakiler "
+             "kaynaklarda geçen yorumlardır. 'İkincil atıf' işaretli olanların sayfası birincil kaynaktan "
+             "doğrulanmamıştır.", ""]
+    for cls, n in sorted(found.items(), key=lambda kv: -kv[1]):
+        lines += [f"## {kb['motifler'].get(cls, {}).get('adlar', {}).get('tr', cls)} ({n} adet)", "",
+                  knowledge.format_interpretations(kb, cls), ""]
+    if not found:
+        lines.append("Bu kilimde tanınan motif yok.")
+    for w in kb["genel_uyarilar"]:
+        lines.append(f"> {w['metin']} (kaynak: {knowledge.source_text(kb, w['kaynak'])})")
+    (state["out"] / "bilgi.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def _reconstruct(state: dict) -> None:
