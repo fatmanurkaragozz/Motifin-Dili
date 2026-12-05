@@ -26,6 +26,7 @@ def load_knowledge_base(path: Path = KNOWLEDGE_BASE_PATH) -> dict:
     return {"motifler": {m["id"]: m for m in data["motifler"]},
             "kaynaklar": data.get("kaynaklar", {}),
             "genel_uyarilar": data.get("genel_uyarilar", []),
+            "temalar": data.get("temalar", []),
             "surum": data.get("surum", "")}
 
 

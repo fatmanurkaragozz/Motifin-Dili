@@ -27,7 +27,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from src import frequency, knowledge, morphology, motifs, perspective, quantize, reconstruct, scene
+from src import frequency, knowledge, morphology, motifs, narrative, perspective, quantize, reconstruct, scene
 from src.config import OUTPUTS_DIR, PipelineConfig
 from src.io_utils import output_dir, read_image, resize_max_side, save_json, write_image
 from src.plots import plot_k_selection
@@ -237,6 +237,7 @@ def _knowledge(state: dict) -> None:
     for w in kb["genel_uyarilar"]:
         lines.append(f"> {w['metin']} (kaynak: {knowledge.source_text(kb, w['kaynak'])})")
     (state["out"] / "bilgi.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    save_json(state["out"] / "anlati.json", narrative.build_narrative(found, kb))   # K-025: web arayüzü
 
 
 def _reconstruct(state: dict) -> None:
