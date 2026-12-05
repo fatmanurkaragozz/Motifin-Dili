@@ -29,13 +29,18 @@ REFERENCES = {
     "hac": ("Haç", ["Cross Kilim"]),
     "yildiz": ("Yıldız", ["Star Kilim"]),
     "cengel": ("Çengel", ["Hook Kilim"]),
+    "muska": ("Muska", ["Amulet Kilim"]),
+    "su_yolu": ("Su yolu", ["Running Water"]),
+    "akrep": ("Akrep", ["Scorpion kilim"]),
+    "hayat_agaci": ("Hayat ağacı", ["Tree of Life"]),
 }
+KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "a", "h", "d"]
 
 
 def main() -> int:
     rows = [r for r in read_csv_rows(CANDIDATES_DIR / "candidates_commons.csv") if r["on_durum"] == "motif_ornegi"]
     cards = []
-    for key_no, cls in enumerate(MOTIF_CLASSES, 1):
+    for key_no, cls in zip(KEYS, MOTIF_CLASSES):
         if cls not in REFERENCES:
             cards.append(f'<section><h2><kbd>{key_no}</kbd> Diğer</h2><p>Listede olmayan ama belirgin '
                          'motifler. İsteğe bağlı; emin değilsen etiketleme.</p></section>')
@@ -64,7 +69,7 @@ figure {{ margin:0; width:200px; }} figure img {{ width:200px; height:140px; obj
 figcaption {{ font-size:12px; word-break:break-word; }} figcaption small {{ color:var(--muted); }}
 </style></head><body>
 <h1>Motif rehberi (etiketleme için)</h1>
-<p>Etiketleme aracında sınıfı rakam tuşuyla seçersin. Çizimler Wikimedia Commons "Kilim motifs"
+<p>Etiketleme aracında sınıfı alttaki çubuğa tıklayarak ya da kısayol tuşuyla seçersin. Çizimler Wikimedia Commons "Kilim motifs"
 kategorisinden; bağlantı dosya sayfasına gider. Motiflerin anlamları burada yok: yorumlar kaynak
 gerektirir ve bilgi tabanında, kaynaklarıyla birlikte yer alacak.</p>
 <p><b>Kural:</b> yalnızca tamamı görünen, belirgin motifleri kutula; kutu motifi sıkıca sarsın.

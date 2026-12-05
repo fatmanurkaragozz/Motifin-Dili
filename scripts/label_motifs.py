@@ -5,7 +5,9 @@ Görseller: `kilim_dataset/synthetic/kaynak/` (53 Commons frontal kilim, köşel
 saçaksız gövde). Satıcı görselleri dahil değil (yayımlanmaz).
 
 Tuşlar (pencere seçiliyken):
-    1-9 / tık   sınıf seç: rakam tuşu ya da alt çubuktaki sınıf adına tıkla (sonraki kutular bu sınıfta): 1 elibelinde 2 koçboynuzu 3 kurt ağzı
+    tık / tuş   sınıf seç: alt çubuktaki sınıf adına tıkla ya da kısayol (sonraki kutular bu sınıfta):
+                1 elibelinde 2 koçboynuzu 3 kurt ağzı 4 el-parmak-tarak 5 göz 6 haç 7 yıldız
+                8 çengel 9 muska 0 su yolu a akrep h hayat ağacı d diğer: 1 elibelinde 2 koçboynuzu 3 kurt ağzı
                 4 el-parmak-tarak 5 göz 6 haç 7 yıldız 8 çengel 9 diğer
     fare        basılı tut + sürükle + bırak = kutu (seçili sınıfta)
     + / -       yakınlaş / uzaklaş (en çok 4 kat); i j k l: yakınken yukarı/aşağı/sola/sağa kay
@@ -56,10 +58,13 @@ REJECT_COLUMNS = ["id", "sinif", "x", "y", "w", "h", "tarih"]
 # kullanici_duzeltme (öneri, sınıfı kullanıcı değiştirdi). Reddedilen öneriler REJECT_CSV'de.
 WINDOW = "motif etiketleme"
 SCREEN = (1400, 760)
-SHORT = ["elibel", "koc", "kurt", "tarak", "goz", "hac", "yildiz", "cengel", "diger"]
+SHORT = ["elibel", "koc", "kurt", "tarak", "goz", "hac", "yildiz", "cengel", "muska", "suyolu",
+         "akrep", "agac", "diger"]
+KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "a", "h", "d"]   # sınıf kısayolları
 # Sınıf renkleri (BGR), birbirinden ayırt edilebilir tonlar
 COLORS = [(232, 125, 37), (48, 114, 244), (148, 184, 0), (0, 166, 242), (172, 127, 238),
-          (23, 138, 0), (226, 76, 106), (71, 70, 236), (160, 160, 160)]
+          (23, 138, 0), (226, 76, 106), (71, 70, 236), (0, 200, 200), (200, 160, 0),
+          (60, 60, 200), (40, 160, 90), (160, 160, 160)]
 
 
 class Labeler:
@@ -78,7 +83,7 @@ class Labeler:
         self.start = None
         self.cur = None
         self.mouse = (0, 0)
-        self.class_rects: list[tuple[int, int]] = []   # alt çubukta sınıf etiketlerinin x aralıkları
+        self.class_rects: list[tuple[int, int, int, int]] = []   # alt çubukta sınıf etiketi kutuları
         self.view_h = 0
 
     @property
@@ -115,9 +120,10 @@ class Labeler:
 
     def on_mouse(self, event, x, y, _flags, _param):
         if y >= self.view_h and self.view_h > 0:          # alt çubuk: sınıfa tıklayarak seç
-            if event == cv2.EVENT_LBUTTONDOWN and y < self.view_h + 30:
-                for i, (x0, x1) in enumerate(self.class_rects):
-                    if x0 <= x <= x1:
+            if event == cv2.EVENT_LBUTTONDOWN:
+                by = y - self.view_h
+                for i, (x0, x1, y0, y1) in enumerate(self.class_rects):
+                    if x0 <= x <= x1 and y0 <= by <= y1:
                         self.cls = i
             self.start = self.cur = None
             return
@@ -164,20 +170,23 @@ class Labeler:
         width = max(view.shape[1], 900)
         self.view_h = view.shape[0]
         self.class_rects = []
-        bar = np.full((70, width, 3), 32, np.uint8)
-        x = 6
+        bar = np.full((96, width, 3), 32, np.uint8)
+        x, row = 6, 0
         for i, name in enumerate(SHORT):
-            label = f"{i + 1} {name} ({self.totals.get(MOTIF_CLASSES[i], 0)})"
+            label = f"{KEYS[i]} {name} ({self.totals.get(MOTIF_CLASSES[i], 0)})"
             (tw, _), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1)
+            if x + tw + 8 > width:                   # sığmazsa ikinci satıra geç
+                x, row = 6, row + 1
+            y0 = 4 + row * 26
             if i == self.cls:
-                cv2.rectangle(bar, (x - 4, 4), (x + tw + 4, 26), COLORS[i], -1)
-            cv2.putText(bar, label, (x, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (240, 240, 240), 1, cv2.LINE_AA)
-            self.class_rects.append((x - 4, x + tw + 4))
+                cv2.rectangle(bar, (x - 4, y0), (x + tw + 4, y0 + 22), COLORS[i], -1)
+            cv2.putText(bar, label, (x, y0 + 16), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (240, 240, 240), 1, cv2.LINE_AA)
+            self.class_rects.append((x - 4, x + tw + 4, y0, y0 + 22))
             x += tw + 14
         zoom = f"yakinlik x{self.zoom:.1f}" + (" (ijkl: gez)" if self.zoom > 1 else "")
-        cv2.putText(bar, f"{self.header} | {len(self.boxes)} kutu | {zoom} | sinif: tikla ya da 1-9 | +/-: yakinlas  r: sinif "
+        cv2.putText(bar, f"{self.header} | {len(self.boxes)} kutu | {zoom} | sinif: tikla ya da kisayol | +/-: yakinlas  r: sinif "
                          "degistir  z: geri al  x: imlecteki kutuyu sil  ENTER: sonraki  b: geri  s: atla  q: cik",
-                    (6, 54), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (200, 200, 200), 1, cv2.LINE_AA)
+                    (6, 84), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (200, 200, 200), 1, cv2.LINE_AA)
         if view.shape[1] < width:
             view = np.hstack([view, np.full((view.shape[0], width - view.shape[1], 3), 32, np.uint8)])
         return np.vstack([view, bar])
@@ -241,8 +250,8 @@ def main(argv: list[str] | None = None) -> int:
                 lab.zoom_by(1 / 1.5)
             elif key in (ord("i"), ord("k"), ord("j"), ord("l")):
                 lab.pan(*{"i": (0, -1), "k": (0, 1), "j": (-1, 0), "l": (1, 0)}[chr(key)])
-            elif ord("1") <= key <= ord("9"):
-                lab.cls = cls = key - ord("1")
+            elif chr(key) in KEYS:
+                lab.cls = cls = KEYS.index(chr(key))
             elif key == ord("r") and lab.boxes:
                 hit = lab.box_under_mouse()
                 target = lab.boxes[hit if hit is not None else -1]
