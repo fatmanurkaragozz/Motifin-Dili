@@ -26,3 +26,7 @@ kilim_dataset/**/*.WEBP
 # Aşama çıktıları (rapora girecek seçilmiş görseller docs/ altına elle kopyalanır)
 outputs/*
 !outputs/.gitkeep
+
+# Sanal müze: dokular ve SVG çizimler export_museum.py ile yerelde üretilir (K-001, K-025)
+web/data/img/
+web/data/svg/
