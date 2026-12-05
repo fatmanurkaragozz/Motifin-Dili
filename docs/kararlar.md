@@ -411,3 +411,7 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   - Motif görünüşü dokuyucuya ve köy ya da aşiret geleneğine göre değişir (Erbek).
   - Anlamlar 20. yüzyılda silikleşmiştir (Wikipedia girişi, kaynaksız).
   - Kullanıcıya her yorumla birlikte gösterilir.
+- **Not (2026-12-05):** 168284963 ve 168285555 aynı kilimin iki fotoğrafı; motif etiketlemesi sırasında
+  gözle fark edildi. Ham fotoğraflarda kırpım farkı yüzünden pHash eşiği aşılmamıştı. Düzleştirilmiş
+  kaynaklarda fark 4'tür. İkisi `kilim_grubu=S7` yapıldı (metadata, synthetic_index, coklu_index);
+  gruplanmış değerlendirmede birlikte hareket ederler.
