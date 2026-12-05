@@ -372,3 +372,42 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
 - **Sınırlamalar:**
   - İnce ve küçük alanlı renkler (ör. gri-mavi ince çizgiler) kuantalamada komşu kümeye karışabilir.
   - İşlem hattı halı ile kilimi ayırt etmez: Bergama sahnesinde halılar da kilim gibi işlendi.
+
+### K-020 · 2026-12-05 · Motif sınıfları ve etiketleme yöntemi (Adım 9)
+- **Sınıflar:**
+  - Tanıma 13 motif + "diğer". Plandaki 8 temel motif: elibelinde, koçboynuzu, kurt ağzı,
+    el-parmak-tarak, göz, haç, yıldız, çengel.
+  - Kullanıcı kararıyla veri setinde sık görülen 4 motif eklendi: muska, su yolu, akrep, hayat ağacı.
+  - Kullanıcının önerisiyle küpe eklendi.
+  - Bilgi tabanı 21 motifi kapsar (K-021). Tanınmayanlar uygulamada "diğer" olarak gösterilir.
+- **Etiketleme yöntemi:**
+  - Kullanıcı motifleri kendisi ayırt etmekte zorlandı. Bu yüzden Claude 11 kilimde 120 öneri kutusu
+    hazırladı. Kutular kod ile motif maskesine sıkılaştırıldı.
+  - Kullanıcı her kilimi `scripts/label_motifs.py --oneriler` ile kontrol eder: kabul, sil, sınıf
+    düzelt, yeni kutu.
+  - Her kutunun kaynağı kaydedilir: `claude_oneri`, `kullanici`, `kullanici_duzeltme`. Reddedilen
+    öneriler `motifler_reddedilen.csv` dosyasında tutulur.
+  - Raporda "etiketler Claude tarafından önerildi, kullanıcı tarafından doğrulandı" diye belirtilir
+    ve öneri isabet oranı verilir.
+  - Kullanıcının ilk denemede çizdiği 2 kutu, kendi isteğiyle silindi.
+- **Araç:** Kullanıcıda rakam tuşları çalışmadı. Sınıf seçimi alt çubuğa tıklayarak da yapılabiliyor.
+- **Bilinen risk:** Kum saati biçimli küçük figürler hem elibelinde hem küpe olarak okunabiliyor.
+  Kullanıcı motif rehberindeki Commons çizimleriyle karşılaştırarak karar verir.
+
+### K-021 · 2026-12-05 · Bilgi tabanı kaynakları (Adım 10)
+- **Kaynak katmanları:**
+  - Kültür Portalı ("En Yaygın Kullanılan Anadolu Motifleri", T.C. Kültür ve Turizm Bakanlığı):
+    doğrudan okundu. 5 başlık, kaynakça yok, halk inancı dili. GoTürkiye sayfası bunun çevirisi.
+  - Wikipedia "Kilim motifs" üzerinden ikincil atıflar:
+    - Erbek, *Kilim Catalogue No. 1* (1998), s. 4–30: 21 motifin çoğu.
+    - Hull ve Luczyc-Wyhowska (1993).
+    - Özyurt.
+  - İkincil atıflar `dogrulama: ikincil_atif` olarak işaretlendi: 26 yorum. Birincil kaynaktan
+    (kütüphane) doğrulanmaları gerekir. `knowledge.verification_report` bunları listeler.
+- **Kural:** Okunmayan kaynaktan anlam yazılmadı.
+  - Aramada görülen ama okunmayan DergiPark makaleleri yorum kaynağı olarak kullanılmadı.
+  - Kullanıcının önceki araştırmasındaki küpe/evlilik bağlantısı Erbek atfıyla örtüşüyor.
+- **Genel uyarılar:**
+  - Motif görünüşü dokuyucuya ve köy ya da aşiret geleneğine göre değişir (Erbek).
+  - Anlamlar 20. yüzyılda silikleşmiştir (Wikipedia girişi, kaynaksız).
+  - Kullanıcıya her yorumla birlikte gösterilir.

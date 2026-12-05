@@ -1,21 +1,662 @@
 {
-  "surum": "0.1",
-  "aciklama": "Motif bilgi tabanı. Sistem kesin anlam değil, kaynaklı 'bilinen yorumlar' sunar. Kaynağı bulunamayan yorumlarda kaynak alanı \"doğrulanmadı\" olur.",
-  "sema": {
-    "id": "Motif kimliği (src/motifs.py içindeki MOTIF_CLASSES ile aynı)",
-    "adlar": "{tr, en}",
-    "diger_adlar": "Bölgesel/alternatif adlar (kaynaklı olmalı)",
-    "gorsel_tanim": "Motifin biçimsel tarifi (etiketleme sırasında doldurulacak)",
-    "yorumlar": "[{yorum, bolge, kaynak: {kunye, sayfa} | \"doğrulanmadı\", not}]"
+ "surum": "0.2",
+ "guncelleme": "2026-12-05",
+ "aciklama": "Motif bilgi tabanı. Sistem kesin anlam değil, kaynaklı 'bilinen yorumlar' sunar. Kaynağı bulunamayan yorumlarda kaynak alanı \"doğrulanmadı\" olur.",
+ "genel_uyarilar": [
+  {
+   "metin": "Motiflerin görünüşü dokuyucuya göre büyük ölçüde değişir; renk, boyut ve biçim zevke ve köy ya da aşiret geleneğine bağlıdır.",
+   "kaynak": {
+    "id": "erbek1998",
+    "sayfa": "4–30",
+    "uzerinden": "wikipedia_kilim_motifs"
+   },
+   "dogrulama": "ikincil_atif"
   },
-  "motifler": [
-    {"id": "elibelinde", "adlar": {"tr": "Elibelinde", "en": "Hands on hips"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
-    {"id": "kocboynuzu", "adlar": {"tr": "Koçboynuzu", "en": "Ram's horn"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
-    {"id": "kurt_agzi", "adlar": {"tr": "Kurt ağzı", "en": "Wolf's mouth"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
-    {"id": "el_parmak_tarak", "adlar": {"tr": "El, parmak, tarak", "en": "Hand, finger, comb"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
-    {"id": "goz", "adlar": {"tr": "Göz", "en": "Eye"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
-    {"id": "hac", "adlar": {"tr": "Haç", "en": "Cross"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
-    {"id": "yildiz", "adlar": {"tr": "Yıldız", "en": "Star"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []},
-    {"id": "cengel", "adlar": {"tr": "Çengel", "en": "Hook"}, "diger_adlar": [], "gorsel_tanim": "", "yorumlar": []}
-  ]
+  {
+   "metin": "20. yüzyılda aşiret ve köy kültürlerinin zayıflamasıyla kilim desenlerinin anlamları da silikleşmiştir; desenler aşiretten aşirete, köyden köye değişir.",
+   "kaynak": {
+    "id": "wikipedia_kilim_motifs"
+   },
+   "dogrulama": "dogrudan",
+   "not": "Wikipedia giriş bölümü; bu cümle için kaynak gösterilmemiş."
+  }
+ ],
+ "sema": {
+  "id": "Motif kimliği; tanıma sınıfları src/motifs.py MOTIF_CLASSES ile aynı",
+  "tanima_sinifi": "true: model bu motifi tanımaya çalışır; false: yalnızca bilgi tabanında",
+  "adlar": "{tr, en}",
+  "diger_adlar": "Kaynakta geçen alternatif adlar",
+  "gorsel_tanim": "Motifin biçimsel tarifi (yalnızca kaynakta geçiyorsa; gorsel_tanim_kaynak ile)",
+  "yorumlar": "[{yorum, bolge, kaynak: {id, sayfa?, uzerinden?} | \"doğrulanmadı\", dogrulama: dogrudan | ikincil_atif, not}]",
+  "kaynaklar": "id → {kunye, url?, erisim?, tur, not}"
+ },
+ "kaynaklar": {
+  "kulturportali": {
+   "kunye": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı. \"En Yaygın Kullanılan Anadolu Motifleri.\" Yazar ve tarih belirtilmemiş.",
+   "url": "https://www.kulturportali.gov.tr/portal/en-yaygin-kullanilan-anadolu-motifleri",
+   "erisim": "2026-12-05",
+   "tur": "kurumsal_web",
+   "not": "Kaynakça içermez; anlamlar halk inancı diliyle (\"inanılır\", \"düşünülür\") verilmiştir. GoTürkiye'deki İngilizce sayfa bunun çevirisidir, ayrı kaynak sayılmaz."
+  },
+  "wikipedia_kilim_motifs": {
+   "kunye": "\"Kilim motifs\". Wikipedia (İngilizce).",
+   "url": "https://en.wikipedia.org/wiki/Kilim_motifs",
+   "erisim": "2026-12-05",
+   "tur": "ansiklopedi",
+   "not": "Anlamların çoğunu Erbek (1998) kaynağına dayandırır. Bu bilgi tabanında Wikipedia, birincil kaynaklara erişim yolu olarak kullanıldı."
+  },
+  "erbek1998": {
+   "kunye": "Erbek, Güran (1998). Kilim Catalogue No. 1 (1. baskı). May Selçuk A.Ş., s. 4–30.",
+   "tur": "kitap",
+   "not": "Doğrudan görülmedi; Wikipedia 'Kilim motifs' üzerinden ikincil atıf. Sayfa numaraları Wikipedia'daki atıftan alınmıştır, doğrulanmalıdır."
+  },
+  "hull1993": {
+   "kunye": "Hull, Alastair; Luczyc-Wyhowska, José (1993). Kilim: The Complete Guide: History, Pattern, Technique, Identification. San Francisco: Chronicle Books. ISBN 978-0-8118-0359-5.",
+   "tur": "kitap",
+   "not": "Doğrudan görülmedi; Wikipedia 'Kilim motifs' üzerinden ikincil atıf, sayfa belirtilmemiş."
+  },
+  "ozyurt": {
+   "kunye": "Özyurt, Üzeyir. \"The Language of Kilim of Anatolia\" (PDF). Dervish Brothers.",
+   "url": "http://www.dervishbrothers.com/kilimsymbology/Kilimingilizce.pdf",
+   "tur": "web_belge",
+   "not": "Doğrudan görülmedi; Wikipedia 'Kilim motifs' üzerinden ikincil atıf."
+  }
+ },
+ "motifler": [
+  {
+   "id": "elibelinde",
+   "adlar": {
+    "tr": "Elibelinde",
+    "en": "Hands on hips"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "Elleri belinde stilize kadın figürü.",
+   "yorumlar": [
+    {
+     "yorum": "Doğurganlığı, anneliği ve dişiliği simgeler. Anadolu'nun büyük bölümünde Elibelinde motifli eşyaların aileye mutluluk getirdiğine inanılır.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "kulturportali"
+     },
+     "dogrulama": "dogrudan",
+     "not": ""
+    },
+    {
+     "yorum": "Annelik ve doğurganlığı simgeleyen stilize kadın figürü; evlilikle ilişkilendirilir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ],
+   "gorsel_tanim_kaynak": "kulturportali"
+  },
+  {
+   "id": "kocboynuzu",
+   "adlar": {
+    "tr": "Koçboynuzu",
+    "en": "Ram's horn"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Eril bir semboldür; kahramanlık ve güç gibi özellikleri simgeler, diğer Anadolu motifleri gibi bereket ve bolluğu da yansıtır. Kilimlerde ve geleneksel mezar taşlarında görülür; dokumalarda genellikle göbek ve bordürde kullanılır.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "kulturportali"
+     },
+     "dogrulama": "dogrudan",
+     "not": ""
+    },
+    {
+     "yorum": "Doğurganlık, güç ve erkekliği simgeler (erkek ilkesi); evlilikle ilişkilendirilir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "kurt_agzi",
+   "adlar": {
+    "tr": "Kurt ağzı",
+    "en": "Wolf's mouth"
+   },
+   "diger_adlar": [
+    "Kurt izi"
+   ],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Sürüleri kurtlardan koruma dileğini ifade eder.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "el_parmak_tarak",
+   "adlar": {
+    "tr": "El, parmak, tarak",
+    "en": "Hand, finger, comb"
+   },
+   "diger_adlar": [
+    "Tarak"
+   ],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Koruma; doğum ve evlilikte kullanılır. Yağmuru ve hayat suyunu da simgeleyebilir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": "Kaynakta 'Tarak' (comb) adıyla geçer; bu bilgi tabanında el ve parmak motifleriyle aynı sınıfta tutulur."
+    }
+   ]
+  },
+  {
+   "id": "goz",
+   "adlar": {
+    "tr": "Göz",
+    "en": "Eye"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Nazardan korunma: kem gözü savuşturmak için insan gözü tasvir edilir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "hac",
+   "adlar": {
+    "tr": "Haç",
+    "en": "Cross"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Nazara karşı koruma; nazarı dörde bölerek etkisizleştirdiği düşünülür.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "yildiz",
+   "adlar": {
+    "tr": "Yıldız",
+    "en": "Star"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Doğurganlık ve mutluluk; evlilikle ilişkilendirilir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": "Wikipedia, Frigyalıların Süleyman mührünü ana tanrıça ile birlikte kullandığını bu yoruma dayanak olarak not eder (kilim.com'a atıfla)."
+    }
+   ]
+  },
+  {
+   "id": "cengel",
+   "adlar": {
+    "tr": "Çengel",
+    "en": "Hook"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Koruma; nazarı yok etmek için kullanılır.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "muska",
+   "adlar": {
+    "tr": "Muska",
+    "en": "Amulet"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "Tipik nazar motiflerinin stilize edilmiş biçimi; çoğunlukla üçgen.",
+   "yorumlar": [
+    {
+     "yorum": "Nazarlıkla aynı temel amaçla, kötülükten korunmak için kullanılır; kilim ve dokumalara işlendiğinde ailenin kötülükten korunacağına inanılır.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "kulturportali"
+     },
+     "dogrulama": "dogrudan",
+     "not": ""
+    },
+    {
+     "yorum": "Nazara karşı koruma ve şans. Muskalar, içine kutsal bir metin dikilmiş ve üçgen biçiminde katlanmış kareler olarak taşınırdı.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ],
+   "gorsel_tanim_kaynak": "kulturportali"
+  },
+  {
+   "id": "su_yolu",
+   "adlar": {
+    "tr": "Su yolu",
+    "en": "Running water"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Temiz suyu ve hayatı simgeler; aşiret yaşamında suyun önemine işaret eder.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "akrep",
+   "adlar": {
+    "tr": "Akrep",
+    "en": "Scorpion"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Akrep sokmasından korunma dileği.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": "Wikipedia'ya göre (Arastan ve Anquetil 2003'e atıfla) akrep, örümcek ve ejder motifleri aynı temel baklava biçimini paylaşır ve çoğu zaman birbirinden ayırt edilmesi zordur."
+    }
+   ]
+  },
+  {
+   "id": "hayat_agaci",
+   "adlar": {
+    "tr": "Hayat ağacı",
+    "en": "Tree of life"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Cennete yükselen hayatı ve sürekli gelişim ve değişim içindeki evreni simgeler; kökler yer altını, gövde gökyüzünü, üst dallar cenneti birleştirir ve yeryüzü ile cennet arasındaki iletişimi sağladığına inanılır. Servi, incir ve palmiye gibi ağaçlar kullanılır.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "kulturportali"
+     },
+     "dogrulama": "dogrudan",
+     "not": ""
+    },
+    {
+     "yorum": "Ölümsüzlük arzusunu simgeler; motifte yer alan nar çok çocuk dileğine işaret eder.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "kupe",
+   "adlar": {
+    "tr": "Küpe",
+    "en": "Earring"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": true,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Evlilikle ilişkilendirilir; yaygın bir düğün hediyesidir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "bereket",
+   "adlar": {
+    "tr": "Bereket",
+    "en": "Fertility / abundance"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": false,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Bereket ve mutluluk bir bütünün ayrılmaz parçaları kabul edilir; üzüm, incir, nar gibi meyve ve koç, geyik, kelebek gibi hayvan motifleri bolluk ve mutluluğu temsil eder.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "kulturportali"
+     },
+     "dogrulama": "dogrudan",
+     "not": ""
+    },
+    {
+     "yorum": "Doğurganlık; Elibelinde (dişi) ve Koçboynuzu (eril) ilkelerinin birleşimidir, evlilikle ilişkilendirilir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Üst üste binen elibelinde ve koçboynuzu figürü cinsiyetlerin kutsal birlikteliğini temsil eder.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "ozyurt",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "ask_ve_birlesim",
+   "adlar": {
+    "tr": "Aşk ve birleşim",
+    "en": "Love and unison"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": false,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Aşk ve uyum; evlilikle ilişkilendirilir. Kaynak, motifin Doğu'nun yin-yang motifinden türediğini belirtir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "nazarlik",
+   "adlar": {
+    "tr": "Nazarlık",
+    "en": "Evil eye"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": false,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Nazar, bazı kişilerde bulunduğuna inanılan, bakışlardan kaynaklanan ve insanlara, hayvanlara, değerli eşyalara zarar veren bir kuvvettir; nazarlık bu olumsuzluklardan korunmak için kullanılır.",
+     "bolge": "Anadolu",
+     "kaynak": {
+      "id": "kulturportali"
+     },
+     "dogrulama": "dogrudan",
+     "not": ""
+    },
+    {
+     "yorum": "Nazara karşı koruma.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "kus",
+   "adlar": {
+    "tr": "Kuş",
+    "en": "Bird"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": false,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Şans, mutluluk, güç ve öteki dünya ile ilişkilendirilir. Baykuş ve kuzgun kötü şansı, güvercin ve bülbül iyi şansı simgeler; ölülerin ruhlarını ve haber beklentisini de ifade edebilir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Hayat ağacındaki kuşların uçup gitmesi ruhun cennete gidişini anlatır; akbaba ölümü simgeler.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "hull1993",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "bukagi",
+   "adlar": {
+    "tr": "Bukağı",
+    "en": "Fetter"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": false,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Birlik: aileyi ya da sevgilileri birbirine bağlama dileği; evlilikle ilişkilendirilir. Bukağı, keçinin ön ve arka ayaklarını bağlayan bağdır.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Doğumu da simgeleyebilir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "hull1993",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "sandik",
+   "adlar": {
+    "tr": "Sandık",
+    "en": "Trousseau chest"
+   },
+   "diger_adlar": [
+    "Sandıklı"
+   ],
+   "tanima_sinifi": false,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Evlilik ve çocuk; bekâr kızların çeyizlerini sandıkta hazırlamasına işaret eder ve doğurganlık motifi olarak görülür.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "ejder",
+   "adlar": {
+    "tr": "Ejder",
+    "en": "Dragon"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": false,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Havanın ve suyun efendisi, ay tutulmasının nedeni ve hazinenin bekçisi olarak anlatılır; Wikipedia tablosunda anlamı doğurganlık olarak verilir.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": "Wikipedia metninde ejder koruyucu motifler arasında da sayılır; kaynak bu farkı açıklamaz."
+    },
+    {
+     "yorum": "Hayat ağacının bekçisi ve evrenin sırlarının koruyucusudur.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "hull1993",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  },
+  {
+   "id": "pitrak",
+   "adlar": {
+    "tr": "Pıtrak",
+    "en": "Burdock"
+   },
+   "diger_adlar": [],
+   "tanima_sinifi": false,
+   "gorsel_tanim": "",
+   "yorumlar": [
+    {
+     "yorum": "Dikenli tohumları her şeye yapıştığı için nazara karşı kullanılır.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "hull1993",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    },
+    {
+     "yorum": "Çok çiçekli hâliyle bolluğu simgeler.",
+     "bolge": "Anadolu-genel",
+     "kaynak": {
+      "id": "erbek1998",
+      "sayfa": "4–30",
+      "uzerinden": "wikipedia_kilim_motifs"
+     },
+     "dogrulama": "ikincil_atif",
+     "not": ""
+    }
+   ]
+  }
+ ]
 }
