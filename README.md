@@ -154,8 +154,9 @@ python scripts/train_motifs.py --oznitelik klasik,dinov2,birlesik [--cogaltma] [
 OMP_NUM_THREADS=3 nice -n 15 python scripts/batch_run.py     # outputs/toplu_ozet.csv
 python scripts/make_panels.py kilim_dataset/oblique/commons_145591822.jpg:uu_145591822
 
-# 7) Kaggle paketi (yükleme yapmaz)
-python scripts/export_kaggle.py
+# 7) Kaggle paketi → outputs/kaggle/ (yükleme ayrı ve elle onaylı; kaggle auth login gerekir)
+python scripts/export_kaggle.py --kullanici <kaggle-kullanici>
+kaggle datasets create -p outputs/kaggle/<paket> -r zip          # ilk yükleme (gizli)
 
 # 8) Sanal müze verisi ve rapor şekilleri
 python scripts/export_museum.py

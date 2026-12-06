@@ -185,6 +185,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--out", type=Path, default=DEFAULT_OUT)
     p.add_argument("--dry-run", action="store_true", help="Yalnız sayıları göster, dosya yazma")
+    p.add_argument("--kullanici", default="KULLANICI_ADI", help="Kaggle kullanıcı adı (veri seti kimliği için)")
     args = p.parse_args(argv)
     plan = build_plan()
     c = counts(plan)
@@ -214,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
     meta_json = {
         "title": "Motifin Dili: Anatolian Kilim Images",
         "subtitle": "Commons kilim photos, synthetic perspective set, corner and motif labels",
-        "id": "KULLANICI_ADI/motifin-dili-anatolian-kilims",
+        "id": f"{args.kullanici}/motifin-dili-anatolian-kilims",
         "isPrivate": True,
         "licenses": [{"name": "CC-BY-SA-4.0"}],
         "description": card,

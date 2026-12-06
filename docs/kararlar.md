@@ -575,3 +575,16 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   - Öğrenci bulut kredisi: hesap doğrulama ve kurulum gerektirir.
   - Tarayıcıda Pyodide: ~50 MB indirme ve teslim öncesi risk.
   - Yorumlat'ı web'de açıklama penceresiyle bırakmak: kullanıcı düğmenin hiç görünmemesini istedi.
+
+### K-028 · 2026-12-06 · Veri setinin Kaggle'a yüklenmesi
+- Kullanıcı onayıyla v2 paketi `fatmanurkaragz/motifin-dili-anatolian-kilims` kimliğiyle **gizli** olarak
+  yüklendi. Herkese açma kararı ve işlemi kullanıcıda (Kaggle → Settings → Visibility).
+- İçerik: 471 görsel (128 Commons fotoğrafı, 265 sentetik, 25 çoklu sahne, 53 düzleştirilmiş kaynak), köşe
+  ve motif etiketleri, `CREDITS.csv` (dosya başına yazar, lisans, kaynak), CC BY-SA 4.0. Satıcı görseli ve
+  satıcı kaydı yoktur (yüklemeden önce denetlendi).
+- Klasörler zip olarak yüklendi (`-r zip`); Kaggle açar ve klasör yapısı korunur.
+- Atıf satırı: Fatma Nur Karagöz, "Motifin Dili: Anadolu Kilimi Görselleri", 2026 (kullanıcı kararı).
+  Kart, GitHub deposuna ve canlı müzeye bağlantı verir.
+- Araç: kaggle 2.2.5 (Apache-2.0). Bildirmediği `six` bağımlılığı (MIT) ayrıca kuruldu.
+  Giriş, tarayıcıyla `kaggle auth login` ile yapıldı. Eski paket (v1) daha önce kullanıcı onayıyla silindi.
+

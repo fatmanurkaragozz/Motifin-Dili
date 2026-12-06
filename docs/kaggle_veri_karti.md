@@ -124,4 +124,9 @@ Her dosyanın lisansı `CREDITS.csv` dosyasında ayrı ayrı yazılıdır.
 
 Kullanırken lütfen görsellerin yazarlarına `CREDITS.csv`'deki bilgilerle atıf yapın.
 
-Bu veri setini şöyle anabilirsiniz: `<Ad Soyad>, "Motifin Dili: Anadolu Kilimi Görselleri", <yıl>.`
+Bu veri setini şöyle anabilirsiniz: `Fatma Nur Karagöz, "Motifin Dili: Anadolu Kilimi Görselleri", 2026.`
+
+## Proje
+
+- Kaynak kod (MIT lisansı): https://github.com/fatmanurkaragozz/Motifin-Dili
+- Sanal kilim müzesi (bu kilimlerin 21'i, motifleri ve kaynaklı yorumlarıyla): https://fatmanurkaragozz.github.io/Motifin-Dili/
