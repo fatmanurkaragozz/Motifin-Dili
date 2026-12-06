@@ -1,0 +1,12 @@
+# Yalnız "kilimini yorumlat" API'si için (klasik öznitelik; torch/timm gerekmez). Sürümler ana requirements.txt ile aynı.
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+scipy==1.18.1
+scikit-image==0.26.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
+Pillow==13.0.0
+joblib==1.6.0
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34

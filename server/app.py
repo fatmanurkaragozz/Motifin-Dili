@@ -4,6 +4,7 @@
     uvicorn server.app:app --host 0.0.0.0 --port 8000
 
 Uç noktalar:
+- GET  /api/saglik                       sunucu hazır mı (uyku sonrası uyandırma için)
 - GET  /api/kilimler                     müzedeki kilimler (web/data/kilims.json)
 - GET  /api/kilimler/{id}                tek kilim
 - POST /api/analiz                       görsel yükle → otomatik köşe önerisi + analiz_id
@@ -17,10 +18,17 @@ Gizlilik ve güvenlik:
   sonra ya da DELETE ile silinir. Görsel içeriği günlüğe yazılmaz.
 - Yalnız görsel kabul edilir: en çok 10 MB ve 50 megapiksel (sıkıştırma bombasına karşı başlıktan denetlenir).
 - Dosya uç noktası yalnız izinli adları sunar (klasör dışına çıkılamaz).
-- Ağır işlemler sırayla çalışır (kilit); makine aşırı yüklenmez.
+- Ağır işlemler sırayla çalışır (kilit); makine aşırı yüklenmez. Aynı anda en çok AZAMI_ANALIZ analiz tutulur.
+
+Ayrı sunucuda yayın (K-027): arayüz GitHub Pages'te, bu API Hugging Face Spaces'te çalışır.
+- IZINLI_KOKENLER: tarayıcıdan çağrıya izin verilen adresler, virgülle ayrılmış
+  (ör. "https://fatmanurkaragozz.github.io"). Boşsa yalnız aynı adresten çağrılabilir (yerel demo).
+- AZAMI_ANALIZ: aynı anda tutulan en çok analiz (varsayılan 20).
+- MUZE_ADRESI: yalnız API çalışırken (web/ yoksa) tanıtım sayfasında gösterilen müze bağlantısı.
 """
 from __future__ import annotations
 
+import html
 import io
 import json
 import os
@@ -36,7 +44,8 @@ import cv2
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 from pydantic import BaseModel
@@ -57,6 +66,8 @@ MAX_PIXELS = 50_000_000
 MAX_SIDE = 2000
 ALLOWED_FILES = {"02_duzeltilmis.png", "08_motifler.png", "09_yeniden.png", "09_yeniden.svg", "05_palet.png"}
 MOTIF_OZNITELIK = os.environ.get("MOTIF_OZNITELIK", "klasik")   # kullanıcı kararıyla değiştirilebilir (K-024)
+IZINLI_KOKENLER = [o.strip().rstrip("/") for o in os.environ.get("IZINLI_KOKENLER", "").split(",") if o.strip()]
+AZAMI_ANALIZ = int(os.environ.get("AZAMI_ANALIZ", "20"))
 UPLOAD_WARNING = ("Motifler otomatik tanındı; yaklaşık her iki tahminden biri doğru. Yorumlar kaynaklarda geçen "
                   "yorumlardır, kesin anlam değildir.")
 
@@ -72,6 +83,9 @@ async def _lifespan(_app):
 
 app = FastAPI(title="Motifin Dili", docs_url=None, redoc_url=None, lifespan=_lifespan)
 _lock = threading.Lock()                 # ağır işlemler sırayla
+if IZINLI_KOKENLER:                      # yalnız listedeki sitelerden tarayıcı çağrısı; çerez/kimlik yok
+    app.add_middleware(CORSMiddleware, allow_origins=IZINLI_KOKENLER, allow_methods=["GET", "POST", "DELETE"],
+                       allow_headers=["Content-Type"], allow_credentials=False, max_age=600)
 
 
 @app.middleware("http")
@@ -134,6 +148,11 @@ def _load_kilims() -> dict:
 
 
 # --- müze -------------------------------------------------------------------------------------------
+@app.get("/api/saglik")
+def saglik():
+    return {"durum": "hazir", "oznitelik": MOTIF_OZNITELIK}
+
+
 @app.get("/api/kilimler")
 def kilimler():
     return _load_kilims()
@@ -151,6 +170,8 @@ def kilim(kid: str):
 @app.post("/api/analiz")
 async def analiz_baslat(gorsel: UploadFile = File(...)):
     _cleanup()
+    if len(_analyses) >= AZAMI_ANALIZ:
+        raise HTTPException(503, "Sunucu şu an çok yoğun; birkaç dakika sonra yeniden dene.")
     if not (gorsel.content_type or "").startswith("image/"):
         raise HTTPException(415, "Yalnız görsel dosyası yüklenebilir.")
     data = await gorsel.read(MAX_BYTES + 1)
@@ -248,3 +269,13 @@ def analiz_sil(aid: str):
 
 if WEB_DIR.exists():                                   # API'den sonra: web arayüzü
     app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
+else:                                                  # yalnız API (Hugging Face Spaces): kısa tanıtım sayfası
+    @app.get("/", response_class=HTMLResponse)
+    def tanitim():
+        muze = html.escape(os.environ.get("MUZE_ADRESI", ""), quote=True)
+        link = f'<p>Müze: <a href="{muze}">{muze}</a></p>' if muze.startswith("https://") else ""
+        return ('<!doctype html><meta charset="utf-8"><title>Motifin Dili API</title>'
+                '<body style="font-family:system-ui;max-width:40em;margin:2em auto;padding:0 1em">'
+                '<h1>Motifin Dili</h1><p>Bu sunucu, Anadolu kilimleri sanal müzesinin "kilimini yorumlat" '
+                'API\'sidir. Yüklenen fotoğraflar yalnız analiz için işlenir ve en geç 15 dakikada silinir.</p>'
+                f'{link}</body>')

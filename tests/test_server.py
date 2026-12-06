@@ -90,6 +90,53 @@ def test_rejects_bad_uploads(c):
     c.delete(f"/api/analiz/{aid}")
 
 
+def test_health_and_capacity_limit(c):
+    assert c.get("/api/saglik").json()["durum"] == "hazir"
+    old = srv.AZAMI_ANALIZ
+    try:
+        srv.AZAMI_ANALIZ = 1
+        aid = _upload(c, _jpeg()).json()["analiz_id"]
+        assert _upload(c, _jpeg()).status_code == 503              # dolu: yeni analiz kabul edilmez
+        c.delete(f"/api/analiz/{aid}")
+        r = _upload(c, _jpeg())                                    # yer açılınca yeniden kabul edilir
+        assert r.status_code == 200
+        c.delete(f"/api/analiz/{r.json()['analiz_id']}")
+    finally:
+        srv.AZAMI_ANALIZ = old
+
+
+def test_cors_same_origin_by_default(c):
+    r = c.get("/api/saglik", headers={"Origin": "https://baska.example"})
+    assert "access-control-allow-origin" not in r.headers
+
+
+CORS_CHECK = """
+from fastapi.testclient import TestClient
+from server import app as srv
+c = TestClient(srv.app)                      # yaşam döngüsü çalışmaz: geçici klasöre dokunulmaz
+ok = "https://ornek.github.io"
+r = c.get("/api/saglik", headers={"Origin": ok})
+assert r.headers.get("access-control-allow-origin") == ok, r.headers
+r = c.get("/api/saglik", headers={"Origin": "https://kotu.example"})
+assert "access-control-allow-origin" not in r.headers
+pre = {"Origin": ok, "Access-Control-Request-Method": "DELETE"}
+assert c.options("/api/analiz/x", headers=pre).status_code == 200
+pre["Origin"] = "https://kotu.example"
+assert c.options("/api/analiz/x", headers=pre).status_code == 400
+print("cors tamam")
+"""
+
+
+def test_cors_only_listed_origins(c):
+    import os
+    import subprocess
+    import sys
+    env = dict(os.environ, IZINLI_KOKENLER="https://ornek.github.io/")
+    r = subprocess.run([sys.executable, "-c", CORS_CHECK], env=env, capture_output=True, text=True,
+                       cwd=srv.ROOT, timeout=120)
+    assert r.returncode == 0 and "cors tamam" in r.stdout, r.stderr[-2000:]
+
+
 def test_static_site_served(c):
     r = c.get("/")
     assert r.status_code == 200 and "Motifin Dili" in r.text

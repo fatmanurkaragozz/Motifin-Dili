@@ -75,7 +75,8 @@
         motifler için kaynaklarda geçen yorumları gösterir.</p>
       <label class="dugme buyuk" for="dosya">Fotoğraf seç / çek</label>
       <input id="dosya" type="file" accept="image/*" capture="environment" hidden>
-      <p class="kucuk">Hesap gerekmez. Fotoğrafın yalnız bu analiz için işlenir ve en geç 15 dakika içinde
+      <p id="sunucu-durum" class="kucuk" role="status" hidden></p>
+      <p id="gizlilik-not" class="kucuk">Hesap gerekmez. Fotoğrafın yalnız bu analiz için işlenir ve en geç 15 dakika içinde
         silinir. En çok 10 MB.</p>
     </div>
     <div id="adim-kose" class="adim" hidden>

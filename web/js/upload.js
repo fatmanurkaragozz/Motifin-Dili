@@ -1,5 +1,5 @@
 // "Kilimini yorumlat" akışı: fotoğraf → köşe düzenleme → işlem hattı → sonuç (giriş/kayıt yok).
-import { analizBaslat, analizSil, analizTamamla } from './api.js';
+import { analizBaslat, analizSil, analizTamamla, ayriSunucu, sunucuHazir } from './api.js';
 import { CornerEditor } from './corners.js';
 import { renderKilim } from './panel.js';
 
@@ -29,9 +29,36 @@ export class Upload {
     $('btn-sil').addEventListener('click', async () => { await this._drop(); this._reset('Sonuçlar silindi.'); });
     $('yorumlat-kapat').addEventListener('click', () => this.close());
     this.dlg.addEventListener('keydown', (e) => e.key === 'Escape' && this.close());
+    this.hazir = ayriSunucu ? null : true;     // yerel demoda sunucu zaten bu sayfayı sunuyor
+    if (ayriSunucu) {
+      $('gizlilik-not').textContent = 'Hesap gerekmez. Fotoğrafın, projenin Hugging Face Spaces üzerindeki sunucusunda '
+        + 'yalnız bu analiz için işlenir ve en geç 15 dakika içinde silinir. En çok 10 MB.';
+    }
   }
 
-  open() { this.dlg.hidden = false; this._reset(); this.onOpen?.(); $('yorumlat-kapat').focus(); }
+  open() {
+    this.dlg.hidden = false; this._reset(); this.onOpen?.(); $('yorumlat-kapat').focus();
+    this._uyandir();                            // kullanıcı fotoğraf seçerken uyuyan sunucu uyanır
+  }
+
+  /** Ayrı sunucu uykudaysa uyanana kadar (en çok 3 dk) yoklar. Dönüş: hazır mı. */
+  _uyandir() {
+    if (this.hazir === true) return Promise.resolve(true);
+    if (this._yoklama) return this._yoklama;
+    const not = $('sunucu-durum');
+    this._yoklama = (async () => {
+      const bitis = Date.now() + 180_000;
+      for (let ilk = true; Date.now() < bitis; ilk = false) {
+        if (await sunucuHazir(ilk ? 5000 : 10000)) { this.hazir = true; not.hidden = true; return true; }
+        not.textContent = 'Sunucu uyanıyor; bir süredir kullanılmadıysa 1-2 dakika sürebilir. Bu sırada fotoğraf seçebilirsin.';
+        not.hidden = false;
+        await new Promise((r) => setTimeout(r, 5000));
+      }
+      not.textContent = 'Sunucu şu an yanıt vermiyor; biraz sonra yeniden dene.';
+      return false;
+    })().finally(() => { this._yoklama = null; });
+    return this._yoklama;
+  }
 
   async close() { await this._drop(); this.dlg.hidden = true; this.onClose?.(); }
 
@@ -53,8 +80,13 @@ export class Upload {
   async _start(file) {
     this._error('');
     if (!file.type.startsWith('image/')) return this._error('Lütfen bir görsel dosyası seç.');
-    this._step('bekle'); $('bekle-metin').textContent = 'Fotoğraf yükleniyor, köşeler aranıyor…';
+    this._step('bekle');
     try {
+      if (this.hazir !== true) {
+        $('bekle-metin').textContent = 'Sunucu uyanıyor; hazır olunca fotoğrafın yüklenecek…';
+        if (!(await this._uyandir())) throw new Error('Sunucu şu an yanıt vermiyor; biraz sonra yeniden dene.');
+      }
+      $('bekle-metin').textContent = 'Fotoğraf yükleniyor, köşeler aranıyor…';
       await this._drop();
       const r = await analizBaslat(await downscale(file));
       this.id = r.analiz_id;

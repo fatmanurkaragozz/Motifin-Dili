@@ -14,6 +14,7 @@ fotoğraf → sahne ayrıştırma (çoklu kilim) → perspektif düzeltme → Ga
 Sonuçlar: [docs/sonuclar.md](docs/sonuclar.md) · Yöntem kararları: [docs/kararlar.md](docs/kararlar.md)
 
 Uygulama: web ve mobilde gezilebilen **sanal kilim müzesi** + kendi fotoğrafını yorumlatma (bkz. aşağıda).
+Canlı müze: <https://fatmanurkaragozz.github.io/Motifin-Dili/> (telefon ve bilgisayar için aynı adres).
 
 ## Kurulum
 
@@ -75,6 +76,27 @@ uvicorn server.app:app --host 0.0.0.0 --port 8000      # telefon için (aynı Wi
   görsel en geç 15 dakikada silinir; en çok 10 MB / 50 MP.
 - Anlatı yalnız bilgi tabanındaki kaynaklı yorumlardan kurulur (`src/narrative.py`); dil modeli kullanılmaz.
 - Sunucu `0.0.0.0` ile açıldığında aynı ağdaki herkes erişebilir; sunumdan sonra kapatın.
+
+### Yayın: GitHub Pages + Hugging Face Spaces (K-027)
+
+Müze statik bir site olarak GitHub Pages'te, "kilimini yorumlat" API'si Hugging Face Spaces'te (Docker) çalışır.
+Site, API adresini `web/js/ayar.js` dosyasından okur. Bu değer boşsa (yerel demo) API aynı sunucudadır.
+
+```bash
+# 1) API klasörü: kod + bilgi tabanı + klasik motif modeli → outputs/hf_space/ (torch gerekmez)
+python scripts/build_hf_space.py
+hf upload <hf-kullanici>/motifin-dili outputs/hf_space . --repo-type space
+
+# 2) Site: web/ + görseller → outputs/site/; --yayinla ile tek commit'lik gh-pages dalına itilir
+python scripts/build_site.py --api https://<hf-kullanici>-motifin-dili.hf.space --yayinla
+```
+
+- GitHub'da Settings → Pages → Branch: `gh-pages` / `(root)`. Görseller ana dala girmez (K-001), yalnız
+  `gh-pages` dalında durur.
+- API yalnız `https://<kullanici>.github.io` kökeninden gelen tarayıcı çağrılarını kabul eder
+  (`IZINLI_KOKENLER`). Aynı anda en çok 20 analiz tutar, erişim günlüğü kapalıdır.
+- Ücretsiz Space bir süre kullanılmayınca uyur. Arayüz "yorumlat" penceresi açılınca sunucuyu uyandırır ve
+  hazır olana kadar bekler (1-2 dk).
 
 ## Veri seti
 
@@ -159,6 +181,7 @@ python -m tests.test_deep_features      # torch + timm gerekir
 |---|---|
 | `src/` | Aşama modülleri: `scene`, `perspective`, `corner_ui`, `frequency`, `quantize`, `morphology`, `motifs`, `knowledge`, `narrative`, `reconstruct`, `synthetic`, `deep_features` (karşılaştırma) |
 | `server/` | Sanal müze ve yükleme API'si (FastAPI) |
+| `deploy/hf_space/` | Hugging Face Spaces şablonları (Dockerfile, requirements, README) |
 | `web/` | Müze arayüzü (HTML/CSS/JS, Three.js yerel kopya); `web/data/kilims.json` |
 | `scripts/` | Veri toplama, etiketleme, sentetik veri, ölçüm, toplu koşu ve dışa aktarım |
 | `kilim_dataset/` | `raw/` (orijinaller, değiştirilmez), `frontal/`, `oblique/`, `kismi/`, `crops/`, `synthetic/`, `annotations/`, `candidates/`, `sablonlar/` |
@@ -172,3 +195,12 @@ python -m tests.test_deep_features      # torch + timm gerekir
 Sistem bir motife kesin anlam vermez. Tanınan motif için bilgi tabanındaki **bilinen yorumları**
 kaynağıyla gösterir. Yorumlar bölgeye ve dokuyana göre değişir. Kaynağı bu projede doğrudan okunmayan
 yorumlar "ikincil atıf" olarak işaretlidir.
+
+## Lisans
+
+- Kod: [MIT](LICENSE).
+- Kilim fotoğrafları Wikimedia Commons'tandır ve kendi lisanslarıyla (çoğunlukla CC BY-SA) kullanılır.
+  Müzedeki düzeltilmiş görseller ve dijital çizimler bu fotoğraflardan türetilmiştir; aynı lisansla
+  paylaşılır. Yazar ve lisans her kilimin panelinde yazar.
+- Bilgi tabanındaki motif yorumları belirtilen kaynaklardan alıntıdır; o kaynakların haklarına tabidir.
+- Three.js (`web/vendor/`) MIT lisanslıdır.
