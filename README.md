@@ -214,4 +214,8 @@ yorumlar "ikincil atıf" olarak işaretlidir.
   Müzedeki düzeltilmiş görseller ve dijital çizimler bu fotoğraflardan türetilmiştir; aynı lisansla
   paylaşılır. Yazar ve lisans her kilimin panelinde yazar.
 - Bilgi tabanındaki motif yorumları belirtilen kaynaklardan alıntıdır; o kaynakların haklarına tabidir.
+- Site simgesi (`web/favicon*`, `web/icon-192.png`, `web/apple-touch-icon.png`), Sivrihisar kilimindeki "eli belinde"
+  motifinden kırpılmıştır: Dosseman, "Ankara Displays in Ankara Vakıf Eserleri Müzesi Kilim from Sivrihisar in
+  2014 16.jpg", Wikimedia Commons, CC BY-SA 4.0. Bağlantı önizleme görseli (`web/og-onizleme.jpg`) müzenin
+  ekran görüntüsüdür; arka plandaki kilimlerin atfı panellerde yazar.
 - Three.js (`web/vendor/`) MIT lisanslıdır.

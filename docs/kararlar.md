@@ -619,3 +619,17 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
     README.md dosyası sürüm 2'deki hâlinde kaldı (köşe kuralı ve not defteri bağlantısı yalnız sayfada).
   - README'ye Kaggle rozeti ve bağlantıları, rapora (sonuç bölümü) Kaggle bağlantısı eklendi.
 
+### K-029 · 2026-12-06 · Site simgesi ve bağlantı önizlemesi
+- Sorun (kullanıcı): tarayıcı sekmesinde kullanıcının kendi fotoğrafı görünüyordu. Sayfada simge tanımlı
+  olmadığı için tarayıcı GitHub'ın kök adresindeki `favicon.ico`'ya düşüyordu.
+- Çözüm:
+  - Müzedeki Sivrihisar kiliminden (commons_168285603) "eli belinde" motifi kırpıldı. Kullanıcı kilim
+    fotoğrafı istedi.
+  - Aday motifler 16 ve 32 pikselde karşılaştırıldı. Kırmızı zemin üzerindeki beyaz figür en okunaklısıydı ve
+    girişteki kadın dokuyucular anlatısıyla uyumlu.
+  - Üretilen dosyalar: `favicon.ico` (16/32/48), `favicon-32.png`, `icon-192.png`, `apple-touch-icon.png`.
+    Kaynak kırpma 175 px olduğu için 512 px'lik simge üretilmedi (bulanık olurdu).
+- Ek: `og:*` ve `twitter:card` etiketleri. LinkedIn ve WhatsApp'ta paylaşılan bağlantı, müzenin "Hakkında"
+  ekranını (1200×628) ve açıklamayı gösterir.
+- Atıf: README Lisans bölümü ve `index.html` yorum satırı (Dosseman, CC BY-SA 4.0).
+
