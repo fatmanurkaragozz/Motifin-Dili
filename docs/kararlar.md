@@ -587,4 +587,18 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   Kart, GitHub deposuna ve canlı müzeye bağlantı verir.
 - Araç: kaggle 2.2.5 (Apache-2.0). Bildirmediği `six` bağımlılığı (MIT) ayrıca kuruldu.
   Giriş, tarayıcıyla `kaggle auth login` ile yapıldı. Eski paket (v1) daha önce kullanıcı onayıyla silindi.
+- **Görünürlük düzenlemesi (2026-12-06, kullanıcı onayı):**
+  - Kart iki dilli yapıldı: önce tam İngilizce metin, ardından Türkçe.
+  - İngilizce motif adları ve Türkçe klasör/sütun/değer sözlüğü eklendi. "Suggested uses" bölümünde
+    `kilim_grubu` ile sızıntısız bölme uyarısı var.
+  - Kaggle bilgilerine 9 dosya açıklaması ve tüm sütun açıklamaları eklendi (CSV başlıklarıyla birebir denetlendi).
+  - Etiketler: computer vision, object detection, image, art, history.
+  - Kaggle sürüm 2 yüklendi. Kullanılabilirlik puanı 4,7 → 7,1 / 10.
+  - Öğrenilenler:
+    - Kaggle en çok 5 etiket kabul ediyor; 9 etiketle sürüm oluşturma reddedildi.
+    - Açıklamayı ilk `<` karakterinde kesiyor (`commons_<pageid>` → 2.538 karakter kalmıştı).
+      Yer tutucular `{pageid}` yapıldı; `export_kaggle.py` artık kartta `<` görürse durur.
+  - `export_kaggle.py --yalniz-kart` görselleri kopyalamadan yalnız kartı ve Kaggle bilgilerini yeniler.
+  - Kapak görseli `outputs/kaggle/kaggle_kapak.jpg`: 8 düzleştirilmiş kilim ve motif kutuları, 1600×800.
+    Atfı kartta yazar. Kullanıcı web'den yükleyecek.
 

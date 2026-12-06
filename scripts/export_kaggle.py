@@ -17,7 +17,10 @@ Paket yapısı:
     annotations/corners_frontal.csv, corners_oblique.csv, motifler.csv
 
 Kullanım:
-    python scripts/export_kaggle.py [--out outputs/kaggle/motifin-dili-kilim] [--dry-run]
+    python scripts/export_kaggle.py [--out outputs/kaggle/motifin-dili-kilim] [--dry-run] [--kullanici AD]
+    python scripts/export_kaggle.py --out <var olan paket> --kullanici AD --yalniz-kart
+        # yalnız README.md + dataset-metadata.json yenilenir (görseller kopyalanmaz); sonra:
+        # kaggle datasets metadata --update -p <paket>   (Kaggle'daki açıklama, etiketler, sütun açıklamaları)
 """
 from __future__ import annotations
 
@@ -147,6 +150,113 @@ def build_plan() -> dict:
             "multi_cols": list(multi[0].keys()) + ["kaynak_dosya"]}
 
 
+# Motif sınıfları: Türkçe adı ve İngilizce karşılığı (kartın İngilizce bölümü için)
+MOTIF_NAMES = {
+    "elibelinde": ("eli belinde", "hands on hips"), "kocboynuzu": ("koçboynuzu", "ram's horn"),
+    "kurt_agzi": ("kurt ağzı", "wolf's mouth"), "el_parmak_tarak": ("el, parmak, tarak", "hand, finger, comb"),
+    "goz": ("göz", "eye"), "hac": ("haç", "cross"), "yildiz": ("yıldız", "star"), "cengel": ("çengel", "hook"),
+    "muska": ("muska", "amulet"), "su_yolu": ("su yolu", "running water"), "akrep": ("akrep", "scorpion"),
+    "hayat_agaci": ("hayat ağacı", "tree of life"), "kupe": ("küpe", "earring"), "diger": ("diğer", "other"),
+}
+
+TITLE = "Motifin Dili: Anatolian Kilim Images"
+SUBTITLE = "Kilim (flat-woven rug) photos, synthetic perspective set, corner & motif labels"
+KEYWORDS = ["computer vision", "object detection", "image", "art", "history"]   # Kaggle sınırı: en çok 5
+
+
+def _fields(*specs: tuple[str, str, str]) -> dict:
+    return {"fields": [{"name": n, "type": t, "description": d} for n, t, d in specs]}
+
+
+_CORNERS = ("x1", "numeric", "Top-left corner x (px)"), ("y1", "numeric", "Top-left corner y (px)"), \
+    ("x2", "numeric", "Top-right corner x (px)"), ("y2", "numeric", "Top-right corner y (px)"), \
+    ("x3", "numeric", "Bottom-right corner x (px)"), ("y3", "numeric", "Bottom-right corner y (px)"), \
+    ("x4", "numeric", "Bottom-left corner x (px)"), ("y4", "numeric", "Bottom-left corner y (px)")
+_CORNER_FILE = _fields(
+    ("id", "id", "Image id (commons_{pageid})"), ("dosya", "string", "Image path"),
+    ("genislik", "integer", "Image width (px)"), ("yukseklik", "integer", "Image height (px)"), *_CORNERS,
+    ("durum", "string", "Status: tamam = done, tum_kare = kilim fills the whole frame"),
+    ("oneri_hatasi_px", "numeric", "Largest distance between automatic suggestion and final mark; 0 = accepted as is"),
+    ("tarih", "datetime", "Annotation date"))
+
+RESOURCES = [
+    {"path": "README.md", "description": "Dataset card in English and Turkish."},
+    {"path": "LICENSE.txt", "description": "Licence summary. Each file keeps its own licence; see CREDITS.csv."},
+    {"path": "CREDITS.csv", "description": "Author, licence, source page and modification for every image file.",
+     "schema": _fields(
+         ("dosya", "string", "File path in this dataset"), ("kaynak_id", "id", "Source Commons image id"),
+         ("baslik", "string", "Wikimedia Commons file title"), ("yazar", "string", "Author / photographer"),
+         ("lisans", "string", "Licence of this file"), ("lisans_url", "url", "Licence URL"),
+         ("kaynak_url", "url", "Wikimedia Commons source page"),
+         ("kaynak_lisans", "string", "Licence of the source photo"),
+         ("degisiklik", "string", "Modification made (in Turkish; e.g. 'değiştirilmedi' = unchanged)"))},
+    {"path": "metadata.csv", "description": "One row per real photograph (real/): source, licence, viewpoint type and kilim group.",
+     "schema": _fields(
+         ("id", "id", "commons_{pageid}; _k{n} suffix = kilim cropped from a multi-kilim photo"),
+         ("dosya", "string", "Image path"), ("baslik", "string", "Wikimedia Commons file title"),
+         ("yazar", "string", "Author / photographer"), ("lisans", "string", "Licence"),
+         ("lisans_url", "url", "Licence URL"), ("kaynak_url", "url", "Wikimedia Commons source page"),
+         ("erisim_tarihi", "datetime", "Date retrieved from Commons"),
+         ("bolge", "string", "Origin from the description: town/province, Anadolu-genel (general Anatolian) or belirsiz (unknown)"),
+         ("tur", "string", "Viewpoint: frontal, oblique or kismi (partial)"),
+         ("cozunurluk", "string", "Width x height in pixels"),
+         ("kilim_grubu", "string", "Same code for photos of the same kilim; split train/test by this column"),
+         ("not", "string", "Commons version (thumb width or original), crop box, origin notes"))},
+    {"path": "annotations/corners_frontal.csv", "description": "Hand-checked four-corner annotations for frontal photos.",
+     "schema": _CORNER_FILE},
+    {"path": "annotations/corners_oblique.csv", "description": "Hand-checked four-corner annotations for oblique photos.",
+     "schema": _CORNER_FILE},
+    {"path": "annotations/motifler.csv",
+     "description": "Motif bounding boxes on rectified kilims (synthetic/kaynak/), 13 traditional motif classes.",
+     "schema": _fields(
+         ("dosya", "string", "Rectified image path (synthetic/kaynak/)"), ("id", "id", "Kilim image id"),
+         ("kutu_no", "integer", "Box number within the image"),
+         ("sinif", "string", "Motif class (Turkish ASCII name; English names in the dataset card)"),
+         ("x", "integer", "Box left (px)"), ("y", "integer", "Box top (px)"),
+         ("w", "integer", "Box width (px)"), ("h", "integer", "Box height (px)"),
+         ("genislik", "integer", "Image width (px)"), ("yukseklik", "integer", "Image height (px)"),
+         ("kaynak", "string", "Box origin: kullanici = drawn by owner, claude_oneri = AI-suggested and checked, kullanici_duzeltme = suggested box with class corrected"),
+         ("tarih", "datetime", "Annotation date"))},
+    {"path": "synthetic/synthetic_index.csv",
+     "description": "One row per synthetic perspective image: source kilim, scenario, exact homography and corners.",
+     "schema": _fields(
+         ("id", "id", "Synthetic image id"), ("dosya", "string", "Image path"),
+         ("kaynak_id", "id", "Source kilim id"), ("kilim_grubu", "string", "Kilim group of the source; use for grouped splits"),
+         ("kaynak_lisans", "string", "Licence of the source photo"),
+         ("senaryo", "string", "Scenario: tam (full), kismi_kenar (one edge), orta (middle only), zor_arka_plan (hard background)"),
+         ("zorluk", "string", "Difficulty: kolay (easy), orta (medium), zor (hard)"),
+         ("seed", "integer", "Per-image seed; regenerates the image byte for byte"),
+         ("arka_plan", "string", "Background: duz plain, duvar wall, beton concrete, ahsap wood, ahsap_koyu dark wood, benzer_renk kilim-like colour, desenli patterned"),
+         ("sacak", "integer", "Fringe added (1/0)"),
+         ("genislik", "integer", "Image width (px)"), ("yukseklik", "integer", "Image height (px)"),
+         ("kaynak_genislik", "integer", "Source image width (px)"), ("kaynak_yukseklik", "integer", "Source image height (px)"),
+         *[(f"h{i}{j}", "numeric", f"Homography source->synthetic, row {i} column {j}") for i in (1, 2, 3) for j in (1, 2, 3)],
+         *_CORNERS,
+         ("kose_gorunur", "string", "Visibility of the four corners in order TL,TR,BR,BL (1111 = all visible)"),
+         ("gorunen_kenarlar", "string", "Visible edges: ust top, sag right, alt bottom, sol left"),
+         ("fotometrik", "string", "Photometric changes: k contrast, p brightness, g colour gains, golge shadow, gurultu noise, bulaniklik blur, jpeg quality"),
+         ("kaynak_dosya", "string", "Rectified source image path"))},
+    {"path": "synthetic/coklu_index.csv",
+     "description": "One row per kilim in a synthetic multi-kilim scene (synthetic/coklu/): corners and bounding box.",
+     "schema": _fields(
+         ("sahne_id", "id", "Scene id"), ("dosya", "string", "Scene image path"),
+         ("kilim_sayisi", "integer", "Number of kilims in the scene"), ("kilim_no", "integer", "Kilim number in the scene"),
+         ("kaynak_id", "id", "Source kilim id"), ("kilim_grubu", "string", "Kilim group of the source"),
+         ("seed", "integer", "Scene seed"), ("genislik", "integer", "Scene width (px)"), ("yukseklik", "integer", "Scene height (px)"),
+         *_CORNERS,
+         ("bbox_x", "integer", "Bounding box left (px)"), ("bbox_y", "integer", "Bounding box top (px)"),
+         ("bbox_w", "integer", "Bounding box width (px)"), ("bbox_h", "integer", "Bounding box height (px)"),
+         ("sacak", "integer", "Fringe added (1/0)"), ("etiket_plakasi", "integer", "Museum-style label plate added (1/0)"),
+         ("kaynak_dosya", "string", "Rectified source image path"))},
+]
+
+
+def kaggle_metadata(card: str, kullanici: str) -> dict:
+    return {"title": TITLE, "subtitle": SUBTITLE, "id": f"{kullanici}/motifin-dili-anatolian-kilims",
+            "isPrivate": True, "licenses": [{"name": "CC-BY-SA-4.0"}], "keywords": KEYWORDS,
+            "resources": RESOURCES, "description": card}
+
+
 def counts(plan: dict) -> dict:
     real = Counter(r["tur"] for r in plan["meta"])
     syn = Counter(r["senaryo"] for r in plan["syn"])
@@ -163,6 +273,8 @@ def counts(plan: dict) -> dict:
         "n_corner_f": len(plan["ann"]["corners_frontal"]), "n_corner_o": len(plan["ann"]["corners_oblique"]),
         "n_motif_box": sum(motif.values()), "n_motif_img": len({r["id"] for r in plan["ann"]["motifler"]}),
         "motif_table": "\n".join(f"| `{c}` | {n} |" for c, n in motif.most_common()),
+        "motif_table_en": "\n".join(f"| `{c}` | {MOTIF_NAMES[c][0]} | {MOTIF_NAMES[c][1]} | {n} |"
+                                     for c, n in motif.most_common()),
         "n_groups": len({r["kilim_grubu"] for r in plan["meta"]}),
     }
 
@@ -186,6 +298,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, default=DEFAULT_OUT)
     p.add_argument("--dry-run", action="store_true", help="Yalnız sayıları göster, dosya yazma")
     p.add_argument("--kullanici", default="KULLANICI_ADI", help="Kaggle kullanıcı adı (veri seti kimliği için)")
+    p.add_argument("--yalniz-kart", action="store_true",
+                   help="Var olan pakette yalnız README.md ve dataset-metadata.json'u yenile")
     args = p.parse_args(argv)
     plan = build_plan()
     c = counts(plan)
@@ -197,6 +311,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         return 0
     out: Path = args.out
+    card = Template(CARD_TEMPLATE.read_text(encoding="utf-8")).substitute(c)
+    if "<" in card:      # Kaggle açıklamayı ilk "<" karakterinde keser (HTML etiketi sanıyor)
+        raise SystemExit("Kartta '<' karakteri var; Kaggle açıklamayı orada keser. {..} kullanın.")
+    meta_json = kaggle_metadata(card, args.kullanici)
+    if args.yalniz_kart:
+        if not (out / "CREDITS.csv").exists():
+            raise SystemExit(f"Paket bulunamadı: {out}")
+        (out / "README.md").write_text(card, encoding="utf-8")
+        (out / "dataset-metadata.json").write_text(json.dumps(meta_json, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Kart ve Kaggle bilgileri yenilendi: {out}")
+        return 0
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"Hedef klasör boş değil: {out} (üzerine yazılmaz; başka --out verin)")
     for src, dst in plan["copies"]:
@@ -209,17 +334,8 @@ def main(argv: list[str] | None = None) -> int:
     write_csv_rows(out / "synthetic" / "coklu_index.csv", plan["multi"], plan["multi_cols"])
     for name, rows in plan["ann"].items():
         write_csv_rows(out / "annotations" / f"{name}.csv", rows, list(rows[0].keys()))
-    card = Template(CARD_TEMPLATE.read_text(encoding="utf-8")).substitute(c)
     (out / "README.md").write_text(card, encoding="utf-8")
     (out / "LICENSE.txt").write_text(LICENSE_TEXT, encoding="utf-8")
-    meta_json = {
-        "title": "Motifin Dili: Anatolian Kilim Images",
-        "subtitle": "Commons kilim photos, synthetic perspective set, corner and motif labels",
-        "id": f"{args.kullanici}/motifin-dili-anatolian-kilims",
-        "isPrivate": True,
-        "licenses": [{"name": "CC-BY-SA-4.0"}],
-        "description": card,
-    }
     (out / "dataset-metadata.json").write_text(json.dumps(meta_json, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Yazıldı: {out}")
     return 0
