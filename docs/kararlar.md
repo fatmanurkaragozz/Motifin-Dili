@@ -601,4 +601,14 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   - `export_kaggle.py --yalniz-kart` görselleri kopyalamadan yalnız kartı ve Kaggle bilgilerini yeniler.
   - Kapak görseli `outputs/kaggle/kaggle_kapak.jpg`: 8 düzleştirilmiş kilim ve motif kutuları, 1600×800.
     Atfı kartta yazar. Kullanıcı web'den yükleyecek.
+- **Başlangıç not defteri (2026-12-06):** `notebooks/kaggle_baslangic.py` (jupytext, İngilizce).
+  - İçerik: veriyi yükleme, örnek görseller, köşe ve düzleştirme, sentetik homografi doğrulaması (en büyük fark
+    0,019 px), çoklu sahne, motif dağılımı ve kutular, `kilim_grubu` ile sızıntısız bölme, HOG + renk + k-NN tabanı.
+    Taban sonucu %32,0 doğruluk, makro-F1 0,17 (çoğunluk %17,1).
+  - Kaggle'da `fatmanurkaragz/motifin-dili-getting-started-with-kilims` olarak hatasız çalıştı. Şimdilik gizli:
+    herkese açık not defteri telefon doğrulaması istiyor; kullanıcı doğrulayınca açılacak.
+  - Notlar:
+    - Kaggle not defteri başlığı en çok 50 karakter.
+    - Sentetik köşeler, kaynak görselin `(w-1, h-1)` piksel köşelerinin izdüşümüdür; karta yazıldı.
+    - `kose_gorunur` metin olarak okunmalı ("0000" sayı olarak okunursa 0'a düşer).
 

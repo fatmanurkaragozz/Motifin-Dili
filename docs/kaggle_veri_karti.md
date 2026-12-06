@@ -92,7 +92,8 @@ One row per synthetic image.
   `zorluk` (difficulty): `kolay` (easy), `orta` (medium), `zor` (hard).
 - `h11 … h33`: homography from the source image to the synthetic image (row-major).
 - `x1,y1 … x4,y4`: kilim corners in the synthetic image (top-left, top-right, bottom-right, bottom-left);
-  they may fall outside the image.
+  they may fall outside the image. They are the images of the source pixel corners `(0, 0)`, `(w-1, 0)`,
+  `(w-1, h-1)`, `(0, h-1)` under the homography (`w`, `h` = `kaynak_genislik`, `kaynak_yukseklik`).
 - `kose_gorunur` (corner visible): visibility of the four corners in the same order (`1111` = all visible).
 - `gorunen_kenarlar` (visible edges): `ust` top, `sag` right, `alt` bottom, `sol` left.
 - `arka_plan` (background): `duz` plain, `duvar` wall, `beton` concrete, `ahsap` wood, `ahsap_koyu` dark wood,
@@ -235,7 +236,8 @@ Her satır bir sentetik görsel.
 - `senaryo`: `tam`, `kismi_kenar`, `orta`, `zor_arka_plan`. `zorluk`: `kolay`, `orta`, `zor`.
 - `h11 … h33`: kaynak görselden sentetik görsele homografi matrisi (satır sırasıyla).
 - `x1,y1 … x4,y4`: kilim köşelerinin sentetik görseldeki yeri (sol üst, sağ üst, sağ alt, sol alt).
-  Görüntü dışına düşebilir.
+  Görüntü dışına düşebilir. Kaynak görselin `(0, 0)`, `(w-1, 0)`, `(w-1, h-1)`, `(0, h-1)` piksel köşelerinin
+  homografiyle izdüşümüdür (`w`, `h` = `kaynak_genislik`, `kaynak_yukseklik`).
 - `kose_gorunur`: dört köşenin görünürlüğü, aynı sırayla (`1111` = hepsi görünür).
 - `gorunen_kenarlar`: görünen kenarlar (`ust;sag;alt;sol`).
 - `arka_plan`, `sacak` (saçak eklendi mi), `fotometrik` (parlaklık, gölge, gürültü, bulanıklık, JPEG kalitesi).

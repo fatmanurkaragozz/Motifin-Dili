@@ -258,10 +258,11 @@ SOURCES = ("Wikimedia Commons (https://commons.wikimedia.org): categories on Tur
 
 
 def kaggle_metadata(card: str, kullanici: str) -> dict:
+    # isPrivate False: veri seti 2026-12-06'da kullanıcı kararıyla herkese açıldı; --update bunu geri gizlemesin.
     # Not: "kaggle datasets metadata --update" dosya/sütun açıklamalarını (resources) yol adıyla eşler; zip içindeki
     # CSV'ler için de çalışır. Yeni sürüm yüklemek bu açıklamaları sıfırlar: sürümden sonra --update yeniden çalıştırılır.
     return {"title": TITLE, "subtitle": SUBTITLE, "id": f"{kullanici}/motifin-dili-anatolian-kilims",
-            "isPrivate": True, "licenses": [{"name": "CC-BY-SA-4.0"}], "keywords": KEYWORDS,
+            "isPrivate": False, "licenses": [{"name": "CC-BY-SA-4.0"}], "keywords": KEYWORDS,
             "userSpecifiedSources": SOURCES, "resources": RESOURCES, "description": card}
 
 
