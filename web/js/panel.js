@@ -131,14 +131,15 @@ function narrative(anlati) {
 export function renderKilim(container, data) {
   const h = el('h2', { text: data.baslik });
   if (data.etiket_kaynagi) h.append(el('span', { class: 'rozet', text: data.etiket_kaynagi }));
-  container.replaceChildren(
+  // replaceChildren null'ı "null" yazısına çevirir; boş parçalar önce süzülür.
+  container.replaceChildren(...[
     h,
     data.alt ? el('p', { class: 'alt', text: data.alt }) : null,
     viewer(data),
     attribution(data.atif),
     narrative(data.anlati),
     data.uyari ? el('p', { class: 'uyari', text: data.uyari }) : null,
-  );
+  ].filter(Boolean));
   container.scrollTop = 0;
 }
 
