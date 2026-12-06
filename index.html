@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2420">
+<title>Motifin Dili · Sanal Kilim Müzesi</title>
+<meta name="description" content="Anadolu kilimleri sanal müzesi: kilim fotoğraflarından görüntü işlemeyle çıkarılan renkler, motifler ve motiflerin kaynaklı yorumları.">
+<!-- Simge: Sivrihisar kilimindeki "eli belinde" motifi (Dosseman, CC BY-SA 4.0, Wikimedia Commons) -->
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Bağlantı önizlemesi (LinkedIn, WhatsApp vb.): mutlak adres gerekir -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Motifin Dili · Anadolu Kilimleri Sanal Müzesi">
+<meta property="og:description" content="Kilim fotoğraflarından görüntü işlemeyle çıkarılan renkler, motifler ve motiflerin kaynaklı yorumları. 21 kilimlik 3D müze.">
+<meta property="og:url" content="https://fatmanurkaragozz.github.io/Motifin-Dili/">
+<meta property="og:image" content="https://fatmanurkaragozz.github.io/Motifin-Dili/og-onizleme.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="ust">
+  <h1><span class="logo" aria-hidden="true">◆</span> Motifin Dili <small>Sanal Kilim Müzesi</small></h1>
+  <nav>
+    <button id="btn-hakkinda" class="dugme ikincil" type="button" aria-label="Hakkında"><span class="uzun">Hakkında</span><span class="kisa" aria-hidden="true">i</span></button>
+    <button id="btn-liste" class="dugme ikincil" type="button" aria-pressed="false">Liste</button>
+    <button id="btn-yorumlat" class="dugme" type="button"><span class="uzun">Kilimini&nbsp;</span>yorumlat</button>
+  </nav>
+</header>
+
+<main id="sahne" aria-label="Üç boyutlu kilim salonu">
+  <canvas id="tuval" aria-hidden="true"></canvas>
+  <div id="yukleniyor" class="yukleniyor" role="status">Salon hazırlanıyor…</div>
+  <div class="gezinme" aria-label="Gezinme">
+    <button id="btn-onceki" class="yuvarlak" type="button" aria-label="Önceki kilim">‹</button>
+    <p id="ipucu" class="ipucu">Sürükle: etrafa bak · Kilime dokun: yanına git</p>
+    <button id="btn-sonraki" class="yuvarlak" type="button" aria-label="Sonraki kilim">›</button>
+  </div>
+</main>
+
+<section id="giris" class="giris" hidden role="dialog" aria-modal="true" aria-labelledby="giris-baslik">
+  <div class="giris-kart">
+    <svg class="giris-bant" aria-hidden="true">
+      <defs><pattern id="baklava" width="56" height="14" patternUnits="userSpaceOnUse">
+        <path d="M0 7 L7 0 L14 7 L7 14 Z" fill="#a3361f"/><path d="M14 7 L21 0 L28 7 L21 14 Z" fill="#c9a45c"/>
+        <path d="M28 7 L35 0 L42 7 L35 14 Z" fill="#d9cdb8"/><path d="M42 7 L49 0 L56 7 L49 14 Z" fill="#3d5a6c"/>
+      </pattern></defs>
+      <rect width="100%" height="14" fill="url(#baklava)"/>
+    </svg>
+    <p class="giris-ust">Anadolu Kilimleri Sanal Müzesi</p>
+    <h2 id="giris-baslik">Motifin Dili</h2>
+    <p class="giris-oz">Anadolu'da kilim, çoğu zaman kadınların elinde dokundu. Desenler kâğıda çizilmeden,
+      annelerden ve büyükannelerden öğrenilerek kuşaktan kuşağa aktarıldı.</p>
+    <p>Kaynaklara göre dokuyucular sevgiyi, evlilik dileğini, bereket umudunu, kötülükten duydukları korkuyu ve
+      ailelerini koruma isteklerini motiflere döktü: bir muska, bir göz, bir su yolu, bir hayat ağacı.
+      Kilimi okumak, sözle anlatılmayanı ilmekle anlatan bu kadınları anlamanın bir yoludur.</p>
+    <p>Bu müzede kilim fotoğrafları görüntü işleme yöntemleriyle düzleştirilir, renkleri ve motifleri çıkarılır.
+      Her motif için kaynaklarda geçen yorumlar kaynağıyla birlikte gösterilir. Bunlar kesin anlamlar değildir;
+      aynı motif yöreden yöreye, dokuyandan dokuyana başka bir şey anlatabilir.</p>
+    <button id="btn-gir" class="dugme buyuk" type="button">Müzeye gir</button>
+    <p class="kucuk giris-ipucu">Sürükle: etrafa bak · Kilime dokun: yanına git<span id="giris-yorumlat"> · Kendi kilimini
+      sağ üstteki "yorumlat" düğmesiyle yorumlatabilirsin</span>.</p>
+    <p class="kucuk giris-kaynak">Kaynaklar: Ünal (2009), Oyman (2019), T.C. Kültür ve Turizm Bakanlığı Kültür Portalı.
+      Kilim fotoğrafları Wikimedia Commons'tandır; yazar ve lisansları her kilimin altında yazar.
+      YMH463 Görüntü İşleme dönem projesi.</p>
+  </div>
+</section>
+
+<section id="liste" class="liste" hidden aria-label="Kilim listesi">
+  <div id="liste-izgara" class="izgara"></div>
+</section>
+
+<aside id="panel" class="panel" hidden aria-live="polite">
+  <button id="panel-kapat" class="kapat" type="button" aria-label="Paneli kapat">×</button>
+  <div id="panel-icerik"></div>
+</aside>
+
+<section id="yorumlat" class="kip" hidden role="dialog" aria-modal="true" aria-labelledby="yorumlat-baslik">
+  <div class="kip-kutu">
+    <header class="kip-ust">
+      <h2 id="yorumlat-baslik">Kilimini yorumlat</h2>
+      <button id="yorumlat-kapat" class="kapat" type="button" aria-label="Kapat">×</button>
+    </header>
+    <div id="adim-sec" class="adim">
+      <p>Bir kilim fotoğrafı seç ya da çek. Sistem kilimi düzleştirir, renklerini ve motiflerini çıkarır,
+        motifler için kaynaklarda geçen yorumları gösterir.</p>
+      <label class="dugme buyuk" for="dosya">Fotoğraf seç / çek</label>
+      <input id="dosya" type="file" accept="image/*" capture="environment" hidden>
+      <p id="sunucu-durum" class="kucuk" role="status" hidden></p>
+      <p id="gizlilik-not" class="kucuk">Hesap gerekmez. Fotoğrafın yalnız bu analiz için işlenir ve en geç 15 dakika içinde
+        silinir. En çok 10 MB.</p>
+    </div>
+    <div id="adim-kose" class="adim" hidden>
+      <p>Kilimin dört köşesini sürükleyerek yerleştir. Köşeler fotoğrafın dışında kalıyorsa kenara yakın bırakabilirsin.</p>
+      <div class="kose-alan"><canvas id="kose-tuval"></canvas><canvas id="buyutec" class="buyutec" width="140" height="140" hidden></canvas></div>
+      <p id="kose-not" class="kucuk"></p>
+      <div class="satir">
+        <button id="btn-kose-onay" class="dugme" type="button">Köşeleri onayla</button>
+        <button id="btn-dondur" class="dugme ikincil" type="button">Köşe görünmüyor</button>
+        <button id="btn-bastan" class="dugme ikincil" type="button">Başka fotoğraf</button>
+      </div>
+    </div>
+    <div id="adim-bekle" class="adim" hidden role="status"><div class="donen" aria-hidden="true"></div><p id="bekle-metin">İşleniyor…</p></div>
+    <div id="adim-sonuc" class="adim" hidden>
+      <div id="sonuc-icerik"></div>
+      <div class="satir">
+        <button id="btn-sil" class="dugme ikincil" type="button">Sonuçları şimdi sil</button>
+        <button id="btn-yeni" class="dugme" type="button">Yeni fotoğraf</button>
+      </div>
+    </div>
+    <p id="yorumlat-hata" class="hata" role="alert" hidden></p>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
