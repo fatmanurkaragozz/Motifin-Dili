@@ -1,9 +1,13 @@
 # Motifin Dili
 
+[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-green.svg)](LICENSE)
+[![Canlı müze](https://img.shields.io/badge/canl%C4%B1-sanal%20m%C3%BCze-a3361f.svg)](https://fatmanurkaragozz.github.io/Motifin-Dili/)
+
 Görüntü işleme ile Anadolu kilimlerinin okunması ve dijital olarak yeniden oluşturulması
 (YMH463 Görüntü İşleme dönem projesi).
 
-İnternetten toplanan kilim fotoğraflarına klasik görüntü işleme yöntemleri uygulanır. Derin öğrenme kullanılmaz.
+İnternetten toplanan kilim fotoğraflarına klasik görüntü işleme yöntemleri uygulanır. İşlem hattında derin öğrenme
+kullanılmaz; hazır eğitilmiş bir ağ (DINOv2) yalnız karşılaştırma için denenmiştir.
 
 ```
 fotoğraf → sahne ayrıştırma (çoklu kilim) → perspektif düzeltme → Gauss alçak geçiren süzgeç (FFT)
@@ -196,7 +200,8 @@ yorumlar "ikincil atıf" olarak işaretlidir.
 
 ## Lisans
 
-- Kod: [MIT](LICENSE).
+- Kod: [MIT Lisansı](LICENSE). Kodu kullanabilir, değiştirebilir ve dağıtabilirsiniz; telif ve lisans notunun
+  korunması yeterlidir.
 - Kilim fotoğrafları Wikimedia Commons'tandır ve kendi lisanslarıyla (çoğunlukla CC BY-SA) kullanılır.
   Müzedeki düzeltilmiş görseller ve dijital çizimler bu fotoğraflardan türetilmiştir; aynı lisansla
   paylaşılır. Yazar ve lisans her kilimin panelinde yazar.
