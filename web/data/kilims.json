@@ -215,6 +215,2459 @@
    }
   },
   {
+   "id": "commons_131044524",
+   "baslik": "Niche Kilim",
+   "atif": {
+    "yazar": "Unknown artist Unknown artist",
+    "lisans": "Public domain",
+    "lisans_url": "",
+    "kaynak_url": "https://commons.wikimedia.org/wiki/File:Niche_Kilim.jpg",
+    "dosya_adi": "Niche Kilim.jpg"
+   },
+   "bolge": "Anadolu-genel",
+   "tur": "frontal",
+   "boyut": [
+    1600,
+    793
+   ],
+   "gorsel": "data/img/commons_131044524.webp",
+   "gorsel_mobil": "data/img/commons_131044524_m.webp",
+   "svg": "data/svg/commons_131044524.svg",
+   "palet": [
+    {
+     "hex": "#94322a",
+     "oran": 0.2097
+    },
+    {
+     "hex": "#d7be9b",
+     "oran": 0.1582
+    },
+    {
+     "hex": "#bc9a7b",
+     "oran": 0.0868
+    },
+    {
+     "hex": "#9e765e",
+     "oran": 0.0858
+    },
+    {
+     "hex": "#7d554d",
+     "oran": 0.0846
+    },
+    {
+     "hex": "#5a3f33",
+     "oran": 0.0795
+    },
+    {
+     "hex": "#585a48",
+     "oran": 0.0771
+    },
+    {
+     "hex": "#b96b35",
+     "oran": 0.0741
+    },
+    {
+     "hex": "#935840",
+     "oran": 0.0708
+    },
+    {
+     "hex": "#32373c",
+     "oran": 0.0434
+    },
+    {
+     "hex": "#4e6168",
+     "oran": 0.0298
+    }
+   ],
+   "etiket_kaynagi": "elle kontrol edilmiş",
+   "motifler": [
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.0638,
+      0.4981,
+      0.025,
+      0.0895
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.125,
+      0.4981,
+      0.025,
+      0.0895
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.2181,
+      0.5032,
+      0.0275,
+      0.0845
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.2794,
+      0.5032,
+      0.025,
+      0.0845
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.3775,
+      0.5032,
+      0.0225,
+      0.0845
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.4363,
+      0.5032,
+      0.0275,
+      0.0845
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.5387,
+      0.5032,
+      0.025,
+      0.0845
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.5931,
+      0.5032,
+      0.0294,
+      0.0845
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.6887,
+      0.4855,
+      0.025,
+      0.1021
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.7475,
+      0.4855,
+      0.0275,
+      0.1021
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.8431,
+      0.4716,
+      0.025,
+      0.116
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.9044,
+      0.4716,
+      0.025,
+      0.116
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.8488,
+      0.6557,
+      0.0781,
+      0.1929
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.6956,
+      0.6583,
+      0.0756,
+      0.1879
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.5387,
+      0.7062,
+      0.0737,
+      0.1967
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.3787,
+      0.7125,
+      0.0719,
+      0.1841
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.2213,
+      0.7125,
+      0.0737,
+      0.1614
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.0681,
+      0.7024,
+      0.0719,
+      0.1614
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.0163,
+      0.8916,
+      0.02,
+      0.0858
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.0163,
+      0.7667,
+      0.0175,
+      0.111
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.0175,
+      0.6671,
+      0.0213,
+      0.0933
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.0163,
+      0.5649,
+      0.0187,
+      0.0958
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.0169,
+      0.4565,
+      0.0238,
+      0.0958
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.0119,
+      0.3506,
+      0.0213,
+      0.0933
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.0138,
+      0.256,
+      0.0213,
+      0.0845
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.01,
+      0.1211,
+      0.02,
+      0.1148
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.9631,
+      0.7907,
+      0.0206,
+      0.0769
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.9669,
+      0.6721,
+      0.0213,
+      0.1059
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.96,
+      0.575,
+      0.0219,
+      0.0807
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.9663,
+      0.4464,
+      0.0206,
+      0.1173
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.9587,
+      0.3392,
+      0.0231,
+      0.0933
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.9631,
+      0.2282,
+      0.0219,
+      0.1047
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.96,
+      0.1324,
+      0.0231,
+      0.0832
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.3262,
+      0.1261,
+      0.0269,
+      0.1375
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.3387,
+      0.2648,
+      0.0206,
+      0.0883
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.3337,
+      0.3581,
+      0.0187,
+      0.1059
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.3356,
+      0.4754,
+      0.0213,
+      0.0933
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.3325,
+      0.5763,
+      0.0175,
+      0.0971
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.3306,
+      0.6784,
+      0.0206,
+      0.0921
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.3275,
+      0.7831,
+      0.0175,
+      0.0858
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.3262,
+      0.8878,
+      0.0187,
+      0.0921
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.1737,
+      0.1513,
+      0.0187,
+      0.0845
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.1781,
+      0.2497,
+      0.0169,
+      0.0958
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.175,
+      0.3556,
+      0.0169,
+      0.0933
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.1756,
+      0.4653,
+      0.0187,
+      0.0971
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.1737,
+      0.5687,
+      0.0169,
+      0.0933
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.1731,
+      0.6759,
+      0.0181,
+      0.0908
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.1719,
+      0.7781,
+      0.0169,
+      0.0832
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.1706,
+      0.8777,
+      0.0187,
+      0.0908
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4931,
+      0.145,
+      0.0187,
+      0.0996
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4938,
+      0.2547,
+      0.0219,
+      0.1034
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4888,
+      0.3682,
+      0.0181,
+      0.0958
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4888,
+      0.4741,
+      0.0187,
+      0.0958
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4831,
+      0.5788,
+      0.0206,
+      0.1021
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4838,
+      0.6936,
+      0.0206,
+      0.0971
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4819,
+      0.7982,
+      0.02,
+      0.0933
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4819,
+      0.8991,
+      0.0213,
+      0.0971
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6506,
+      0.1362,
+      0.0163,
+      0.1185
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6538,
+      0.2573,
+      0.0181,
+      0.0996
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6481,
+      0.3657,
+      0.0169,
+      0.1047
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.65,
+      0.4792,
+      0.0163,
+      0.0971
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6425,
+      0.5813,
+      0.0206,
+      0.1059
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6462,
+      0.6923,
+      0.02,
+      0.087
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6431,
+      0.7869,
+      0.0213,
+      0.1072
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6419,
+      0.9029,
+      0.0213,
+      0.0883
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.8025,
+      0.1362,
+      0.0187,
+      0.1084
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.8019,
+      0.2497,
+      0.0219,
+      0.0933
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.7981,
+      0.3607,
+      0.0225,
+      0.0946
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.8019,
+      0.4666,
+      0.0213,
+      0.0984
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.7981,
+      0.575,
+      0.0219,
+      0.1034
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.8025,
+      0.6835,
+      0.0219,
+      0.0883
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.8025,
+      0.7818,
+      0.0213,
+      0.1047
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.8063,
+      0.8991,
+      0.0169,
+      0.0807
+     ]
+    }
+   ],
+   "anlati": {
+    "ozet": "Bu kilimde en çok koçboynuzu (55), el, parmak, tarak (12) ve akrep (6) motifleri görülüyor.",
+    "motifler": [
+     {
+      "id": "kocboynuzu",
+      "ad": "Koçboynuzu",
+      "adet": 55
+     },
+     {
+      "id": "el_parmak_tarak",
+      "ad": "El, parmak, tarak",
+      "adet": 12
+     },
+     {
+      "id": "akrep",
+      "ad": "Akrep",
+      "adet": 6
+     }
+    ],
+    "tema_agirliklari": [
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 67
+     },
+     {
+      "tema": "Evlilik, aşk ve aile",
+      "agirlik": 67
+     },
+     {
+      "tema": "Güç ve yiğitlik",
+      "agirlik": 67
+     },
+     {
+      "tema": "Koruma",
+      "agirlik": 18
+     },
+     {
+      "tema": "Hayat, ölüm ve ölümsüzlük",
+      "agirlik": 18
+     },
+     {
+      "tema": "Şans ve mutluluk",
+      "agirlik": 12
+     },
+     {
+      "tema": "İnanç ve evren",
+      "agirlik": 12
+     }
+    ],
+    "temalar": [
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 67,
+      "motifler": [
+       "kocboynuzu",
+       "el_parmak_tarak"
+      ],
+      "cumleler": [
+       {
+        "motif": "kocboynuzu",
+        "motif_adi": "Koçboynuzu",
+        "metin": "Eril bir semboldür; kahramanlık ve güç gibi özellikleri simgeler, diğer Anadolu motifleri gibi bereket ve bolluğu da yansıtır. Kilimlerde ve geleneksel mezar taşlarında görülür; dokumalarda genellikle göbek ve bordürde kullanılır.",
+        "kaynak_kisa": "Kültür Portalı",
+        "kaynak": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı. \"En Yaygın Kullanılan Anadolu Motifleri.\" Yazar ve tarih belirtilmemiş; https://www.kulturportali.gov.tr/portal/en-yaygin-kullanilan-anadolu-motifleri",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "kocboynuzu",
+        "motif_adi": "Koçboynuzu",
+        "metin": "Doğurganlık, güç ve erkekliği simgeler (erkek ilkesi); evlilikle ilişkilendirilir.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "El motifinin kem gözü uzaklaştırdığına inanılır; Anadolu'da nazara karşı koruyucu olarak kullanılır. El ayrıca verimlilik ve iyi şansı, kuvvet ve hükmetme gücünü simgeler.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Tarak motifi genellikle evlilik ve doğumla ilişkilidir; evlenme arzusunu ve doğumu kem gözlere karşı korumayı ifade eder.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       }
+      ]
+     },
+     {
+      "tema": "Evlilik, aşk ve aile",
+      "agirlik": 67,
+      "motifler": [
+       "kocboynuzu",
+       "el_parmak_tarak"
+      ],
+      "cumleler": [
+       {
+        "motif": "kocboynuzu",
+        "motif_adi": "Koçboynuzu",
+        "metin": "Farklı bölgelerde erkekliği, baba olmayı ve cesareti temsil eder; bu yüzden çeşitli adlarla anılır.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Tarak motifi: koruma; doğum ve evlilikte kullanılır. Yağmuru ve hayat suyunu da simgeleyebilir. (Kaynak yalnız tarak motifini anlatır; el ve parmak için ayrı yorum yoktur.)",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi (tarak); İbadet ve tapınma (el); Nazar-uğur-muska (el-parmak-tarak).",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     },
+     {
+      "tema": "Güç ve yiğitlik",
+      "agirlik": 67,
+      "motifler": [
+       "kocboynuzu"
+      ],
+      "cumleler": [
+       {
+        "motif": "kocboynuzu",
+        "motif_adi": "Koçboynuzu",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Güç-kuvvet-yiğitlik; Damgalar (Oğuz boyu damgası).",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     },
+     {
+      "tema": "Koruma",
+      "agirlik": 18,
+      "motifler": [
+       "akrep"
+      ],
+      "cumleler": [
+       {
+        "motif": "akrep",
+        "motif_adi": "Akrep",
+        "metin": "Akrep sokmasından korunma dileği.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "akrep",
+        "motif_adi": "Akrep",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Ölüm; Korku-korunma; Hastalık-acı-keder.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     }
+    ],
+    "yorumsuz": [],
+    "uyari": "Motif yorumları bölgeye ve dokuyana göre değişir. Bunlar kesin anlamlar değil, kaynaklarda geçen yorumlardır."
+   }
+  },
+  {
+   "id": "commons_145591827",
+   "baslik": "Regione di van, kilim, xx secolo",
+   "atif": {
+    "yazar": "Francesco Bini",
+    "lisans": "CC BY-SA 4.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak_url": "https://commons.wikimedia.org/wiki/File:Regione_di_van,_kilim,_xx_secolo_07.jpg",
+    "dosya_adi": "Regione di van, kilim, xx secolo 07.jpg"
+   },
+   "bolge": "Van",
+   "tur": "frontal",
+   "boyut": [
+    1600,
+    1008
+   ],
+   "gorsel": "data/img/commons_145591827.webp",
+   "gorsel_mobil": "data/img/commons_145591827_m.webp",
+   "svg": "data/svg/commons_145591827.svg",
+   "palet": [
+    {
+     "hex": "#882a1a",
+     "oran": 0.2885
+    },
+    {
+     "hex": "#a75f3b",
+     "oran": 0.155
+    },
+    {
+     "hex": "#cb8542",
+     "oran": 0.1114
+    },
+    {
+     "hex": "#b93723",
+     "oran": 0.1076
+    },
+    {
+     "hex": "#6a4c34",
+     "oran": 0.0837
+    },
+    {
+     "hex": "#4a2518",
+     "oran": 0.0834
+    },
+    {
+     "hex": "#251710",
+     "oran": 0.0795
+    },
+    {
+     "hex": "#d1a179",
+     "oran": 0.0497
+    },
+    {
+     "hex": "#917e6c",
+     "oran": 0.0411
+    }
+   ],
+   "etiket_kaynagi": "elle kontrol edilmiş",
+   "motifler": [
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.2475,
+      0.3294,
+      0.0362,
+      0.0893
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.3294,
+      0.3294,
+      0.0362,
+      0.0893
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.2381,
+      0.5556,
+      0.0344,
+      0.0863
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.3181,
+      0.5556,
+      0.0381,
+      0.0863
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6181,
+      0.3393,
+      0.0362,
+      0.0794
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6956,
+      0.3393,
+      0.0319,
+      0.0794
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6181,
+      0.5556,
+      0.0319,
+      0.0794
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.6956,
+      0.5556,
+      0.0362,
+      0.0794
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.3244,
+      0.1101,
+      0.0269,
+      0.0952
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.2988,
+      0.7798,
+      0.0256,
+      0.1071
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.3969,
+      0.1478,
+      0.0362,
+      0.0952
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.5581,
+      0.1419,
+      0.0387,
+      0.0952
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.3744,
+      0.752,
+      0.0437,
+      0.0972
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.5269,
+      0.751,
+      0.0444,
+      0.0972
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4156,
+      0.5427,
+      0.0319,
+      0.0813
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4894,
+      0.5308,
+      0.0294,
+      0.0982
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.4331,
+      0.3611,
+      0.0262,
+      0.0982
+     ]
+    },
+    {
+     "sinif": "kocboynuzu",
+     "ad": "Koçboynuzu",
+     "kutu": [
+      0.5031,
+      0.3591,
+      0.0256,
+      0.1022
+     ]
+    }
+   ],
+   "anlati": {
+    "ozet": "Bu kilimde en çok koçboynuzu (12), akrep (4) ve el, parmak, tarak (2) motifleri görülüyor.",
+    "motifler": [
+     {
+      "id": "kocboynuzu",
+      "ad": "Koçboynuzu",
+      "adet": 12
+     },
+     {
+      "id": "akrep",
+      "ad": "Akrep",
+      "adet": 4
+     },
+     {
+      "id": "el_parmak_tarak",
+      "ad": "El, parmak, tarak",
+      "adet": 2
+     }
+    ],
+    "tema_agirliklari": [
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 14
+     },
+     {
+      "tema": "Evlilik, aşk ve aile",
+      "agirlik": 14
+     },
+     {
+      "tema": "Güç ve yiğitlik",
+      "agirlik": 14
+     },
+     {
+      "tema": "Koruma",
+      "agirlik": 6
+     },
+     {
+      "tema": "Hayat, ölüm ve ölümsüzlük",
+      "agirlik": 6
+     },
+     {
+      "tema": "Şans ve mutluluk",
+      "agirlik": 2
+     },
+     {
+      "tema": "İnanç ve evren",
+      "agirlik": 2
+     }
+    ],
+    "temalar": [
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 14,
+      "motifler": [
+       "kocboynuzu",
+       "el_parmak_tarak"
+      ],
+      "cumleler": [
+       {
+        "motif": "kocboynuzu",
+        "motif_adi": "Koçboynuzu",
+        "metin": "Eril bir semboldür; kahramanlık ve güç gibi özellikleri simgeler, diğer Anadolu motifleri gibi bereket ve bolluğu da yansıtır. Kilimlerde ve geleneksel mezar taşlarında görülür; dokumalarda genellikle göbek ve bordürde kullanılır.",
+        "kaynak_kisa": "Kültür Portalı",
+        "kaynak": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı. \"En Yaygın Kullanılan Anadolu Motifleri.\" Yazar ve tarih belirtilmemiş; https://www.kulturportali.gov.tr/portal/en-yaygin-kullanilan-anadolu-motifleri",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "kocboynuzu",
+        "motif_adi": "Koçboynuzu",
+        "metin": "Doğurganlık, güç ve erkekliği simgeler (erkek ilkesi); evlilikle ilişkilendirilir.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "El motifinin kem gözü uzaklaştırdığına inanılır; Anadolu'da nazara karşı koruyucu olarak kullanılır. El ayrıca verimlilik ve iyi şansı, kuvvet ve hükmetme gücünü simgeler.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Tarak motifi genellikle evlilik ve doğumla ilişkilidir; evlenme arzusunu ve doğumu kem gözlere karşı korumayı ifade eder.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       }
+      ]
+     },
+     {
+      "tema": "Evlilik, aşk ve aile",
+      "agirlik": 14,
+      "motifler": [
+       "kocboynuzu",
+       "el_parmak_tarak"
+      ],
+      "cumleler": [
+       {
+        "motif": "kocboynuzu",
+        "motif_adi": "Koçboynuzu",
+        "metin": "Farklı bölgelerde erkekliği, baba olmayı ve cesareti temsil eder; bu yüzden çeşitli adlarla anılır.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Tarak motifi: koruma; doğum ve evlilikte kullanılır. Yağmuru ve hayat suyunu da simgeleyebilir. (Kaynak yalnız tarak motifini anlatır; el ve parmak için ayrı yorum yoktur.)",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi (tarak); İbadet ve tapınma (el); Nazar-uğur-muska (el-parmak-tarak).",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     },
+     {
+      "tema": "Güç ve yiğitlik",
+      "agirlik": 14,
+      "motifler": [
+       "kocboynuzu"
+      ],
+      "cumleler": [
+       {
+        "motif": "kocboynuzu",
+        "motif_adi": "Koçboynuzu",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Güç-kuvvet-yiğitlik; Damgalar (Oğuz boyu damgası).",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     },
+     {
+      "tema": "Koruma",
+      "agirlik": 6,
+      "motifler": [
+       "akrep"
+      ],
+      "cumleler": [
+       {
+        "motif": "akrep",
+        "motif_adi": "Akrep",
+        "metin": "Akrep sokmasından korunma dileği.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "akrep",
+        "motif_adi": "Akrep",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Ölüm; Korku-korunma; Hastalık-acı-keder.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     }
+    ],
+    "yorumsuz": [],
+    "uyari": "Motif yorumları bölgeye ve dokuyana göre değişir. Bunlar kesin anlamlar değil, kaynaklarda geçen yorumlardır."
+   }
+  },
+  {
+   "id": "commons_15283250",
+   "baslik": "Schlitzkelim makffm",
+   "atif": {
+    "yazar": "Photo: User:FA2010",
+    "lisans": "Public domain",
+    "lisans_url": "",
+    "kaynak_url": "https://commons.wikimedia.org/wiki/File:Schlitzkelim_makffm_3150.jpg",
+    "dosya_adi": "Schlitzkelim makffm 3150.jpg"
+   },
+   "bolge": "Anadolu-genel",
+   "tur": "frontal",
+   "boyut": [
+    1282,
+    1600
+   ],
+   "gorsel": "data/img/commons_15283250.webp",
+   "gorsel_mobil": "data/img/commons_15283250_m.webp",
+   "svg": "data/svg/commons_15283250.svg",
+   "palet": [
+    {
+     "hex": "#773c42",
+     "oran": 0.1661
+    },
+    {
+     "hex": "#8c7366",
+     "oran": 0.1168
+    },
+    {
+     "hex": "#a38369",
+     "oran": 0.1084
+    },
+    {
+     "hex": "#6e5a58",
+     "oran": 0.1046
+    },
+    {
+     "hex": "#564a56",
+     "oran": 0.0871
+    },
+    {
+     "hex": "#a1363c",
+     "oran": 0.0853
+    },
+    {
+     "hex": "#383147",
+     "oran": 0.0765
+    },
+    {
+     "hex": "#1a1734",
+     "oran": 0.0673
+    },
+    {
+     "hex": "#955f52",
+     "oran": 0.0655
+    },
+    {
+     "hex": "#b99767",
+     "oran": 0.0639
+    },
+    {
+     "hex": "#4e2a3c",
+     "oran": 0.0586
+    }
+   ],
+   "etiket_kaynagi": "elle kontrol edilmiş",
+   "motifler": [
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.4251,
+      0.3819,
+      0.1365,
+      0.3725
+     ]
+    },
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.3066,
+      0.5594,
+      0.0733,
+      0.2087
+     ]
+    },
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.6014,
+      0.5594,
+      0.0796,
+      0.2044
+     ]
+    },
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.3042,
+      0.2544,
+      0.0585,
+      0.155
+     ]
+    },
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.6186,
+      0.2544,
+      0.0679,
+      0.155
+     ]
+    },
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.7941,
+      0.0575,
+      0.1162,
+      0.8906
+     ]
+    },
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.085,
+      0.0669,
+      0.0983,
+      0.875
+     ]
+    },
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.1934,
+      0.0612,
+      0.5889,
+      0.1156
+     ]
+    },
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.1966,
+      0.8287,
+      0.5858,
+      0.1194
+     ]
+    }
+   ],
+   "anlati": {
+    "ozet": "Bu kilimde en çok hayat ağacı (9) motifi görülüyor.",
+    "motifler": [
+     {
+      "id": "hayat_agaci",
+      "ad": "Hayat ağacı",
+      "adet": 9
+     }
+    ],
+    "tema_agirliklari": [
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 9
+     },
+     {
+      "tema": "Güç ve yiğitlik",
+      "agirlik": 9
+     },
+     {
+      "tema": "Hayat, ölüm ve ölümsüzlük",
+      "agirlik": 9
+     },
+     {
+      "tema": "İnanç ve evren",
+      "agirlik": 9
+     }
+    ],
+    "temalar": [
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 9,
+      "motifler": [
+       "hayat_agaci"
+      ],
+      "cumleler": [
+       {
+        "motif": "hayat_agaci",
+        "motif_adi": "Hayat ağacı",
+        "metin": "Evrenin üç bölümünü (yer altı, insanların dünyası, gökyüzü) birbirine bağlayan dünya eksenini temsil eder; yaratılış ve doğumun, doğurganlığın, gençlik ve ölümsüzlüğün, güç ve iktidarın sembolü olarak yorumlanır.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "hayat_agaci",
+        "motif_adi": "Hayat ağacı",
+        "metin": "Ölümsüzlük arzusunu simgeler; motifte yer alan nar çok çocuk dileğine işaret eder.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       }
+      ]
+     },
+     {
+      "tema": "Hayat, ölüm ve ölümsüzlük",
+      "agirlik": 9,
+      "motifler": [
+       "hayat_agaci"
+      ],
+      "cumleler": [
+       {
+        "motif": "hayat_agaci",
+        "motif_adi": "Hayat ağacı",
+        "metin": "Cennete yükselen hayatı ve sürekli gelişim ve değişim içindeki evreni simgeler; kökler yer altını, alt dallar ve gövde gökyüzünü, üst dallar cenneti birleştirir ve yeryüzü ile cennet arasındaki iletişimi sağladığına inanılır. Servi, incir ve palmiye gibi ağaçlar kullanılır.",
+        "kaynak_kisa": "Kültür Portalı",
+        "kaynak": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı. \"En Yaygın Kullanılan Anadolu Motifleri.\" Yazar ve tarih belirtilmemiş; https://www.kulturportali.gov.tr/portal/en-yaygin-kullanilan-anadolu-motifleri",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "hayat_agaci",
+        "motif_adi": "Hayat ağacı",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Hayatın devamlılığı-ölümsüzlük-evren-sonsuzluk.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     }
+    ],
+    "yorumsuz": [],
+    "uyari": "Motif yorumları bölgeye ve dokuyana göre değişir. Bunlar kesin anlamlar değil, kaynaklarda geçen yorumlardır."
+   }
+  },
+  {
+   "id": "commons_168284493",
+   "baslik": "Ankara Displays in Ankara Vakıf Eserleri Müzesi Kilim from Sivrihisar in 2012",
+   "atif": {
+    "yazar": "Dosseman",
+    "lisans": "CC BY-SA 4.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Displays_in_Ankara_Vak%C4%B1f_Eserleri_M%C3%BCzesi_Kilim_from_Sivrihisar_in_2012_07.jpg",
+    "dosya_adi": "Ankara Displays in Ankara Vakıf Eserleri Müzesi Kilim from Sivrihisar in 2012 07.jpg"
+   },
+   "bolge": "Sivrihisar",
+   "tur": "frontal",
+   "boyut": [
+    963,
+    1600
+   ],
+   "gorsel": "data/img/commons_168284493.webp",
+   "gorsel_mobil": "data/img/commons_168284493_m.webp",
+   "svg": "data/svg/commons_168284493.svg",
+   "palet": [
+    {
+     "hex": "#814936",
+     "oran": 0.1571
+    },
+    {
+     "hex": "#9c896a",
+     "oran": 0.1204
+    },
+    {
+     "hex": "#7f6b52",
+     "oran": 0.1146
+    },
+    {
+     "hex": "#614e3b",
+     "oran": 0.1121
+    },
+    {
+     "hex": "#bda683",
+     "oran": 0.0916
+    },
+    {
+     "hex": "#413125",
+     "oran": 0.0844
+    },
+    {
+     "hex": "#231c1a",
+     "oran": 0.0738
+    },
+    {
+     "hex": "#aa5235",
+     "oran": 0.0722
+    },
+    {
+     "hex": "#9f684b",
+     "oran": 0.0642
+    },
+    {
+     "hex": "#512b1e",
+     "oran": 0.0638
+    },
+    {
+     "hex": "#414246",
+     "oran": 0.0459
+    }
+   ],
+   "etiket_kaynagi": "elle kontrol edilmiş",
+   "motifler": [
+    {
+     "sinif": "muska",
+     "ad": "Muska",
+     "kutu": [
+      0.4081,
+      0.4681,
+      0.0903,
+      0.0594
+     ]
+    },
+    {
+     "sinif": "muska",
+     "ad": "Muska",
+     "kutu": [
+      0.4154,
+      0.6544,
+      0.0831,
+      0.0638
+     ]
+    },
+    {
+     "sinif": "goz",
+     "ad": "Göz",
+     "kutu": [
+      0.4226,
+      0.5594,
+      0.0685,
+      0.0587
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.1215,
+      0.7863,
+      0.0405,
+      0.0394
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.1464,
+      0.8981,
+      0.028,
+      0.035
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.2596,
+      0.9012,
+      0.0436,
+      0.035
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.3925,
+      0.9012,
+      0.0415,
+      0.0419
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.5348,
+      0.9012,
+      0.0363,
+      0.035
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.6864,
+      0.8919,
+      0.0363,
+      0.0381
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.109,
+      0.0775,
+      0.0478,
+      0.0394
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.109,
+      0.175,
+      0.0415,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0997,
+      0.2969,
+      0.0436,
+      0.05
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0955,
+      0.4231,
+      0.0498,
+      0.0419
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.1018,
+      0.5631,
+      0.0384,
+      0.0394
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.1111,
+      0.6825,
+      0.0343,
+      0.0381
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.2596,
+      0.0694,
+      0.0457,
+      0.0431
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.7934,
+      0.26,
+      0.0498,
+      0.0481
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.7913,
+      0.4,
+      0.0436,
+      0.0406
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.7861,
+      0.5456,
+      0.0415,
+      0.0381
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.7799,
+      0.6719,
+      0.0478,
+      0.0512
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.7892,
+      0.7906,
+      0.0415,
+      0.0394
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.2357,
+      0.1669,
+      0.1018,
+      0.0825
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.3427,
+      0.1694,
+      0.109,
+      0.0788
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.459,
+      0.1694,
+      0.1018,
+      0.0775
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.5701,
+      0.1706,
+      0.1018,
+      0.08
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.2243,
+      0.28,
+      0.0852,
+      0.08
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.2295,
+      0.3719,
+      0.0831,
+      0.0731
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.2295,
+      0.455,
+      0.0831,
+      0.0731
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.2336,
+      0.5431,
+      0.0852,
+      0.0838
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.2378,
+      0.6338,
+      0.0893,
+      0.0694
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.244,
+      0.7156,
+      0.0893,
+      0.0731
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.594,
+      0.305,
+      0.0872,
+      0.0706
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.5919,
+      0.3837,
+      0.0893,
+      0.0731
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.5919,
+      0.4644,
+      0.0935,
+      0.0788
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.594,
+      0.55,
+      0.0893,
+      0.08
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.594,
+      0.6362,
+      0.0893,
+      0.0694
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.594,
+      0.7113,
+      0.0955,
+      0.0719
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.5784,
+      0.7906,
+      0.0976,
+      0.0694
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.4787,
+      0.7919,
+      0.0935,
+      0.0719
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.3666,
+      0.7906,
+      0.1049,
+      0.0719
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.2596,
+      0.7906,
+      0.1018,
+      0.0706
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.6833,
+      0.1669,
+      0.054,
+      0.6956
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.1807,
+      0.16,
+      0.0457,
+      0.4169
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.3167,
+      0.2481,
+      0.0322,
+      0.1825
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.3074,
+      0.435,
+      0.0696,
+      0.0981
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.5566,
+      0.2512,
+      0.0301,
+      0.1681
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.5306,
+      0.4263,
+      0.054,
+      0.2156
+     ]
+    },
+    {
+     "sinif": "cengel",
+     "ad": "Çengel",
+     "kutu": [
+      0.3562,
+      0.3644,
+      0.0478,
+      0.055
+     ]
+    },
+    {
+     "sinif": "cengel",
+     "ad": "Çengel",
+     "kutu": [
+      0.5171,
+      0.3631,
+      0.0343,
+      0.0512
+     ]
+    }
+   ],
+   "anlati": {
+    "ozet": "Bu kilimde en çok akrep (20), küpe (18), el, parmak, tarak (6), çengel (2), muska (2) ve göz (1) motifleri görülüyor.",
+    "motifler": [
+     {
+      "id": "akrep",
+      "ad": "Akrep",
+      "adet": 20
+     },
+     {
+      "id": "kupe",
+      "ad": "Küpe",
+      "adet": 18
+     },
+     {
+      "id": "el_parmak_tarak",
+      "ad": "El, parmak, tarak",
+      "adet": 6
+     },
+     {
+      "id": "cengel",
+      "ad": "Çengel",
+      "adet": 2
+     },
+     {
+      "id": "muska",
+      "ad": "Muska",
+      "adet": 2
+     },
+     {
+      "id": "goz",
+      "ad": "Göz",
+      "adet": 1
+     }
+    ],
+    "tema_agirliklari": [
+     {
+      "tema": "Koruma",
+      "agirlik": 31
+     },
+     {
+      "tema": "Evlilik, aşk ve aile",
+      "agirlik": 26
+     },
+     {
+      "tema": "Hayat, ölüm ve ölümsüzlük",
+      "agirlik": 26
+     },
+     {
+      "tema": "Şans ve mutluluk",
+      "agirlik": 11
+     },
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 6
+     },
+     {
+      "tema": "Güç ve yiğitlik",
+      "agirlik": 6
+     },
+     {
+      "tema": "İnanç ve evren",
+      "agirlik": 6
+     }
+    ],
+    "temalar": [
+     {
+      "tema": "Koruma",
+      "agirlik": 31,
+      "motifler": [
+       "akrep",
+       "el_parmak_tarak",
+       "cengel",
+       "muska",
+       "goz"
+      ],
+      "cumleler": [
+       {
+        "motif": "akrep",
+        "motif_adi": "Akrep",
+        "metin": "Akrep sokmasından korunma dileği.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "akrep",
+        "motif_adi": "Akrep",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Ölüm; Korku-korunma; Hastalık-acı-keder.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "El motifinin kem gözü uzaklaştırdığına inanılır; Anadolu'da nazara karşı koruyucu olarak kullanılır. El ayrıca verimlilik ve iyi şansı, kuvvet ve hükmetme gücünü simgeler.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Tarak motifi genellikle evlilik ve doğumla ilişkilidir; evlenme arzusunu ve doğumu kem gözlere karşı korumayı ifade eder.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "cengel",
+        "motif_adi": "Çengel",
+        "metin": "Koruma; nazarı yok etmek için kullanılır.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "cengel",
+        "motif_adi": "Çengel",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Birlik beraberlik; Nazar-uğur-muska; Damgalar (Oğuz boyu damgası).",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       },
+       {
+        "motif": "muska",
+        "motif_adi": "Muska",
+        "metin": "Nazarlıkla aynı temel amaçla, kötülükten korunmak için kullanılır; kilim ve dokumalara işlendiğinde ailenin kötülükten korunacağına inanılır.",
+        "kaynak_kisa": "Kültür Portalı",
+        "kaynak": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı. \"En Yaygın Kullanılan Anadolu Motifleri.\" Yazar ve tarih belirtilmemiş; https://www.kulturportali.gov.tr/portal/en-yaygin-kullanilan-anadolu-motifleri",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "muska",
+        "motif_adi": "Muska",
+        "metin": "Dokuyucu, kötülükten duyduğu korkuyu muska ya da nazar biçiminde betimlemiştir.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "goz",
+        "motif_adi": "Göz",
+        "metin": "Nazardan korunma: kem gözü savuşturmak için insan gözü tasvir edilir.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "goz",
+        "motif_adi": "Göz",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Nazar-uğur-muska.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     },
+     {
+      "tema": "Evlilik, aşk ve aile",
+      "agirlik": 26,
+      "motifler": [
+       "kupe",
+       "el_parmak_tarak"
+      ],
+      "cumleler": [
+       {
+        "motif": "kupe",
+        "motif_adi": "Küpe",
+        "metin": "Evlilikle ilişkilendirilir; yaygın bir düğün hediyesidir.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "kupe",
+        "motif_adi": "Küpe",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Tarak motifi: koruma; doğum ve evlilikte kullanılır. Yağmuru ve hayat suyunu da simgeleyebilir. (Kaynak yalnız tarak motifini anlatır; el ve parmak için ayrı yorum yoktur.)",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi (tarak); İbadet ve tapınma (el); Nazar-uğur-muska (el-parmak-tarak).",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     },
+     {
+      "tema": "Şans ve mutluluk",
+      "agirlik": 11,
+      "motifler": [
+       "muska"
+      ],
+      "cumleler": [
+       {
+        "motif": "muska",
+        "motif_adi": "Muska",
+        "metin": "Nazara karşı koruma ve şans. Muskalar, içine kutsal bir metin dikilmiş ve üçgen biçiminde katlanmış kareler olarak taşınırdı.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "muska",
+        "motif_adi": "Muska",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Nazar-uğur-muska.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     }
+    ],
+    "yorumsuz": [],
+    "uyari": "Motif yorumları bölgeye ve dokuyana göre değişir. Bunlar kesin anlamlar değil, kaynaklarda geçen yorumlardır."
+   }
+  },
+  {
    "id": "commons_168284935",
    "baslik": "Ankara Displays in Ankara Vakıf Eserleri Müzesi Kilim from Sivrihisar in 2012",
    "atif": {
@@ -654,7 +3107,7 @@
    "palet": [
     {
      "hex": "#715b44",
-     "oran": 0.2847
+     "oran": 0.2848
     },
     {
      "hex": "#b29b78",
@@ -662,7 +3115,7 @@
     },
     {
      "hex": "#968060",
-     "oran": 0.1196
+     "oran": 0.1195
     },
     {
      "hex": "#4b3929",
@@ -1033,7 +3486,7 @@
     },
     {
      "hex": "#555e5a",
-     "oran": 0.0602
+     "oran": 0.0603
     },
     {
      "hex": "#352821",
@@ -1583,6 +4036,1190 @@
    }
   },
   {
+   "id": "commons_168285603",
+   "baslik": "Ankara Displays in Ankara Vakıf Eserleri Müzesi Kilim from Sivrihisar in 2014",
+   "atif": {
+    "yazar": "Dosseman",
+    "lisans": "CC BY-SA 4.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Displays_in_Ankara_Vak%C4%B1f_Eserleri_M%C3%BCzesi_Kilim_from_Sivrihisar_in_2014_16.jpg",
+    "dosya_adi": "Ankara Displays in Ankara Vakıf Eserleri Müzesi Kilim from Sivrihisar in 2014 16.jpg"
+   },
+   "bolge": "Sivrihisar",
+   "tur": "frontal",
+   "boyut": [
+    1176,
+    1600
+   ],
+   "gorsel": "data/img/commons_168285603.webp",
+   "gorsel_mobil": "data/img/commons_168285603_m.webp",
+   "svg": "data/svg/commons_168285603.svg",
+   "palet": [
+    {
+     "hex": "#988c77",
+     "oran": 0.1994
+    },
+    {
+     "hex": "#786c5d",
+     "oran": 0.1139
+    },
+    {
+     "hex": "#ae7c5c",
+     "oran": 0.1088
+    },
+    {
+     "hex": "#5c4c40",
+     "oran": 0.105
+    },
+    {
+     "hex": "#8a634e",
+     "oran": 0.0935
+    },
+    {
+     "hex": "#ac5546",
+     "oran": 0.0802
+    },
+    {
+     "hex": "#b3a996",
+     "oran": 0.0795
+    },
+    {
+     "hex": "#392c25",
+     "oran": 0.0774
+    },
+    {
+     "hex": "#82463b",
+     "oran": 0.0632
+    },
+    {
+     "hex": "#572e26",
+     "oran": 0.0542
+    },
+    {
+     "hex": "#454d58",
+     "oran": 0.025
+    }
+   ],
+   "etiket_kaynagi": "elle kontrol edilmiş",
+   "motifler": [
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0247,
+      0.0656,
+      0.0808,
+      0.0869
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.1233,
+      0.0656,
+      0.0867,
+      0.0869
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.2534,
+      0.0656,
+      0.0833,
+      0.0869
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.3588,
+      0.0656,
+      0.0893,
+      0.0869
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.4702,
+      0.0656,
+      0.0986,
+      0.0869
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.5876,
+      0.0656,
+      0.0986,
+      0.0869
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.7075,
+      0.0656,
+      0.1088,
+      0.0869
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.8444,
+      0.0656,
+      0.108,
+      0.0869
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0961,
+      0.1906,
+      0.0748,
+      0.0531
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0961,
+      0.2637,
+      0.0748,
+      0.05
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0961,
+      0.35,
+      0.0748,
+      0.0544
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0961,
+      0.4275,
+      0.0748,
+      0.0544
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0961,
+      0.5044,
+      0.0748,
+      0.0563
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0961,
+      0.5744,
+      0.0748,
+      0.0619
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0961,
+      0.6562,
+      0.0748,
+      0.0619
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0961,
+      0.7275,
+      0.0748,
+      0.0544
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0961,
+      0.7956,
+      0.0748,
+      0.045
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.8189,
+      0.2225,
+      0.0816,
+      0.0681
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.8189,
+      0.3137,
+      0.0816,
+      0.0663
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.8189,
+      0.4,
+      0.0816,
+      0.0544
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.8189,
+      0.4681,
+      0.0816,
+      0.0612
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.8189,
+      0.5456,
+      0.0816,
+      0.0638
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.8189,
+      0.6256,
+      0.0816,
+      0.0581
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.8189,
+      0.7044,
+      0.0816,
+      0.0612
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.8189,
+      0.7775,
+      0.0816,
+      0.0544
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.0961,
+      0.85,
+      0.0748,
+      0.07
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.1879,
+      0.85,
+      0.0867,
+      0.07
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.2866,
+      0.85,
+      0.091,
+      0.07
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.3912,
+      0.85,
+      0.0884,
+      0.07
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.4898,
+      0.85,
+      0.0918,
+      0.07
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.5935,
+      0.85,
+      0.0944,
+      0.07
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.699,
+      0.85,
+      0.0952,
+      0.07
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.8019,
+      0.85,
+      0.0961,
+      0.07
+     ]
+    },
+    {
+     "sinif": "elibelinde",
+     "ad": "Elibelinde",
+     "kutu": [
+      0.4328,
+      0.3,
+      0.131,
+      0.0931
+     ]
+    },
+    {
+     "sinif": "elibelinde",
+     "ad": "Elibelinde",
+     "kutu": [
+      0.4226,
+      0.4788,
+      0.1412,
+      0.0925
+     ]
+    },
+    {
+     "sinif": "elibelinde",
+     "ad": "Elibelinde",
+     "kutu": [
+      0.4277,
+      0.6431,
+      0.1267,
+      0.1006
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.3937,
+      0.3987,
+      0.0969,
+      0.0656
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.5,
+      0.4006,
+      0.0944,
+      0.0619
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.3937,
+      0.5794,
+      0.0867,
+      0.0631
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.4932,
+      0.5825,
+      0.0961,
+      0.0581
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.3988,
+      0.7431,
+      0.0867,
+      0.05
+     ]
+    },
+    {
+     "sinif": "akrep",
+     "ad": "Akrep",
+     "kutu": [
+      0.5009,
+      0.7462,
+      0.0774,
+      0.0425
+     ]
+    },
+    {
+     "sinif": "kurt_agzi",
+     "ad": "Kurt ağzı",
+     "kutu": [
+      0.6012,
+      0.3219,
+      0.0621,
+      0.0419
+     ]
+    },
+    {
+     "sinif": "kurt_agzi",
+     "ad": "Kurt ağzı",
+     "kutu": [
+      0.3325,
+      0.3131,
+      0.0621,
+      0.0419
+     ]
+    },
+    {
+     "sinif": "su_yolu",
+     "ad": "Su yolu",
+     "kutu": [
+      0.0085,
+      0.9169,
+      0.977,
+      0.05
+     ]
+    },
+    {
+     "sinif": "su_yolu",
+     "ad": "Su yolu",
+     "kutu": [
+      0.0068,
+      0.0112,
+      0.9821,
+      0.0456
+     ]
+    },
+    {
+     "sinif": "kurt_agzi",
+     "ad": "Kurt ağzı",
+     "kutu": [
+      0.4651,
+      0.2575,
+      0.0587,
+      0.0381
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.1675,
+      0.1537,
+      0.0655,
+      0.6881
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.7798,
+      0.1588,
+      0.034,
+      0.685
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.898,
+      0.1694,
+      0.0519,
+      0.7262
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.0298,
+      0.1575,
+      0.0638,
+      0.7456
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.3019,
+      0.4113,
+      0.0893,
+      0.3944
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.5995,
+      0.4169,
+      0.0816,
+      0.385
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.6599,
+      0.2131,
+      0.0408,
+      0.2013
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.2968,
+      0.2144,
+      0.0315,
+      0.1919
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.3163,
+      0.1613,
+      0.1139,
+      0.0469
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.4379,
+      0.1613,
+      0.0995,
+      0.05
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.5476,
+      0.1613,
+      0.1105,
+      0.0481
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2177,
+      0.1613,
+      0.0961,
+      0.0469
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2194,
+      0.2181,
+      0.0799,
+      0.0563
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2236,
+      0.2906,
+      0.0816,
+      0.05
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2219,
+      0.355,
+      0.0799,
+      0.0525
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2253,
+      0.4219,
+      0.0782,
+      0.0512
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2194,
+      0.4863,
+      0.0833,
+      0.055
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2304,
+      0.55,
+      0.0714,
+      0.05
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2236,
+      0.6062,
+      0.0748,
+      0.0444
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.227,
+      0.6575,
+      0.0765,
+      0.0406
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2287,
+      0.7025,
+      0.0731,
+      0.0469
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2304,
+      0.755,
+      0.068,
+      0.0394
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.2517,
+      0.7956,
+      0.1054,
+      0.0537
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.3682,
+      0.8025,
+      0.1037,
+      0.0456
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.4864,
+      0.8037,
+      0.0961,
+      0.0456
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.5961,
+      0.8037,
+      0.0859,
+      0.0431
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6871,
+      0.805,
+      0.0714,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6803,
+      0.7631,
+      0.0893,
+      0.0381
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6803,
+      0.7063,
+      0.0944,
+      0.05
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.682,
+      0.6587,
+      0.0833,
+      0.0394
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6709,
+      0.6075,
+      0.1054,
+      0.0469
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6777,
+      0.5525,
+      0.0927,
+      0.0469
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6743,
+      0.485,
+      0.102,
+      0.06
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6854,
+      0.4263,
+      0.0893,
+      0.0537
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6888,
+      0.36,
+      0.0893,
+      0.0537
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6939,
+      0.2981,
+      0.0859,
+      0.0575
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6956,
+      0.2219,
+      0.0859,
+      0.0631
+     ]
+    },
+    {
+     "sinif": "yildiz",
+     "ad": "Yıldız",
+     "kutu": [
+      0.6616,
+      0.1588,
+      0.1216,
+      0.0563
+     ]
+    }
+   ],
+   "anlati": {
+    "ozet": "Bu kilimde en çok küpe (33), yıldız (30), el, parmak, tarak (8), akrep (6), elibelinde (3) ve kurt ağzı (3) motifleri görülüyor.",
+    "motifler": [
+     {
+      "id": "kupe",
+      "ad": "Küpe",
+      "adet": 33
+     },
+     {
+      "id": "yildiz",
+      "ad": "Yıldız",
+      "adet": 30
+     },
+     {
+      "id": "el_parmak_tarak",
+      "ad": "El, parmak, tarak",
+      "adet": 8
+     },
+     {
+      "id": "akrep",
+      "ad": "Akrep",
+      "adet": 6
+     },
+     {
+      "id": "elibelinde",
+      "ad": "Elibelinde",
+      "adet": 3
+     },
+     {
+      "id": "kurt_agzi",
+      "ad": "Kurt ağzı",
+      "adet": 3
+     }
+    ],
+    "tema_agirliklari": [
+     {
+      "tema": "Evlilik, aşk ve aile",
+      "agirlik": 74
+     },
+     {
+      "tema": "Şans ve mutluluk",
+      "agirlik": 44
+     },
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 41
+     },
+     {
+      "tema": "Koruma",
+      "agirlik": 17
+     },
+     {
+      "tema": "Hayat, ölüm ve ölümsüzlük",
+      "agirlik": 14
+     },
+     {
+      "tema": "İnanç ve evren",
+      "agirlik": 11
+     },
+     {
+      "tema": "Güç ve yiğitlik",
+      "agirlik": 8
+     }
+    ],
+    "temalar": [
+     {
+      "tema": "Evlilik, aşk ve aile",
+      "agirlik": 74,
+      "motifler": [
+       "kupe",
+       "yildiz",
+       "el_parmak_tarak",
+       "elibelinde"
+      ],
+      "cumleler": [
+       {
+        "motif": "kupe",
+        "motif_adi": "Küpe",
+        "metin": "Evlilikle ilişkilendirilir; yaygın bir düğün hediyesidir.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "kupe",
+        "motif_adi": "Küpe",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       },
+       {
+        "motif": "yildiz",
+        "motif_adi": "Yıldız",
+        "metin": "Doğurganlık ve mutluluk; evlilikle ilişkilendirilir.",
+        "kaynak_kisa": "kilim.com, Wikipedia üzerinden",
+        "kaynak": "\"Star - Yildiz\". kilim.com; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Tarak motifi genellikle evlilik ve doğumla ilişkilidir; evlenme arzusunu ve doğumu kem gözlere karşı korumayı ifade eder.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Tarak motifi: koruma; doğum ve evlilikte kullanılır. Yağmuru ve hayat suyunu da simgeleyebilir. (Kaynak yalnız tarak motifini anlatır; el ve parmak için ayrı yorum yoktur.)",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "elibelinde",
+        "motif_adi": "Elibelinde",
+        "metin": "Doğurganlığı, anneliği ve dişiliği simgeler. Anadolu'nun büyük bölümünde Elibelinde motifli eşyaların aileye mutluluk getirdiğine inanılır.",
+        "kaynak_kisa": "Kültür Portalı",
+        "kaynak": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı. \"En Yaygın Kullanılan Anadolu Motifleri.\" Yazar ve tarih belirtilmemiş; https://www.kulturportali.gov.tr/portal/en-yaygin-kullanilan-anadolu-motifleri",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "elibelinde",
+        "motif_adi": "Elibelinde",
+        "metin": "Annelik ve doğurganlığı simgeleyen stilize kadın figürü; evlilikle ilişkilendirilir.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       }
+      ]
+     },
+     {
+      "tema": "Şans ve mutluluk",
+      "agirlik": 44,
+      "motifler": [
+       "yildiz",
+       "el_parmak_tarak",
+       "elibelinde",
+       "kurt_agzi"
+      ],
+      "cumleler": [
+       {
+        "motif": "yildiz",
+        "motif_adi": "Yıldız",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Mutluluk.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "El motifinin kem gözü uzaklaştırdığına inanılır; Anadolu'da nazara karşı koruyucu olarak kullanılır. El ayrıca verimlilik ve iyi şansı, kuvvet ve hükmetme gücünü simgeler.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi (tarak); İbadet ve tapınma (el); Nazar-uğur-muska (el-parmak-tarak).",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       },
+       {
+        "motif": "elibelinde",
+        "motif_adi": "Elibelinde",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Doğurganlık-üreme; Mutluluk.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       },
+       {
+        "motif": "kurt_agzi",
+        "motif_adi": "Kurt ağzı",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Korku-korunma; Nazar-uğur-muska.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     },
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 41,
+      "motifler": [
+       "elibelinde"
+      ],
+      "cumleler": [
+       {
+        "motif": "elibelinde",
+        "motif_adi": "Elibelinde",
+        "metin": "Bazı araştırmacılar Elibelinde motifini ana tanrıçanın karşılığı sayar ve kadının baskın olduğu eski kültürlerden beri annelik ve doğurganlığı simgelemek için kullanıldığını ileri sürer.",
+        "kaynak_kisa": "Ünal 2009",
+        "kaynak": "Ünal, Şahika. \"Symbolic Meanings and Characteristics of Anatolian Kilims (summary of contents)\". Sunum, ecm25, İstanbul, Ağustos 2009; s. 35; http://www.crystallography.fr/mathcryst/pdf/istanbul/Unal.pdf",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "elibelinde",
+        "motif_adi": "Elibelinde",
+        "metin": "Stilize olmasına rağmen anne olmayı ve kadının doğurganlığını simgeler.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       }
+      ]
+     },
+     {
+      "tema": "Koruma",
+      "agirlik": 17,
+      "motifler": [
+       "akrep",
+       "kurt_agzi"
+      ],
+      "cumleler": [
+       {
+        "motif": "akrep",
+        "motif_adi": "Akrep",
+        "metin": "Akrep sokmasından korunma dileği.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "akrep",
+        "motif_adi": "Akrep",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Ölüm; Korku-korunma; Hastalık-acı-keder.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       },
+       {
+        "motif": "kurt_agzi",
+        "motif_adi": "Kurt ağzı",
+        "metin": "Sürüleri kurtlardan koruma dileğini ifade eder.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       }
+      ]
+     }
+    ],
+    "yorumsuz": [],
+    "uyari": "Motif yorumları bölgeye ve dokuyana göre değişir. Bunlar kesin anlamlar değil, kaynaklarda geçen yorumlardır."
+   }
+  },
+  {
    "id": "commons_176699674_k3",
    "baslik": "Bergama Müzesi Halı Kilim Seksiyonu (3)",
    "atif": {
@@ -1604,23 +5241,23 @@
    "palet": [
     {
      "hex": "#2b0f07",
-     "oran": 0.3857
+     "oran": 0.3871
     },
     {
-     "hex": "#4f180d",
-     "oran": 0.193
+     "hex": "#4f190d",
+     "oran": 0.1915
     },
     {
      "hex": "#4f3121",
-     "oran": 0.1373
+     "oran": 0.1374
     },
     {
      "hex": "#120806",
-     "oran": 0.1107
+     "oran": 0.1119
     },
     {
-     "hex": "#7e2712",
-     "oran": 0.0844
+     "hex": "#7f2712",
+     "oran": 0.0832
     },
     {
      "hex": "#7b553a",
@@ -2098,7 +5735,7 @@
     },
     {
      "hex": "#922d13",
-     "oran": 0.0817
+     "oran": 0.0816
     },
     {
      "hex": "#ac9780",
@@ -3140,7 +6777,7 @@
     },
     {
      "hex": "#b57453",
-     "oran": 0.0562
+     "oran": 0.0561
     },
     {
      "hex": "#f6f3e7",
@@ -4292,6 +7929,493 @@
         "motif": "hayat_agaci",
         "motif_adi": "Hayat ağacı",
         "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Hayatın devamlılığı-ölümsüzlük-evren-sonsuzluk.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     }
+    ],
+    "yorumsuz": [],
+    "uyari": "Motif yorumları bölgeye ve dokuyana göre değişir. Bunlar kesin anlamlar değil, kaynaklarda geçen yorumlardır."
+   }
+  },
+  {
+   "id": "commons_97103456",
+   "baslik": "Konya İzzet Koyunoğlu Şehir Müzesi kilim",
+   "atif": {
+    "yazar": "Dosseman",
+    "lisans": "CC BY-SA 4.0",
+    "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "kaynak_url": "https://commons.wikimedia.org/wiki/File:Konya_%C4%B0zzet_Koyuno%C4%9Flu_%C5%9Eehir_M%C3%BCzesi_kilim_3371.jpg",
+    "dosya_adi": "Konya İzzet Koyunoğlu Şehir Müzesi kilim 3371.jpg"
+   },
+   "bolge": "Konya",
+   "tur": "frontal",
+   "boyut": [
+    1254,
+    1600
+   ],
+   "gorsel": "data/img/commons_97103456.webp",
+   "gorsel_mobil": "data/img/commons_97103456_m.webp",
+   "svg": "data/svg/commons_97103456.svg",
+   "palet": [
+    {
+     "hex": "#97635a",
+     "oran": 0.3576
+    },
+    {
+     "hex": "#b3a398",
+     "oran": 0.1065
+    },
+    {
+     "hex": "#938565",
+     "oran": 0.1044
+    },
+    {
+     "hex": "#69555a",
+     "oran": 0.1009
+    },
+    {
+     "hex": "#a18b83",
+     "oran": 0.0677
+    },
+    {
+     "hex": "#837475",
+     "oran": 0.0635
+    },
+    {
+     "hex": "#4d3d47",
+     "oran": 0.0632
+    },
+    {
+     "hex": "#94735e",
+     "oran": 0.0542
+    },
+    {
+     "hex": "#dbd6d3",
+     "oran": 0.0476
+    },
+    {
+     "hex": "#a4623d",
+     "oran": 0.0344
+    }
+   ],
+   "etiket_kaynagi": "elle kontrol edilmiş",
+   "motifler": [
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.3309,
+      0.1406,
+      0.1156,
+      0.1688
+     ]
+    },
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.4641,
+      0.1363,
+      0.122,
+      0.0912
+     ]
+    },
+    {
+     "sinif": "hayat_agaci",
+     "ad": "Hayat ağacı",
+     "kutu": [
+      0.5797,
+      0.1363,
+      0.1276,
+      0.1731
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.4968,
+      0.2637,
+      0.0486,
+      0.0406
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.4266,
+      0.4,
+      0.0486,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.5048,
+      0.4,
+      0.0494,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.5774,
+      0.4,
+      0.055,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.4003,
+      0.52,
+      0.0518,
+      0.0419
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.4777,
+      0.52,
+      0.0534,
+      0.0419
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.5542,
+      0.52,
+      0.0526,
+      0.0419
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.6324,
+      0.52,
+      0.0518,
+      0.0419
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.4027,
+      0.65,
+      0.0518,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.4777,
+      0.65,
+      0.0502,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.5566,
+      0.65,
+      0.0486,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.6324,
+      0.65,
+      0.0542,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.4115,
+      0.7594,
+      0.047,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.4848,
+      0.7594,
+      0.0431,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.5542,
+      0.7594,
+      0.0486,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "kupe",
+     "ad": "Küpe",
+     "kutu": [
+      0.6324,
+      0.7594,
+      0.0518,
+      0.0362
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.1172,
+      0.06,
+      0.0463,
+      0.1906
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.0351,
+      0.1013,
+      0.0383,
+      0.2156
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.7671,
+      0.0981,
+      0.0463,
+      0.1613
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.7081,
+      0.13,
+      0.0518,
+      0.7406
+     ]
+    },
+    {
+     "sinif": "el_parmak_tarak",
+     "ad": "El, parmak, tarak",
+     "kutu": [
+      0.8708,
+      0.0394,
+      0.0582,
+      0.9131
+     ]
+    }
+   ],
+   "anlati": {
+    "ozet": "Bu kilimde en çok küpe (16), el, parmak, tarak (5) ve hayat ağacı (3) motifleri görülüyor.",
+    "motifler": [
+     {
+      "id": "kupe",
+      "ad": "Küpe",
+      "adet": 16
+     },
+     {
+      "id": "el_parmak_tarak",
+      "ad": "El, parmak, tarak",
+      "adet": 5
+     },
+     {
+      "id": "hayat_agaci",
+      "ad": "Hayat ağacı",
+      "adet": 3
+     }
+    ],
+    "tema_agirliklari": [
+     {
+      "tema": "Evlilik, aşk ve aile",
+      "agirlik": 21
+     },
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 8
+     },
+     {
+      "tema": "Güç ve yiğitlik",
+      "agirlik": 8
+     },
+     {
+      "tema": "Hayat, ölüm ve ölümsüzlük",
+      "agirlik": 8
+     },
+     {
+      "tema": "İnanç ve evren",
+      "agirlik": 8
+     },
+     {
+      "tema": "Koruma",
+      "agirlik": 5
+     },
+     {
+      "tema": "Şans ve mutluluk",
+      "agirlik": 5
+     }
+    ],
+    "temalar": [
+     {
+      "tema": "Evlilik, aşk ve aile",
+      "agirlik": 21,
+      "motifler": [
+       "kupe",
+       "el_parmak_tarak"
+      ],
+      "cumleler": [
+       {
+        "motif": "kupe",
+        "motif_adi": "Küpe",
+        "metin": "Evlilikle ilişkilendirilir; yaygın bir düğün hediyesidir.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       },
+       {
+        "motif": "kupe",
+        "motif_adi": "Küpe",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Tarak motifi genellikle evlilik ve doğumla ilişkilidir; evlenme arzusunu ve doğumu kem gözlere karşı korumayı ifade eder.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Tarak motifi: koruma; doğum ve evlilikte kullanılır. Yağmuru ve hayat suyunu da simgeleyebilir. (Kaynak yalnız tarak motifini anlatır; el ve parmak için ayrı yorum yoktur.)",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       }
+      ]
+     },
+     {
+      "tema": "Bereket ve doğurganlık",
+      "agirlik": 8,
+      "motifler": [
+       "el_parmak_tarak",
+       "hayat_agaci"
+      ],
+      "cumleler": [
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "El motifinin kem gözü uzaklaştırdığına inanılır; Anadolu'da nazara karşı koruyucu olarak kullanılır. El ayrıca verimlilik ve iyi şansı, kuvvet ve hükmetme gücünü simgeler.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "hayat_agaci",
+        "motif_adi": "Hayat ağacı",
+        "metin": "Evrenin üç bölümünü (yer altı, insanların dünyası, gökyüzü) birbirine bağlayan dünya eksenini temsil eder; yaratılış ve doğumun, doğurganlığın, gençlik ve ölümsüzlüğün, güç ve iktidarın sembolü olarak yorumlanır.",
+        "kaynak_kisa": "Oyman 2019",
+        "kaynak": "Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119; s. 4–22; https://aris.gov.tr/tam-metin/873/tur",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "hayat_agaci",
+        "motif_adi": "Hayat ağacı",
+        "metin": "Ölümsüzlük arzusunu simgeler; motifte yer alan nar çok çocuk dileğine işaret eder.",
+        "kaynak_kisa": "Erbek, Wikipedia üzerinden",
+        "kaynak": "Erbek, Güran. Kilim Catalogue No. 1. İstanbul: Selçuk A.Ş. Yayınları, 1990; s. 4–30; \"Kilim motifs\". Wikipedia (İngilizce) üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Anadolu-genel"
+       }
+      ]
+     },
+     {
+      "tema": "Hayat, ölüm ve ölümsüzlük",
+      "agirlik": 8,
+      "motifler": [
+       "hayat_agaci"
+      ],
+      "cumleler": [
+       {
+        "motif": "hayat_agaci",
+        "motif_adi": "Hayat ağacı",
+        "metin": "Cennete yükselen hayatı ve sürekli gelişim ve değişim içindeki evreni simgeler; kökler yer altını, alt dallar ve gövde gökyüzünü, üst dallar cenneti birleştirir ve yeryüzü ile cennet arasındaki iletişimi sağladığına inanılır. Servi, incir ve palmiye gibi ağaçlar kullanılır.",
+        "kaynak_kisa": "Kültür Portalı",
+        "kaynak": "T.C. Kültür ve Turizm Bakanlığı, Kültür Portalı. \"En Yaygın Kullanılan Anadolu Motifleri.\" Yazar ve tarih belirtilmemiş; https://www.kulturportali.gov.tr/portal/en-yaygin-kullanilan-anadolu-motifleri",
+        "dogrulama": "dogrudan",
+        "bolge": "Anadolu"
+       },
+       {
+        "motif": "hayat_agaci",
+        "motif_adi": "Hayat ağacı",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Bereket; Hayatın devamlılığı-ölümsüzlük-evren-sonsuzluk.",
+        "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
+        "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
+        "dogrulama": "ikincil_atif",
+        "bolge": "Konya yöresi"
+       }
+      ]
+     },
+     {
+      "tema": "İnanç ve evren",
+      "agirlik": 8,
+      "motifler": [
+       "el_parmak_tarak"
+      ],
+      "cumleler": [
+       {
+        "motif": "el_parmak_tarak",
+        "motif_adi": "El, parmak, tarak",
+        "metin": "Konya yöresi kilimlerine dair bir sınıflandırmada şu anlam gruplarında yer alır: Aşk-evlilik-sevgi (tarak); İbadet ve tapınma (el); Nazar-uğur-muska (el-parmak-tarak).",
         "kaynak_kisa": "Alp 2000, Oyman 2019 üzerinden",
         "kaynak": "Alp, Özlem (2000). Konya yöresi kilimlerinde sembolik motifler ve Oğuz boyu damgaları. Türk Dünyası Kültür ve Sanat Sempozyumu Bildirileri, Isparta: Altuntuğ Matbaası, s. 351; Oyman, Naile Rengin (2019). Bazı Anadolu kilim motiflerinin sembolik çözümlemesi. Arış, (14), 4–22. DOI 10.34242/akmbaris.2019.119 üzerinden",
         "dogrulama": "ikincil_atif",

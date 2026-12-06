@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2420">
+<title>Motifin Dili · Sanal Kilim Müzesi</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="ust">
+  <h1><span class="logo" aria-hidden="true">◆</span> Motifin Dili <small>Sanal Kilim Müzesi</small></h1>
+  <nav>
+    <button id="btn-liste" class="dugme ikincil" type="button" aria-pressed="false">Liste</button>
+    <button id="btn-yorumlat" class="dugme" type="button">Kilimini yorumlat</button>
+  </nav>
+</header>
+
+<main id="sahne" aria-label="Üç boyutlu kilim salonu">
+  <canvas id="tuval" aria-hidden="true"></canvas>
+  <div id="yukleniyor" class="yukleniyor" role="status">Salon hazırlanıyor…</div>
+  <div class="gezinme" aria-label="Gezinme">
+    <button id="btn-onceki" class="yuvarlak" type="button" aria-label="Önceki kilim">‹</button>
+    <p id="ipucu" class="ipucu">Sürükle: etrafa bak · Kilime dokun: yanına git</p>
+    <button id="btn-sonraki" class="yuvarlak" type="button" aria-label="Sonraki kilim">›</button>
+  </div>
+</main>
+
+<section id="liste" class="liste" hidden aria-label="Kilim listesi">
+  <div id="liste-izgara" class="izgara"></div>
+</section>
+
+<aside id="panel" class="panel" hidden aria-live="polite">
+  <button id="panel-kapat" class="kapat" type="button" aria-label="Paneli kapat">×</button>
+  <div id="panel-icerik"></div>
+</aside>
+
+<section id="yorumlat" class="kip" hidden role="dialog" aria-modal="true" aria-labelledby="yorumlat-baslik">
+  <div class="kip-kutu">
+    <header class="kip-ust">
+      <h2 id="yorumlat-baslik">Kilimini yorumlat</h2>
+      <button id="yorumlat-kapat" class="kapat" type="button" aria-label="Kapat">×</button>
+    </header>
+    <div id="adim-sec" class="adim">
+      <p>Bir kilim fotoğrafı seç ya da çek. Sistem kilimi düzleştirir, renklerini ve motiflerini çıkarır,
+        motifler için kaynaklarda geçen yorumları gösterir.</p>
+      <label class="dugme buyuk" for="dosya">Fotoğraf seç / çek</label>
+      <input id="dosya" type="file" accept="image/*" capture="environment" hidden>
+      <p class="kucuk">Hesap gerekmez. Fotoğrafın yalnız bu analiz için işlenir ve en geç 15 dakika içinde
+        silinir. En çok 10 MB.</p>
+    </div>
+    <div id="adim-kose" class="adim" hidden>
+      <p>Kilimin dört köşesini sürükleyerek yerleştir. Köşeler fotoğrafın dışında kalıyorsa kenara yakın bırakabilirsin.</p>
+      <div class="kose-alan"><canvas id="kose-tuval"></canvas><canvas id="buyutec" class="buyutec" width="140" height="140" hidden></canvas></div>
+      <p id="kose-not" class="kucuk"></p>
+      <div class="satir">
+        <button id="btn-kose-onay" class="dugme" type="button">Köşeleri onayla</button>
+        <button id="btn-dondur" class="dugme ikincil" type="button">Köşe görünmüyor</button>
+        <button id="btn-bastan" class="dugme ikincil" type="button">Başka fotoğraf</button>
+      </div>
+    </div>
+    <div id="adim-bekle" class="adim" hidden role="status"><div class="donen" aria-hidden="true"></div><p id="bekle-metin">İşleniyor…</p></div>
+    <div id="adim-sonuc" class="adim" hidden>
+      <div id="sonuc-icerik"></div>
+      <div class="satir">
+        <button id="btn-sil" class="dugme ikincil" type="button">Sonuçları şimdi sil</button>
+        <button id="btn-yeni" class="dugme" type="button">Yeni fotoğraf</button>
+      </div>
+    </div>
+    <p id="yorumlat-hata" class="hata" role="alert" hidden></p>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+// Sanal müze: salonu kurar, gezinmeyi, yaklaşınca açılan paneli, liste görünümünü ve yükleme akışını bağlar.
+import { kilimleriGetir } from './api.js';
+import { Controls } from './controls.js';
+import { Museum } from './museum.js';
+import { museumData, renderKilim } from './panel.js';
+import { Upload } from './upload.js';
+
+const $ = (id) => document.getElementById(id);
+const mobile = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
+const panel = $('panel'), panelBody = $('panel-icerik');
+
+let kilims = [], museum = null, controls = null;
+let shown = -1, dismissed = -1, candidate = -1, candidateSince = 0, current = 0;
+
+function openPanel(i) {
+  shown = i; current = i;
+  renderKilim(panelBody, museumData(kilims[i], mobile));
+  panel.hidden = false;
+}
+function closePanel() { if (shown >= 0) dismissed = shown; shown = -1; panel.hidden = true; }
+$('panel-kapat').addEventListener('click', closePanel);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden && $('yorumlat').hidden) closePanel(); });
+
+function goToKilim(i) {
+  current = (i + kilims.length) % kilims.length;
+  dismissed = -1;
+  controls?.goTo(museum.viewPose(current));
+}
+$('btn-onceki').addEventListener('click', () => goToKilim(current - 1));
+$('btn-sonraki').addEventListener('click', () => goToKilim(current + 1));
+
+// Liste görünümü (zayıf cihazlar ve erişilebilirlik için 3D'ye seçenek)
+function buildList() {
+  const grid = $('liste-izgara');
+  grid.replaceChildren(...kilims.map((k, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'kart';
+    const img = document.createElement('img');
+    img.src = k.gorsel_mobil; img.alt = ''; img.loading = 'lazy';
+    const s = document.createElement('span');
+    const t = document.createElement('b');
+    const d = museumData(k, true);
+    t.textContent = d.baslik;
+    s.append(t, k.anlati.ozet);
+    b.append(img, s);
+    b.addEventListener('click', () => {
+      if (museum) { toggleList(false); goToKilim(i); }
+      openPanel(i);
+    });
+    return b;
+  }));
+}
+function toggleList(on) {
+  $('liste').hidden = !on;
+  $('btn-liste').setAttribute('aria-pressed', String(on));
+  $('btn-liste').textContent = on ? (museum ? 'Salon' : 'Liste') : 'Liste';
+}
+$('btn-liste').addEventListener('click', () => toggleList($('liste').hidden));
+
+const upload = new Upload({ onOpen: closePanel });
+$('btn-yorumlat').addEventListener('click', () => upload.open());
+
+function loop(prev) {
+  requestAnimationFrame((now) => {
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    controls.update(dt);
+    // Yaklaşınca panel: aynı kilim 300 ms boyunca öndeyse ve hareket bittiyse açılır
+    const near = museum.nearest();
+    if (near !== candidate) { candidate = near; candidateSince = now; }
+    if (near < 0 && dismissed >= 0 && museum.nearest(4.5, 60) !== dismissed) dismissed = -1;   // uzaklaşınca tekrar açılabilir
+    if (near >= 0 && near !== shown && near !== dismissed && !controls.moving && now - candidateSince > 300) openPanel(near);
+    if (shown >= 0 && near < 0 && museum.nearest(3.6, 55) !== shown) closePanel(), dismissed = -1;
+    museum.render();
+    loop(now);
+  });
+}
+
+async function start() {
+  try {
+    kilims = (await kilimleriGetir()).kilimler;
+  } catch (e) {
+    $('yukleniyor').textContent = `Müze verisi yüklenemedi: ${e.message}`;
+    return;
+  }
+  buildList();
+  try {
+    museum = new Museum($('tuval'), kilims, { mobile });
+  } catch {
+    $('yukleniyor').textContent = 'Bu cihazda 3D salon açılamadı; liste görünümü gösteriliyor.';
+    $('btn-liste').hidden = true;
+    toggleList(true);
+    return;
+  }
+  controls = new Controls(museum, $('tuval'), {
+    onTap: (hit) => (hit.kilim !== undefined ? goToKilim(hit.kilim) : controls.walkToPoint(hit.zemin)),
+  });
+  const b = museum.bounds();
+  controls.x = 0; controls.z = b.z - 0.6; controls.yaw = 0;     // güney duvarı önünden kuzeye bakış
+  window.addEventListener('resize', () => museum.resize());
+  if (!mobile) $('ipucu').textContent = 'Sürükle: etrafa bak · Tıkla: kilime git · WASD / oklar: yürü';
+  $('yukleniyor').hidden = true;
+  loop(performance.now());
+}
+
+start();
