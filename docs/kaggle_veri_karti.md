@@ -152,6 +152,7 @@ Please credit the photographers using `CREDITS.csv`. To cite this dataset:
 
 ## Project
 
+- Getting started notebook: https://www.kaggle.com/code/fatmanurkaragz/motifin-dili-getting-started-with-kilims
 - Source code (MIT): https://github.com/fatmanurkaragozz/Motifin-Dili
 - Virtual kilim museum (21 of these kilims with their motifs and sourced interpretations, in Turkish):
   https://fatmanurkaragozz.github.io/Motifin-Dili/
@@ -287,5 +288,6 @@ Bu veri setini şöyle anabilirsiniz: `Fatma Nur Karagöz, "Motifin Dili: Anadol
 
 ### Proje
 
+- Başlangıç not defteri (İngilizce): https://www.kaggle.com/code/fatmanurkaragz/motifin-dili-getting-started-with-kilims
 - Kaynak kod (MIT lisansı): https://github.com/fatmanurkaragozz/Motifin-Dili
 - Sanal kilim müzesi (bu kilimlerin 21'i, motifleri ve kaynaklı yorumlarıyla): https://fatmanurkaragozz.github.io/Motifin-Dili/

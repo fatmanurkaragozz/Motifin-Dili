@@ -2,6 +2,7 @@
 
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-green.svg)](LICENSE)
 [![Canlı müze](https://img.shields.io/badge/canl%C4%B1-sanal%20m%C3%BCze-a3361f.svg)](https://fatmanurkaragozz.github.io/Motifin-Dili/)
+[![Kaggle veri seti](https://img.shields.io/badge/Kaggle-veri%20seti-20beff.svg)](https://www.kaggle.com/datasets/fatmanurkaragz/motifin-dili-anatolian-kilims)
 
 Görüntü işleme ile Anadolu kilimlerinin okunması ve dijital olarak yeniden oluşturulması
 (YMH463 Görüntü İşleme dönem projesi).
@@ -19,6 +20,9 @@ Sonuçlar: [docs/sonuclar.md](docs/sonuclar.md) · Yöntem kararları: [docs/kar
 
 Uygulama: web ve mobilde gezilebilen **sanal kilim müzesi** + kendi fotoğrafını yorumlatma (yalnız yerel sürümde; bkz. aşağıda).
 Canlı müze: <https://fatmanurkaragozz.github.io/Motifin-Dili/> (telefon ve bilgisayar için aynı adres).
+Veri seti (Commons görselleri, sentetik set, köşe ve motif etiketleri, CC BY-SA 4.0):
+[Kaggle](https://www.kaggle.com/datasets/fatmanurkaragz/motifin-dili-anatolian-kilims) ·
+[başlangıç not defteri](https://www.kaggle.com/code/fatmanurkaragz/motifin-dili-getting-started-with-kilims).
 
 ## Kurulum
 
@@ -102,7 +106,10 @@ python scripts/build_site.py --yayinla
 
 ## Veri seti
 
-Görseller git'e alınmaz (telif ve boyut; bkz. `docs/kararlar.md` K-001). Kayıtlar izlenir:
+Görseller git'e alınmaz (telif ve boyut; bkz. `docs/kararlar.md` K-001). Yayımlanabilir kısmı (128 Commons
+fotoğrafı, sentetik set ve etiketler; satıcı görselleri hariç) Kaggle'dadır:
+[fatmanurkaragz/motifin-dili-anatolian-kilims](https://www.kaggle.com/datasets/fatmanurkaragz/motifin-dili-anatolian-kilims).
+Kayıtlar repoda izlenir:
 
 | Dosya | İçerik |
 |---|---|

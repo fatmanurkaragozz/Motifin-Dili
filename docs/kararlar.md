@@ -611,4 +611,11 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
     - Kaggle not defteri başlığı en çok 50 karakter.
     - Sentetik köşeler, kaynak görselin `(w-1, h-1)` piksel köşelerinin izdüşümüdür; karta yazıldı.
     - `kose_gorunur` metin olarak okunmalı ("0000" sayı olarak okunursa 0'a düşer).
+- **Yayın tamamlandı (2026-12-06):**
+  - Kullanıcı telefonunu doğruladı; not defteri herkese açık olarak yeniden gönderildi ve Kaggle'da hatasız çalıştı.
+  - Kart (yalnız açıklama), not defteri bağlantısı ve sentetik köşe kuralıyla `metadata --update` ile güncellendi.
+  - Veri setinin yeni sürümü bilerek yüklenmedi: kaynak ve toplama yöntemi bilgisi sürüme bağlı; yeni sürüm,
+    kullanıcının web'den girdiği "Collection Methodology" metnini silebilirdi. Bu yüzden veri setindeki
+    README.md dosyası sürüm 2'deki hâlinde kaldı (köşe kuralı ve not defteri bağlantısı yalnız sayfada).
+  - README'ye Kaggle rozeti ve bağlantıları, rapora (sonuç bölümü) Kaggle bağlantısı eklendi.
 
