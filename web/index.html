@@ -11,6 +11,7 @@
 <header class="ust">
   <h1><span class="logo" aria-hidden="true">◆</span> Motifin Dili <small>Sanal Kilim Müzesi</small></h1>
   <nav>
+    <button id="btn-hakkinda" class="dugme ikincil" type="button" aria-label="Hakkında"><span class="uzun">Hakkında</span><span class="kisa" aria-hidden="true">i</span></button>
     <button id="btn-liste" class="dugme ikincil" type="button" aria-pressed="false">Liste</button>
     <button id="btn-yorumlat" class="dugme" type="button"><span class="uzun">Kilimini&nbsp;</span>yorumlat</button>
   </nav>
@@ -25,6 +26,34 @@
     <button id="btn-sonraki" class="yuvarlak" type="button" aria-label="Sonraki kilim">›</button>
   </div>
 </main>
+
+<section id="giris" class="giris" hidden role="dialog" aria-modal="true" aria-labelledby="giris-baslik">
+  <div class="giris-kart">
+    <svg class="giris-bant" aria-hidden="true">
+      <defs><pattern id="baklava" width="56" height="14" patternUnits="userSpaceOnUse">
+        <path d="M0 7 L7 0 L14 7 L7 14 Z" fill="#a3361f"/><path d="M14 7 L21 0 L28 7 L21 14 Z" fill="#c9a45c"/>
+        <path d="M28 7 L35 0 L42 7 L35 14 Z" fill="#d9cdb8"/><path d="M42 7 L49 0 L56 7 L49 14 Z" fill="#3d5a6c"/>
+      </pattern></defs>
+      <rect width="100%" height="14" fill="url(#baklava)"/>
+    </svg>
+    <p class="giris-ust">Anadolu Kilimleri Sanal Müzesi</p>
+    <h2 id="giris-baslik">Motifin Dili</h2>
+    <p class="giris-oz">Anadolu'da kilim, çoğu zaman kadınların elinde dokundu. Desenler kâğıda çizilmeden,
+      annelerden ve büyükannelerden öğrenilerek kuşaktan kuşağa aktarıldı.</p>
+    <p>Kaynaklara göre dokuyucular sevgiyi, evlilik dileğini, bereket umudunu, kötülükten duydukları korkuyu ve
+      ailelerini koruma isteklerini motiflere döktü: bir muska, bir göz, bir su yolu, bir hayat ağacı.
+      Kilimi okumak, sözle anlatılmayanı ilmekle anlatan bu kadınları anlamanın bir yoludur.</p>
+    <p>Bu müzede kilim fotoğrafları görüntü işleme yöntemleriyle düzleştirilir, renkleri ve motifleri çıkarılır.
+      Her motif için kaynaklarda geçen yorumlar kaynağıyla birlikte gösterilir. Bunlar kesin anlamlar değildir;
+      aynı motif yöreden yöreye, dokuyandan dokuyana başka bir şey anlatabilir.</p>
+    <button id="btn-gir" class="dugme buyuk" type="button">Müzeye gir</button>
+    <p class="kucuk giris-ipucu">Sürükle: etrafa bak · Kilime dokun: yanına git · Kendi kilimini sağ üstteki
+      "yorumlat" düğmesiyle yorumlatabilirsin.</p>
+    <p class="kucuk giris-kaynak">Kaynaklar: Ünal (2009), Oyman (2019), T.C. Kültür ve Turizm Bakanlığı Kültür Portalı.
+      Kilim fotoğrafları Wikimedia Commons'tandır; yazar ve lisansları her kilimin altında yazar.
+      YMH463 Görüntü İşleme dönem projesi.</p>
+  </div>
+</section>
 
 <section id="liste" class="liste" hidden aria-label="Kilim listesi">
   <div id="liste-izgara" class="izgara"></div>

@@ -48,8 +48,11 @@ button, input, label { font: inherit; }
 .ust h1 small { font-weight: 400; color: var(--metin-2); margin-left: 4px; }
 .logo { color: var(--vurgu); }
 .ust nav { display: flex; gap: 8px; flex-shrink: 0; }
+.kisa { display: none; font-weight: 700; font-family: Georgia, serif; font-style: italic; }
 @media (max-width: 520px) {
   .ust h1 small, .uzun { display: none; }
+  .kisa { display: inline; }
+  #btn-hakkinda { min-width: 40px; padding: 6px 0; }
   .ust { padding-left: 12px; padding-right: 12px; }
   .ust nav .dugme { padding: 6px 10px; }
 }
@@ -146,6 +149,33 @@ button, input, label { font: inherit; }
 .kaynak { color: var(--metin-2); font-size: 12px; }
 .uyari { font-size: 12px; color: var(--metin-2); border-left: 3px solid var(--kutu); padding: 6px 10px; margin: 14px 0 0; background: var(--yuzey-2); border-radius: 0 8px 8px 0; }
 .rozet { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--yuzey-2); color: var(--metin-2); margin-left: 6px; vertical-align: middle; }
+
+/* Giriş kartı */
+.giris {
+  position: fixed; inset: var(--ust-yukseklik) 0 0 0; z-index: 25; display: flex; justify-content: center;
+  align-items: flex-start; padding: 16px; background: rgba(20, 14, 10, .62); backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+.giris-kart {                                   /* margin:auto → sığarsa ortada, sığmazsa üstten kaydırılır */
+  margin: auto 0; flex-shrink: 0;
+  width: min(100%, 620px); background: var(--yuzey); color: var(--metin); border-radius: 16px;
+  padding: 0 28px 24px; box-shadow: var(--golge); text-align: center; overflow: hidden;
+  border: 1px solid var(--cizgi);
+}
+.giris-bant { display: block; width: calc(100% + 56px); height: 14px; margin: 0 -28px 20px; }
+.giris-ust { margin: 0; text-transform: uppercase; letter-spacing: .18em; font-size: 12px; color: var(--metin-2); }
+.giris h2 { margin: 4px 0 14px; font: 600 38px/1.1 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: var(--metin); }
+.giris p { margin: 0 0 12px; text-align: left; }
+.giris-oz { font-size: 17px; line-height: 1.55; }
+.giris .dugme { margin: 8px 0 12px; }
+.giris-ipucu, .giris-kaynak { text-align: center !important; }
+.giris-kaynak { margin-bottom: 0 !important; }
+@media (max-width: 520px) {
+  .giris-kart { padding: 0 18px 18px; }
+  .giris-bant { width: calc(100% + 36px); margin: 0 -18px 16px; }
+  .giris h2 { font-size: 30px; }
+  .giris-oz { font-size: 16px; }
+}
 
 /* Kilimini yorumlat */
 .kip { position: fixed; inset: 0; z-index: 30; background: rgba(20, 16, 13, .55); display: grid; place-items: center; }

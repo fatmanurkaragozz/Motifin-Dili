@@ -46,6 +46,31 @@ const additive = (map, color, opacity) => new THREE.MeshBasicMaterial({
   map, color, opacity, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
 });
 
+// Giriş tabelası: koyu ahşap plaka, altın çerçeve, kilim baklavası şeritleri, başlık ve alt başlık
+function signTexture(title, subtitle) {
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 520;
+  const g = c.getContext('2d');
+  g.fillStyle = '#24180f'; g.fillRect(0, 0, c.width, c.height);
+  g.strokeStyle = '#c9a45c'; g.lineWidth = 6; g.strokeRect(22, 22, c.width - 44, c.height - 44);
+  const band = (y) => {                                  // kilim baklavası şeridi
+    const colors = ['#a3361f', '#c9a45c', '#e8dcc6', '#3d5a6c'];
+    for (let i = 0, x = 60; x < c.width - 60; x += 56, i++) {
+      g.fillStyle = colors[i % colors.length];
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 22, y - 16); g.lineTo(x + 44, y); g.lineTo(x + 22, y + 16); g.closePath(); g.fill();
+    }
+  };
+  band(66); band(c.height - 66);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  if ('letterSpacing' in g) g.letterSpacing = '18px';
+  g.fillStyle = '#ecd9ad'; g.font = '600 168px Georgia, "Times New Roman", serif';
+  g.fillText(title, c.width / 2, 222);
+  if ('letterSpacing' in g) g.letterSpacing = '10px';
+  g.fillStyle = '#c9a45c'; g.font = '500 58px Georgia, "Times New Roman", serif';
+  g.fillText(subtitle, c.width / 2, 362);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function labelTexture(title, line2) {
   const c = document.createElement('canvas'); c.width = 768; c.height = 192;
   const g = c.getContext('2d');
@@ -75,6 +100,7 @@ export class Museum {
     this._layout();
     this._buildRoom();
     this._buildKilims();
+    this._buildSign();
     this.resize();
   }
 
@@ -124,7 +150,7 @@ export class Museum {
       new THREE.MeshBasicMaterial({ map: floorTex, color: '#8f7d6c' }));   // loş zemin
     floor.rotation.x = -Math.PI / 2; floor.name = 'zemin';
     this.floor = floor; this.scene.add(floor);
-    const H = this.H = 3.6;
+    const H = this.H = 4.4;                                          // yüksek galeri tavanı (tabela için yer)
     const ceil = new THREE.Mesh(new THREE.PlaneGeometry(this.X, this.Z), new THREE.MeshBasicMaterial({ color: '#1d1814' }));
     ceil.rotation.x = Math.PI / 2; ceil.position.y = H; this.scene.add(ceil);
     const wall = (w, color, x, z, ry) => {
@@ -205,6 +231,22 @@ export class Museum {
       plate.position.set(Math.min(p.w / 2 - 0.36, 0.6), -p.h / 2 - 0.22, 0); g.add(plate);
       this.scene.add(g);
     });
+  }
+
+  /** Ön (kuzey) duvarda, kilimlerin üstünde giriş tabelası; girişte ilk görülen yer. */
+  _buildSign() {
+    // Kilimlerin üstü ile tavan arasındaki boşluğa sığdır (en yüksek ön duvar kiliminin 10 cm üstünden başlar)
+    const topOfKilims = Math.max(...this.placements.filter((p) => p.n[1] === 1).map((p) => CENTER_Y + p.h / 2), 2.4);
+    const avail = this.H - 0.15 - (topOfKilims + 0.1);
+    const h = Math.max(0.5, Math.min(avail, Math.min(6.0, this.X - 1.2) * 520 / 2048));
+    const w = h * 2048 / 520;
+    const y = topOfKilims + 0.1 + h / 2;
+    const z = -this.Z / 2 + 0.025;
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.5, h * 2.6), additive(glowTexture(), '#d6a868', 0.5));
+    halo.position.set(0, y, z - 0.005); this.scene.add(halo);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({
+      map: signTexture('MOTİFİN DİLİ', 'ANADOLU KİLİMLERİ SANAL MÜZESİ') }));
+    sign.position.set(0, y, z); this.scene.add(sign);
   }
 
   /** Bir kilimin önünde durulacak yer ve bakış açısı. */

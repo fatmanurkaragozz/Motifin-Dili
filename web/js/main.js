@@ -60,6 +60,20 @@ $('btn-liste').addEventListener('click', () => toggleList($('liste').hidden));
 const upload = new Upload({ onOpen: closePanel });
 $('btn-yorumlat').addEventListener('click', () => upload.open());
 
+// Giriş kartı: ilk açılışta gösterilir (bu tarayıcıda bir kez "Müzeye gir" denince bir daha kendiliğinden açılmaz);
+// "Hakkında" ile her zaman açılabilir. Tarayıcı depolaması yoksa her açılışta gösterilir.
+const GIRIS_KEY = 'motifin-dili-giris-goruldu';
+function showIntro() { closePanel(); $('giris').hidden = false; $('btn-gir').focus(); }
+function hideIntro() {
+  $('giris').hidden = true;
+  try { localStorage.setItem(GIRIS_KEY, '1'); } catch { /* depolama kapalı: sorun değil */ }
+}
+$('btn-gir').addEventListener('click', hideIntro);
+$('btn-hakkinda').addEventListener('click', showIntro);
+$('giris').addEventListener('keydown', (e) => e.key === 'Escape' && hideIntro());
+function introSeen() { try { return localStorage.getItem(GIRIS_KEY) === '1'; } catch { return false; } }
+if (!introSeen() && !location.hash.includes('k=') && !location.hash.includes('salon')) showIntro();   // #salon: kartı atla
+
 function loop(prev) {
   requestAnimationFrame((now) => {
     const dt = Math.min(0.05, (now - prev) / 1000);
