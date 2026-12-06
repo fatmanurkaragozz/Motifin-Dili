@@ -251,10 +251,18 @@ RESOURCES = [
 ]
 
 
+SOURCES = ("Wikimedia Commons (https://commons.wikimedia.org): categories on Turkish/Anatolian kilims "
+           "(e.g. \"Turkish kilims\") and keyword searches. 128 photographs; author and licence of every file are "
+           "listed in CREDITS.csv. Synthetic images were generated from these photos with the project code: "
+           "https://github.com/fatmanurkaragozz/Motifin-Dili")
+
+
 def kaggle_metadata(card: str, kullanici: str) -> dict:
+    # Not: "kaggle datasets metadata --update" dosya/sütun açıklamalarını (resources) yol adıyla eşler; zip içindeki
+    # CSV'ler için de çalışır. Yeni sürüm yüklemek bu açıklamaları sıfırlar: sürümden sonra --update yeniden çalıştırılır.
     return {"title": TITLE, "subtitle": SUBTITLE, "id": f"{kullanici}/motifin-dili-anatolian-kilims",
             "isPrivate": True, "licenses": [{"name": "CC-BY-SA-4.0"}], "keywords": KEYWORDS,
-            "resources": RESOURCES, "description": card}
+            "userSpecifiedSources": SOURCES, "resources": RESOURCES, "description": card}
 
 
 def counts(plan: dict) -> dict:
