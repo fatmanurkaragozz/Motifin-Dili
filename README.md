@@ -13,6 +13,8 @@ fotoğraf → sahne ayrıştırma (çoklu kilim) → perspektif düzeltme → Ga
 
 Sonuçlar: [docs/sonuclar.md](docs/sonuclar.md) · Yöntem kararları: [docs/kararlar.md](docs/kararlar.md)
 
+Uygulama: web ve mobilde gezilebilen **sanal kilim müzesi** + kendi fotoğrafını yorumlatma (bkz. aşağıda).
+
 ## Kurulum
 
 Python 3.11+ gerekir (geliştirme 3.14 ile yapıldı).
@@ -58,6 +60,22 @@ Seçenekler:
 Perspektif modları: **A** dört köşe bulundu, homografi uygulandı. **C** köşe bulunamadı (kısmi
 fotoğraf): dokuma yönüne göre döndürüldü. Kullanılan mod `perspektif.json` içinde yazar.
 
+## Sanal kilim müzesi (web + mobil)
+
+```bash
+python scripts/export_museum.py                        # müze verisi: web/data/ (görseller git dışında)
+uvicorn server.app:app --host 127.0.0.1 --port 8000    # yalnız bu bilgisayar: http://127.0.0.1:8000
+uvicorn server.app:app --host 0.0.0.0 --port 8000      # telefon için (aynı Wi-Fi): http://<bilgisayar-IP>:8000
+```
+
+- 3D salonda 21 Commons kilimi (elle kontrol edilmiş motif etiketleriyle). Sürükle: bak · dokun/tıkla: kilime
+  git · WASD/oklar: yürü. Kilime yaklaşınca panel açılır: fotoğraf, motifler, dijital çizim, palet, kaynaklı
+  "Bu kilimde anlatılanlar" ve CC BY-SA atfı. `#k=<kilim_id>` doğrudan bir kilimi açar.
+- "Kilimini yorumlat": fotoğraf yükle ya da çek → köşeleri düzelt → işlem hattı sonucu. Giriş yok; yüklenen
+  görsel en geç 15 dakikada silinir; en çok 10 MB / 50 MP.
+- Anlatı yalnız bilgi tabanındaki kaynaklı yorumlardan kurulur (`src/narrative.py`); dil modeli kullanılmaz.
+- Sunucu `0.0.0.0` ile açıldığında aynı ağdaki herkes erişebilir; sunumdan sonra kapatın.
+
 ## Veri seti
 
 Görseller git'e alınmaz (telif ve boyut; bkz. `docs/kararlar.md` K-001). Kayıtlar izlenir:
@@ -67,9 +85,9 @@ Görseller git'e alınmaz (telif ve boyut; bkz. `docs/kararlar.md` K-001). Kayı
 | `kilim_dataset/metadata.csv` | 148 görsel: kaynak, lisans, tür (`frontal`/`oblique`/`kismi`), bölge, `kilim_grubu` |
 | `kilim_dataset/candidates/` | Commons aday listeleri, eleme ve seçim kayıtları |
 | `kilim_dataset/annotations/corners_*.csv` | Elle doğrulanmış kilim köşeleri |
-| `kilim_dataset/annotations/motifler.csv` | Motif kutuları (15 kilim, 245 kutu, 13 sınıf) |
+| `kilim_dataset/annotations/motifler.csv` | Motif kutuları (21 kilim, 503 kutu, 13 sınıf) |
 | `kilim_dataset/synthetic/*_index.csv` | Sentetik görsellerin homografisi, köşeleri, tohumu |
-| `data/bilgi_tabani.json` | 21 motif, kaynaklı yorumlar (doğrudan / ikincil atıf) |
+| `data/bilgi_tabani.json` | 21 motif, 62 kaynaklı yorum (16 doğrudan, 46 ikincil atıf), 7 tema |
 
 128 görsel Wikimedia Commons'tan (CC BY-SA 4.0 / 3.0, kamu malı), 20 görsel satıcı sitesinden alınan
 ekran görüntüsüdür. Satıcı görsellerinin lisansı belirsizdir: yalnız iç ölçümde kullanılır, sentetik veriye
@@ -104,7 +122,9 @@ python scripts/eval_morphology.py
 
 # 5) Motif tanıma: etiketleme (repoda hazır) → eğitim + gruplanmış CV → outputs/model/
 python scripts/label_motifs.py
-python scripts/train_motifs.py
+python scripts/train_motifs.py                                   # işlem hattının modeli (klasik)
+python scripts/download_templates.py                             # Commons motif çizimleri (onaylı indirme)
+python scripts/train_motifs.py --oznitelik klasik,dinov2,birlesik [--cogaltma] [--sablon]   # karşılaştırma
 
 # 6) Toplu koşu ve paneller
 OMP_NUM_THREADS=3 nice -n 15 python scripts/batch_run.py     # outputs/toplu_ozet.csv
@@ -112,7 +132,14 @@ python scripts/make_panels.py kilim_dataset/oblique/commons_145591822.jpg:uu_145
 
 # 7) Kaggle paketi (yükleme yapmaz)
 python scripts/export_kaggle.py
+
+# 8) Sanal müze verisi ve rapor şekilleri
+python scripts/export_museum.py
+python scripts/report_figures.py
 ```
+
+DINOv2 karşılaştırması `torch`/`timm` ile ilk çalıştırmada model ağırlıklarını Hugging Face'ten indirir (~88 MB);
+işlem hattının varsayılanı klasik özniteliklerdir ve bunlara ihtiyaç duymaz.
 
 Uzun ölçümler makineyi ısıtabilir; `OMP_NUM_THREADS=3 nice -n 15` ile çekirdek sayısını sınırlayın.
 
@@ -121,15 +148,20 @@ Uzun ölçümler makineyi ısıtabilir; `OMP_NUM_THREADS=3 nice -n 15` ile çeki
 ```bash
 python -m tests.test_frequency_quantize
 python -m tests.test_morphology_reconstruct
+python -m tests.test_narrative
+python -m tests.test_server
+python -m tests.test_deep_features      # torch + timm gerekir
 ```
 
 ## Klasör yapısı
 
 | Klasör | İçerik |
 |---|---|
-| `src/` | Aşama modülleri: `scene`, `perspective`, `corner_ui`, `frequency`, `quantize`, `morphology`, `motifs`, `knowledge`, `reconstruct`, `synthetic` |
+| `src/` | Aşama modülleri: `scene`, `perspective`, `corner_ui`, `frequency`, `quantize`, `morphology`, `motifs`, `knowledge`, `narrative`, `reconstruct`, `synthetic`, `deep_features` (karşılaştırma) |
+| `server/` | Sanal müze ve yükleme API'si (FastAPI) |
+| `web/` | Müze arayüzü (HTML/CSS/JS, Three.js yerel kopya); `web/data/kilims.json` |
 | `scripts/` | Veri toplama, etiketleme, sentetik veri, ölçüm, toplu koşu ve dışa aktarım |
-| `kilim_dataset/` | `raw/` (orijinaller, değiştirilmez), `frontal/`, `oblique/`, `kismi/`, `crops/`, `synthetic/`, `annotations/`, `candidates/` |
+| `kilim_dataset/` | `raw/` (orijinaller, değiştirilmez), `frontal/`, `oblique/`, `kismi/`, `crops/`, `synthetic/`, `annotations/`, `candidates/`, `sablonlar/` |
 | `data/` | `bilgi_tabani.json` |
 | `docs/` | `kararlar.md`, `sonuclar.md`, `kaggle_veri_karti.md` |
 | `outputs/` | Aşama çıktıları, `eval/` ölçümleri, `model/`, `toplu/` (git'e alınmaz) |

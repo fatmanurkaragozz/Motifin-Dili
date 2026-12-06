@@ -16,7 +16,7 @@ Tüm ölçümlerin tek yerde özeti (2026-12-05). Her bölümün altında sayıl
 - Commons lisansları: CC BY-SA 4.0 (117), kamu malı (6), CC BY-SA 3.0 (5).
 - Sentetik: 53 Commons frontal kilimden 265 görsel (kaynak başına 2 `tam`, 1 `kismi_kenar`, 1 `orta`,
   1 `zor_arka_plan`) ve 25 çoklu sahne (62 kilim). Satıcı görselleri sentetiğe kaynak olmaz.
-- Elle doğruluk: 53 frontal + 21 oblique köşe kaydı; 15 kilimde 245 motif kutusu.
+- Elle doğruluk: 53 frontal + 21 oblique köşe kaydı; 21 kilimde 503 motif kutusu.
 - Met Müzesi verisi kullanılmadı (K-015).
 
 ## 2. Perspektif düzeltme (K-017)
@@ -96,72 +96,89 @@ Doğru köşelerle yeniden çizim kaynağa çok yakın. Asıl hata kaynağı kö
 
 Kaynak: `outputs/eval/ozet_morfoloji.json` (`scripts/eval_morphology.py`).
 
-## 5. Motif tanıma (K-020)
+## 5. Motif tanıma (K-020, K-024, K-026)
 
-**Veri.** 15 kilim, 245 motif kutusu (155'i Claude önerisi olup kullanıcı kontrolünden geçti, 90'ı
-kullanıcının çizdiği), 490 negatif aday. Değerlendirme: kilim grubuna göre gruplanmış 5 katlı çapraz
-doğrulama. Aynı kilimin kutuları aynı katta kalır.
+**Veri.** 21 kilim, 503 motif kutusu, 900 negatif aday. Etiketler iki turda oluştu: Claude önerdi, kullanıcı
+kontrol etti (1. tur 15 kilim: 155/160 öneri kabul, 90 kullanıcı kutusu; 2. tur 6 kilim: 80/89 kabul, 9 sınıf
+düzeltmesi, 169 kullanıcı kutusu). Değerlendirme: kilim grubuna göre gruplanmış 5 katlı çapraz doğrulama;
+aynı kilimin farklı fotoğrafları (S3, S7, S8) aynı grupta. Tek kilimde kalan ve ölçülemeyen sınıf: haç.
+12 sınıf ölçüldü.
 
-Yalnız tek kilimde görülen 5 sınıf ölçülemedi: akrep, elibelinde, haç, muska, su yolu. Tür ölçümü kalan
-8 sınıfta yapıldı.
-
-| Model | Doğruluk | Makro-F1 |
-|---|---|---|
-| Çoğunluk sınıfı tabanı | %23,1 | 0,047 |
-| **k-NN (k=3, varsayılan)** | %51,4 | **0,416** |
-| SVM (RBF) | %52,4 | 0,337 |
-
-| Sınıf | Kutu | Kilim | F1 k-NN | F1 SVM |
+| Öznitelik ve model | Doğruluk | Makro-F1 | Motif kesinliği | Motif duyarlılığı |
 |---|---|---|---|---|
-| göz | 48 | 5 | 0,81 | 0,78 |
-| el, parmak, tarak | 47 | 8 | 0,63 | 0,73 |
-| küpe | 19 | 2 | 0,61 | 0,53 |
-| kurt ağzı | 22 | 4 | 0,52 | 0,47 |
-| hayat ağacı | 12 | 3 | 0,47 | 0 |
-| yıldız | 7 | 2 | 0,29 | 0,18 |
-| çengel | 39 | 4 | 0 | 0 |
-| koçboynuzu | 14 | 2 | 0 | 0 |
+| Çoğunluk tabanı | %17,3 | 0,03 | – | – |
+| **Klasik, k-NN (işlem hattı)** | %37,4 | 0,31 | 0,62 | 0,61 |
+| Klasik, SVM | %39,6 | 0,29 | 0,77 | 0,34 |
+| Klasik + çoğaltma, k-NN | %38,4 | 0,33 | 0,50 | 0,81 |
+| Klasik + şablon, k-NN | %38,4 | 0,32 | 0,61 | 0,63 |
+| DINOv2, k-NN | %34,0 | 0,29 | 0,68 | 0,59 |
+| Birleşik, k-NN | %37,8 | 0,34 | 0,68 | 0,70 |
+| Birleşik + çoğaltma, k-NN | %39,6 | 0,38 | 0,59 | 0,85 |
 
-- Tespit ("motif mi?"): k-NN kesinlik 0,59, duyarlılık 0,55. SVM kesinlik 0,85, duyarlılık 0,21.
-  İşlem hattında dengeli olduğu için k-NN kullanılıyor (güven eşiği 0,5, NMS 0,3).
-- Aday kapsaması: etiket kutularının %57'si IoU ≥ 0,5, %85'i IoU ≥ 0,3 ile bir aday bölgeyle yakalanıyor.
-  Yani hatanın bir kısmı sınıflandırıcıdan değil, aday bölge çıkarımından geliyor.
+- DINOv2 (hazır eğitilmiş ağ, yalnız öznitelik) tek başına klasiği geçmedi; birleşim küçük bir artış verdi.
+- Çoğaltma (eğitim katında aynalama + 180°) makro-F1'i ve duyarlılığı artırıyor, kesinliği düşürüyor.
+- Commons çizim şablonları (yalnız eğitim) ölçüm gürültüsü düzeyinde katkı (+0,01).
+- 15 kilim / 8 sınıftaki eski ölçüm (%51,4, taban %23,1) bununla doğrudan karşılaştırılamaz.
 
-Kaynak: `outputs/eval/ozet_motif.json`, `motif_karisiklik_{knn,svm}.png` (`scripts/train_motifs.py`).
+| Sınıf | Kutu | Kilim | F1 klasik k-NN | F1 birleşik k-NN |
+|---|---|---|---|---|
+| göz | 49 | 6 | 0,61 | 0,59 |
+| küpe | 86 | 5 | 0,52 | 0,54 |
+| akrep | 44 | 5 | 0,51 | 0,48 |
+| el, parmak, tarak | 80 | 13 | 0,45 | 0,53 |
+| muska | 9 | 2 | 0,43 | 0,43 |
+| kurt ağzı | 25 | 5 | 0,41 | 0,11 |
+| hayat ağacı | 24 | 5 | 0,41 | 0,40 |
+| su yolu | 4 | 2 | 0,29 | 0,80 |
+| koçboynuzu | 81 | 4 | 0,09 | 0,12 |
+| yıldız | 37 | 3 | 0 | 0,05 |
+| çengel | 41 | 5 | 0 | 0 |
+| elibelinde | 17 | 2 | 0 | 0 |
 
-## 6. Bilgi tabanı (K-021)
+- Aday kapsaması: etiket kutularının %58'i IoU ≥ 0,5, %83'ü IoU ≥ 0,3 ile bir adayla yakalanıyor.
 
-21 motif, 33 yorum. 7 yorum doğrudan okunan kaynaktan (Kültür Portalı 6, Ünal 2009 sunumu 1). 26 yorum ikincil atıf (Erbek, *Kilim Catalogue No. 1*;
-Hull 1993, Özyurt, kilim.com; Wikipedia üzerinden): künye ve sayfa birincil kaynaktan doğrulanmalı.
-26 ikincil atıf Wikipedia metniyle tek tek karşılaştırıldı (2026-12-05): yıldız yorumunun kaynağı Erbek değil
-kilim.com olarak düzeltildi; tarak, haç, sandık ve ejder yorumları sayfa metnine uyduruldu.
-Kaynaksız yorum yok.
+Kaynak: `outputs/eval/ozet_motif*.json`, `motif_karsilastirma*.csv`
+(`scripts/train_motifs.py --oznitelik klasik,dinov2,birlesik [--cogaltma] [--sablon]`).
 
-Kaynak: `data/bilgi_tabani.json`, `src/knowledge.py:verification_report`.
+## 6. Bilgi tabanı (K-021, K-023, K-024)
+
+21 motif, 62 yorum, 7 tema. 16 yorum doğrudan okunan kaynaktan: Kültür Portalı (6), Oyman 2019 (9),
+Ünal 2009 (1). 46 yorum ikincil atıf: Erbek, Hull, Özyurt, kilim.com (Wikipedia üzerinden), Alp 2000
+(Oyman üzerinden); künye ve sayfa birincil kaynaktan doğrulanmalı. Kaynak denetiminde Erbek'in yılı (1998 →
+1990) ve yıldız yorumunun kaynağı (Erbek → kilim.com) düzeltildi. Kaynaksız yorum yok.
+
+Kaynak: `data/bilgi_tabani.json`, `src/knowledge.py:verification_report`, `src/narrative.py`.
 
 ## 7. Toplu koşu (148 görsel)
 
-0 hata. Görsel başına medyan 3,0 sn, toplam 7,2 dk (3 çekirdek).
+0 hata. Görsel başına medyan 2,9 sn, toplam 7,2 dk (3 çekirdek).
 
-| Tür | Mod A (köşe bulundu) | Mod C (döndürme) |
-|---|---|---|
-| frontal (61) | 42 | 19 |
-| oblique (21) | 10 | 11 |
-| kismi (66) | 9 | 57 |
+| Tür | Mod A (köşe bulundu) | Mod C (döndürme) | Motif tespiti (medyan) |
+|---|---|---|---|
+| frontal (61) | 42 | 19 | 91 |
+| oblique (21) | 10 | 11 | 102 |
+| kismi (66) | 9 | 57 | 77 |
 
 - 2 fotoğrafta birden fazla kilim bulundu (2 ve 3 kilim).
-- Görsel başına medyan 72 motif tespiti. Toplam 11 006 tespitin %37'si "göz": sınıflandırıcı göz sınıfına
-  kayıyor. Bu sayılar doğruluk değil, yalnız dağılımdır; gerçek fotoğraflarda motif etiketi yok.
-- Mod A sonuçlarının ne kadarının doğru köşe olduğu bu koşuda ölçülmedi (bkz. bölüm 2).
+- Toplam 13 088 tespitin %28'i koçboynuzu: sınıflandırıcı en çok etiketi olan ama en az genellenen sınıfa
+  kayıyor (15 kilimlik modelde aynı yanlılık göz sınıfındaydı). Bu sayılar doğruluk değil, yalnız dağılımdır.
+- Mod ve renk sayısı seçimleri motif modeli değiştiğinde değişmedi (148 görselde aynı).
 
-Kaynak: `outputs/toplu_ozet.csv` (`scripts/batch_run.py`).
+Kaynak: `outputs/toplu_ozet.csv` (`scripts/batch_run.py --yeniden`).
 
-## 8. Başlıca sınırlamalar
+## 8. Sanal müze (K-025)
+
+Yerel FastAPI sunucusu + Three.js arayüzü; 21 kilimlik 3D salon, yaklaşınca açılan panel (fotoğraf, motif
+kutuları, dijital çizim, palet, kaynaklı anlatı, atıf), "kilimini yorumlat" (yükleme → köşe düzeltme → işlem
+hattı). Testler: `tests/test_server.py` (6), `tests/test_narrative.py` (9), `tests/test_deep_features.py` (4).
+
+## 9. Başlıca sınırlamalar
 
 - Gerçek fotoğrafta otomatik köşe bulma zayıf (bağımsız alt kümede ~%26). Desenli ve kilime benzer
   renkli zeminlerde maske kilimi zeminden ayıramıyor.
-- Motif verisi küçük (15 kilim). 5 sınıf ölçülemedi; çengel ve koçboynuzu hiç tanınmadı.
-- Motif etiketlerinin %63'ü Claude önerisi olarak başladı. Kullanıcı kontrol etti, ama etiketlemede
-  öneriye doğru bir yanlılık olabilir.
+- Motif verisi küçük (21 kilim). Haç ölçülemedi; koçboynuzu, çengel, elibelinde ve yıldız neredeyse hiç
+  tanınmıyor. Hazır eğitilmiş ağ öznitelikleri de bunu çözmedi; sorun daha çok veri azlığı ve sınıf içi çeşitlilik.
+- Motif etiketlerinin %47'si Claude önerisi olarak başladı ve kullanıcı uzman değil.
+  Kullanıcı her kutuyu kontrol etti, ama etiketlerde öneriye doğru bir yanlılık olabilir (en önemli geçerlilik sınırlaması).
 - Bölge bilgisi çoğu görselde belirsiz; bölgeye göre yorum ayrımı sınırlı.
 - Bilgi tabanındaki yorumların çoğu ikincil atıf; kütüphanede doğrulanmalı.

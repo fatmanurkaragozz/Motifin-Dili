@@ -49,6 +49,15 @@ def clean_title(file_name: str) -> str:
     return t[:1].upper() + t[1:]
 
 
+def clean_author(name: str) -> str:
+    """Commons yazar alanındaki tekrarı giderir ("Unknown artist Unknown artist" → "Unknown artist")."""
+    words = name.split()
+    half = len(words) // 2
+    if len(words) % 2 == 0 and half and words[:half] == words[half:]:
+        return " ".join(words[:half])
+    return name.strip()
+
+
 def kilim_ids() -> list[str]:
     status = {r["id"]: r["durum"] for r in read_csv_rows(DATASET_DIR / "annotations" / "motifler_durum.csv")}
     return sorted(i for i, d in status.items() if d == "tamam" and i.startswith("commons_"))
@@ -73,7 +82,7 @@ def export_one(kid: str, meta: dict, cand: dict, boxes: list[dict], kb: dict, tm
     return {
         "id": kid,
         "baslik": clean_title(c["dosya_adi"]),
-        "atif": {"yazar": c["yazar"], "lisans": meta["lisans"], "lisans_url": c["lisans_url"],
+        "atif": {"yazar": clean_author(c["yazar"]), "lisans": meta["lisans"], "lisans_url": c["lisans_url"],
                  "kaynak_url": meta["kaynak_url"], "dosya_adi": c["dosya_adi"]},
         "bolge": meta["bolge"], "tur": meta["tur"],
         "boyut": [W, H],
