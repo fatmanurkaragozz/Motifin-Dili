@@ -530,3 +530,22 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
 - **İşlem hattı varsayılanı:** klasik (çoğaltmasız) kalır; diğerleri `--motif-oznitelik` ile seçilebilir.
 - Not: scikit-learn 1.9 `SVC(probability=True)` için gelecek sürümde kaldırılacak uyarısı veriyor; sonuçlar
   değişmesin diye şimdilik dokunulmadı.
+
+### K-025 · 2026-12-06 · Sanal kilim müzesi demosu
+- Yerel çalışan FastAPI sunucusu + derleme gerektirmeyen web arayüzü (Three.js 0.170.0 yerel kopya).
+  3D tek salon (21 kilim, elle kontrol edilmiş etiketler), yaklaşınca açılan panel (fotoğraf / motifler /
+  dijital çizim / palet, kaynaklı anlatı, CC BY-SA atıf), liste görünümü yedeği, "kilimini yorumlat"
+  (yükleme → köşe önerisi → elle düzeltme → işlem hattı). Giriş yok; yüklenen görsel 15 dk içinde silinir.
+- Anlatı yalnız bilgi tabanındaki yorumların aynısından kurulur (src/narrative.py); dil modeli yok.
+- Ambiyans: koyu tavan, spot rayları, ışık huzmesi ve haleler; ışık eklemeli dokularla taklit edilir.
+- Yükleme alanı ve işlem hattı modeli: klasik (kullanıcı kararı, 2026-12-06).
+
+### K-026 · 2026-12-06 · Motif şablonları (Commons çizimleri)
+- 18 Commons "Kilim motifs" çizimi indirildi (13 CC BY-SA 4.0, 5 kamu malı; kilim_dataset/sablonlar/,
+  atıf sablonlar.csv). Bir dosya kilim fotoğrafı olduğu için çıkarıldı; çizimler otomatik olarak 30 varyanta
+  bölündü (iç içe parçalar atılır; bitişik dört figür eşit sütunlara bölünür).
+- Şablonlar yalnız eğitim katına eklenir, hiçbir zaman teste girmez (`train_motifs.py --sablon`).
+- Sonuç (klasik, k-NN): doğruluk %37,4 → %38,4, makro-F1 0,309 → 0,318; koçboynuzu F1 0,09 → 0,14;
+  yıldız, elibelinde, çengel 0'da kaldı. Kazanç ölçüm gürültüsü düzeyinde: siyah-beyaz çizimler dokuma
+  motiflerinden çok farklı (alan farkı). İşlem hattı varsayılanı şablonsuz klasik kalır; sonuç raporda
+  karşılaştırma olarak verilir.
