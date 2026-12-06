@@ -499,3 +499,34 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   eklendi: "bazı araştırmacılar ana tanrıçanın karşılığı sayar" (slayt 35), `dogrulama: dogrudan`. Bilgi tabanı:
   21 motif, 33 yorum (7 doğrudan, 26 ikincil). Rapora [25] eklendi. Davies (2000) ve Taşkıran (yayımlanmamış
   metin, ~2006) denetlendi; projede kullanılmıyor.
+
+### K-024 · 2026-12-06 · Motif verisinin büyütülmesi, doğrudan kaynak ve derin öğrenme karşılaştırması
+- **Etiket (A2):** Claude 6 kilimde 89 öneri kutusu çizdi (kaba kutu + kullanıcının önceki etiketlerinden
+  çıkarılan sınıf örnekleriyle tutarlılık kontrolü). Kullanıcı 80'ini kabul etti, 9'unun sınıfını değiştirdi
+  ("haç" önerileri → 6 akrep + 3 elibelinde), 169 kutu ekledi, hiçbirini reddetmedi. Toplam 21 kilim, 503 kutu.
+  Tek kilimde kalan sınıf yalnız haç; akrep, elibelinde, muska ve su yolu artık ölçülebiliyor.
+- **Kopya:** 168284928 = 168285593 (aynı kilimin 2012/2014 fotoğrafı, pHash 12; bilinen kopyalar 4 ve 14)
+  → kilim_grubu S8.
+- **Doğrudan kaynak (A1):** Oyman (2019, Arış 14, s. 4–22) derginin sitesindeki HTML tam metninden doğrudan
+  okundu: 9 yorum (cümle bazında sayfa verilemedi, makale aralığı yazıldı). Oyman'ın aktardığı Alp (2000)
+  sınıflandırması 20 motif için ikincil atıf olarak eklendi. Uğurlu (2018) PDF'i okunamadı, kullanılmadı.
+  Bilgi tabanı: 21 motif, 62 yorum (16 doğrudan, 46 ikincil), 7 tema.
+- **Derin öğrenme (A3):** DINOv2 ViT-S/14 (timm, Hugging Face ağırlıkları, Apache-2.0), yalnız öznitelik;
+  eğitim yok. Aynı gruplu katlarla (21 kilim grubu, 5 kat, 12 ölçülebilir sınıf, taban %17,3):
+
+  | Öznitelik | k-NN doğruluk | k-NN makro-F1 | tespit kesinlik / duyarlılık |
+  |---|---|---|---|
+  | klasik | %37,4 | 0,309 | 0,62 / 0,61 |
+  | dinov2 | %34,0 | 0,292 | 0,68 / 0,59 |
+  | birleşik | %37,8 | 0,338 | 0,68 / 0,70 |
+  | klasik + çoğaltma | %38,4 | 0,330 | 0,50 / 0,81 |
+  | birleşik + çoğaltma | %39,6 | 0,376 | 0,59 / 0,84 |
+
+  - Hazır eğitilmiş ağ tek başına klasik öznitelikleri geçmedi. Birleşim küçük bir artış sağladı.
+  - Çoğaltma makro-F1'i ve duyarlılığı artırıyor, tespit kesinliğini düşürüyor.
+  - 15 kilim / 8 sınıftaki %51,4 ile doğrudan karşılaştırılamaz (sınıf sayısı ve taban farklı).
+  - Hâlâ zayıf: koçboynuzu (81 kutu, F1 ~0,1), yıldız (~0), elibelinde (0), çengel (~0). Bu motiflerin
+    biçimi kilimden kilime çok değişiyor; az sayıda kilimden genelleme zor.
+- **İşlem hattı varsayılanı:** klasik (çoğaltmasız) kalır; diğerleri `--motif-oznitelik` ile seçilebilir.
+- Not: scikit-learn 1.9 `SVC(probability=True)` için gelecek sürümde kaldırılacak uyarısı veriyor; sonuçlar
+  değişmesin diye şimdilik dokunulmadı.

@@ -44,11 +44,17 @@ button, input, label { font: inherit; }
   background: color-mix(in srgb, var(--yuzey) 92%, transparent); border-bottom: 1px solid var(--cizgi);
   backdrop-filter: blur(8px);
 }
-.ust h1 { font-size: 17px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ust h1 { font-size: 17px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .ust h1 small { font-weight: 400; color: var(--metin-2); margin-left: 4px; }
 .logo { color: var(--vurgu); }
 .ust nav { display: flex; gap: 8px; flex-shrink: 0; }
-@media (max-width: 520px) { .ust h1 small { display: none; } }
+@media (max-width: 520px) {
+  .ust h1 small, .uzun { display: none; }
+  .ust { padding-left: 12px; padding-right: 12px; }
+  .ust nav .dugme { padding: 6px 10px; }
+}
+.panel, .panel * { min-width: 0; }
+.panel { overflow-x: hidden; }
 
 .dugme {
   display: inline-flex; align-items: center; justify-content: center; min-height: 40px;

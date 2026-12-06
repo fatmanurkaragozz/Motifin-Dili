@@ -99,7 +99,20 @@ async function start() {
   window.addEventListener('resize', () => museum.resize());
   if (!mobile) $('ipucu').textContent = 'Sürükle: etrafa bak · Tıkla: kilime git · WASD / oklar: yürü';
   $('yukleniyor').hidden = true;
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
   loop(performance.now());
+}
+
+// Doğrudan bağlantı: #k=<kilim_id> o kilimin önüne götürür ve panelini açar (sunum için)
+function openFromHash() {
+  const id = new URLSearchParams(location.hash.slice(1)).get('k');
+  const i = kilims.findIndex((k) => k.id === id);
+  if (i < 0) return;
+  goToKilim(i);
+  const p = museum.viewPose(i);
+  controls.x = p.x; controls.z = p.z; controls.yaw = p.yaw; controls.pitch = 0; controls.tween = null;
+  openPanel(i);
 }
 
 start();
