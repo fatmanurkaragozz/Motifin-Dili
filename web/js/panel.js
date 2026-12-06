@@ -37,12 +37,12 @@ function motifCounts(motifler) {
   return [...m.entries()].sort((a, b) => b[1].n - a[1].n);
 }
 
-function viewer(data) {
+function viewer(data, initial = null) {
   const wrap = el('div');
   const tabs = el('div', { class: 'sekmeler', role: 'tablist' });
   const area = el('div', { class: 'gorsel' });
   const chips = el('div', { class: 'cipler', 'aria-label': 'Motifler' });
-  let selected = null;
+  let selected = data.motifler.some((m) => m.sinif === initial) ? initial : null;
 
   const views = [
     ['Fotoğraf', () => img(data.gorsel, 'Düzeltilmiş kilim fotoğrafı')],
@@ -55,16 +55,31 @@ function viewer(data) {
     const box = el('div', { style: 'position:relative' });
     box.append(img(data.gorsel, 'Kilim ve tanınan motiflerin kutuları'));
     const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('class', 'kutular'); svg.setAttribute('viewBox', '0 0 1 1');
+    svg.setAttribute('class', 'kutular' + (selected ? ' secim-var' : '')); svg.setAttribute('viewBox', '0 0 1 1');
     svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+    const chosen = selected ? data.motifler.filter((m) => m.sinif === selected) : [];
+    if (chosen.length) {
+      // Spot etkisi: kilimin geri kalanı karartılır, seçili motiflerin kutuları delik olarak aydınlık kalır.
+      const d = ['M0 0H1V1H0Z', ...chosen.map(({ kutu: [x, y, w, h] }) => `M${x} ${y}h${w}v${h}h${-w}Z`)].join(' ');
+      const shade = document.createElementNS(SVG_NS, 'path');
+      shade.setAttribute('d', d); shade.setAttribute('fill-rule', 'evenodd'); shade.setAttribute('class', 'karartma');
+      svg.append(shade);
+    }
     for (const m of data.motifler) {
-      const r = document.createElementNS(SVG_NS, 'rect');
       const [x, y, w, h] = m.kutu;
-      r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h);
-      r.dataset.sinif = m.sinif;
-      if (selected && m.sinif === selected) r.classList.add('secili');
-      const t = document.createElementNS(SVG_NS, 'title'); t.textContent = m.ad + (m.guven ? ` (güven ${m.guven})` : '');
-      r.append(t); svg.append(r);
+      const on = selected && m.sinif === selected;
+      const cls = selected ? (on ? 'secili' : 'soluk') : 'normal';
+      for (const layer of ['dis', 'ic']) {             // dışta açık, içte koyu çizgi: her zeminde görünür
+        const r = document.createElementNS(SVG_NS, 'rect');
+        r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h);
+        r.setAttribute('class', `kutu-${layer} ${cls}`);
+        r.dataset.sinif = m.sinif;
+        if (layer === 'ic') {
+          const t = document.createElementNS(SVG_NS, 'title'); t.textContent = m.ad + (m.guven ? ` (güven ${m.guven})` : '');
+          r.append(t);
+        }
+        svg.append(r);
+      }
     }
     box.append(svg);
     return box;
@@ -87,7 +102,7 @@ function viewer(data) {
   views.forEach(([name], i) => tabs.append(el('button', { class: 'sekme', role: 'tab', type: 'button', text: name, onclick: () => show(i) })));
   for (const [sinif, { ad, n }] of motifCounts(data.motifler)) {
     chips.append(el('button', {
-      class: 'cip', type: 'button', 'aria-pressed': 'false', text: `${ad} · ${n}`,
+      class: 'cip', type: 'button', 'aria-pressed': String(sinif === selected), text: `${ad} · ${n}`,
       onclick: (ev) => {
         selected = selected === sinif ? null : sinif;
         [...chips.children].forEach((c) => c.setAttribute('aria-pressed', String(c === ev.currentTarget && selected !== null)));
@@ -128,14 +143,14 @@ function narrative(anlati) {
 }
 
 /** data: {baslik, alt, atif, gorsel, svg, palet, motifler, etiket_kaynagi, anlati, uyari} */
-export function renderKilim(container, data) {
+export function renderKilim(container, data, { secili = null } = {}) {
   const h = el('h2', { text: data.baslik });
   if (data.etiket_kaynagi) h.append(el('span', { class: 'rozet', text: data.etiket_kaynagi }));
   // replaceChildren null'ı "null" yazısına çevirir; boş parçalar önce süzülür.
   container.replaceChildren(...[
     h,
     data.alt ? el('p', { class: 'alt', text: data.alt }) : null,
-    viewer(data),
+    viewer(data, secili),
     attribution(data.atif),
     narrative(data.anlati),
     data.uyari ? el('p', { class: 'uyari', text: data.uyari }) : null,

@@ -12,9 +12,9 @@ const panel = $('panel'), panelBody = $('panel-icerik');
 let kilims = [], museum = null, controls = null;
 let shown = -1, dismissed = -1, candidate = -1, candidateSince = 0, current = 0;
 
-function openPanel(i) {
+function openPanel(i, secili = null) {
   shown = i; current = i;
-  renderKilim(panelBody, museumData(kilims[i], mobile));
+  renderKilim(panelBody, museumData(kilims[i], mobile), { secili });
   panel.hidden = false;
 }
 function closePanel() { if (shown >= 0) dismissed = shown; shown = -1; panel.hidden = true; }
@@ -120,13 +120,14 @@ async function start() {
 
 // Doğrudan bağlantı: #k=<kilim_id> o kilimin önüne götürür ve panelini açar (sunum için)
 function openFromHash() {
-  const id = new URLSearchParams(location.hash.slice(1)).get('k');
+  const q = new URLSearchParams(location.hash.slice(1));
+  const id = q.get('k');
   const i = kilims.findIndex((k) => k.id === id);
   if (i < 0) return;
   goToKilim(i);
   const p = museum.viewPose(i);
   controls.x = p.x; controls.z = p.z; controls.yaw = p.yaw; controls.pitch = 0; controls.tween = null;
-  openPanel(i);
+  openPanel(i, q.get('m'));                         // &m=<motif>: o motif seçili açılır
 }
 
 start();
