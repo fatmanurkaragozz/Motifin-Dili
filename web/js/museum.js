@@ -19,6 +19,33 @@ function woodTexture() {
   return tex;
 }
 
+// Işık etkileri gerçek ışık hesabı olmadan, eklemeli karışımlı (additive) yarı saydam dokularla taklit edilir:
+// mobil GPU'da ucuzdur ve tüm cihazlarda aynı görünür.
+function glowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.35, 'rgba(255,255,255,.55)');
+  r.addColorStop(0.7, 'rgba(255,255,255,.12)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function beamTexture() {                             // huzme: kaynağa yakın parlak, uca doğru sönük
+  const c = document.createElement('canvas'); c.width = 4; c.height = 128;
+  const g = c.getContext('2d');
+  const l = g.createLinearGradient(0, 0, 0, 128);
+  l.addColorStop(0, 'rgba(255,255,255,.9)'); l.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = l; g.fillRect(0, 0, 4, 128);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const additive = (map, color, opacity) => new THREE.MeshBasicMaterial({
+  map, color, opacity, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+});
+
 function labelTexture(title, line2) {
   const c = document.createElement('canvas'); c.width = 768; c.height = 192;
   const g = c.getContext('2d');
@@ -39,7 +66,7 @@ export class Museum {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color('#2b2420');
+    this.scene.background = new THREE.Color('#1b1612');
     this.camera = new THREE.PerspectiveCamera(70, 1, 0.05, 100);
     this.camera.rotation.order = 'YXZ';
     this.raycaster = new THREE.Raycaster();
@@ -91,21 +118,39 @@ export class Museum {
   }
 
   _buildRoom() {
+    this.scene.fog = new THREE.Fog('#1b1612', 9, 30);              // uzaklık hafifçe kararır (derinlik)
     const floorTex = woodTexture(); floorTex.repeat.set(this.X / 2, this.Z / 2);
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(this.X, this.Z), new THREE.MeshBasicMaterial({ map: floorTex }));
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(this.X, this.Z),
+      new THREE.MeshBasicMaterial({ map: floorTex, color: '#8f7d6c' }));   // loş zemin
     floor.rotation.x = -Math.PI / 2; floor.name = 'zemin';
     this.floor = floor; this.scene.add(floor);
-    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(this.X, this.Z), new THREE.MeshBasicMaterial({ color: '#efe8dd' }));
-    ceil.rotation.x = Math.PI / 2; ceil.position.y = 3.6; this.scene.add(ceil);
-    const H = 3.6;
+    const H = this.H = 3.6;
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(this.X, this.Z), new THREE.MeshBasicMaterial({ color: '#1d1814' }));
+    ceil.rotation.x = Math.PI / 2; ceil.position.y = H; this.scene.add(ceil);
     const wall = (w, color, x, z, ry) => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, H), new THREE.MeshBasicMaterial({ color }));
       m.position.set(x, H / 2, z); m.rotation.y = ry; this.scene.add(m);
     };
-    wall(this.X, '#e7dfd2', 0, -this.Z / 2, 0);
-    wall(this.X, '#e2d9cb', 0, this.Z / 2, Math.PI);
-    wall(this.Z, '#ddd3c4', this.X / 2, 0, -Math.PI / 2);
-    wall(this.Z, '#e4dbce', -this.X / 2, 0, Math.PI / 2);
+    wall(this.X, '#5d5148', 0, -this.Z / 2, 0);                     // sıcak, koyu galeri duvarları
+    wall(this.X, '#584d44', 0, this.Z / 2, Math.PI);
+    wall(this.Z, '#544940', this.X / 2, 0, -Math.PI / 2);
+    wall(this.Z, '#5a4f46', -this.X / 2, 0, Math.PI / 2);
+    // tavanda spot rayları: her duvara paralel, duvardan 0,9 m içeride
+    const rail = new THREE.MeshBasicMaterial({ color: '#0f0c0a' });
+    const r = 0.9;
+    [[this.X - 2 * r, 0, -this.Z / 2 + r, 0], [this.X - 2 * r, 0, this.Z / 2 - r, 0],
+     [this.Z - 2 * r, this.X / 2 - r, 0, Math.PI / 2], [this.Z - 2 * r, -this.X / 2 + r, 0, Math.PI / 2]].forEach(([len, x, z, ry]) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.04, 0.05), rail);
+      m.position.set(x, H - 0.03, z); m.rotation.y = ry; this.scene.add(m);
+    });
+    // tavanda dağınık loş ışık halkaları (boş tavan karanlık kalmasın)
+    const glow = glowTexture();
+    for (let gx = -this.X / 2 + 2; gx < this.X / 2 - 1; gx += 3.2) {
+      for (let gz = -this.Z / 2 + 2; gz < this.Z / 2 - 1; gz += 3.2) {
+        const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), additive(glow, '#5a4632', 0.5));
+        halo.rotation.x = Math.PI / 2; halo.position.set(gx, H - 0.01, gz); this.scene.add(halo);
+      }
+    }
     // süpürgelik: duvar diplerinde koyu şerit (derinlik algısı)
     const base = new THREE.MeshBasicMaterial({ color: '#5a4636' });
     [[this.X, 0, -this.Z / 2 + 0.01, 0], [this.X, 0, this.Z / 2 - 0.01, Math.PI],
@@ -116,13 +161,36 @@ export class Museum {
 
   _buildKilims() {
     const loader = new THREE.TextureLoader();
-    const frameMat = new THREE.MeshBasicMaterial({ color: '#3a2d24' });
+    const frameMat = new THREE.MeshBasicMaterial({ color: '#2a2019' });
+    const glow = glowTexture(), beam = beamTexture();
+    const fixtureMat = new THREE.MeshBasicMaterial({ color: '#2b2520' });
+    const bulbMat = new THREE.MeshBasicMaterial({ color: '#fff1d2' });
     this.kilims.forEach((k, i) => {
       const p = this.placements[i];
       const g = new THREE.Group();
       g.position.set(p.x, CENTER_Y, p.z); g.rotation.y = p.rot;
+      // duvarda spot halesi (kilimin arkasında, biraz yukarıda)
+      const wash = new THREE.Mesh(new THREE.PlaneGeometry(p.w * 1.9 + 0.8, p.h * 1.7 + 1.0), additive(glow, '#c99a62', 0.42));
+      wash.position.set(0, 0.18, -0.012); g.add(wash);
       const frame = new THREE.Mesh(new THREE.PlaneGeometry(p.w + 0.08, p.h + 0.08), frameMat);
       frame.position.z = -0.005; g.add(frame);
+      // tavandaki spot armatürü ve kilime inen huzme (dünya koordinatlarında)
+      const fx = p.x + p.n[0] * 0.9, fz = p.z + p.n[1] * 0.9, fy = this.H - 0.12;
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.16, 12), fixtureMat);
+      body.position.set(fx, fy, fz); this.scene.add(body);
+      const bulb = new THREE.Mesh(new THREE.CircleGeometry(0.045, 16), bulbMat);
+      bulb.position.set(fx, fy - 0.081, fz); bulb.rotation.x = Math.PI / 2; this.scene.add(bulb);
+      const from = new THREE.Vector3(fx, fy - 0.08, fz), to = new THREE.Vector3(p.x, CENTER_Y + 0.1, p.z);
+      const len = from.distanceTo(to);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(Math.max(p.w, p.h) * 0.55, len, 24, 1, true),
+        additive(beam, '#ffd9a3', 0.10));
+      cone.position.copy(from).add(to).multiplyScalar(0.5);
+      cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), to.clone().sub(from).normalize());
+      this.scene.add(cone);
+      // zeminde ışık havuzu
+      const pool = new THREE.Mesh(new THREE.PlaneGeometry(p.w + 1.2, 1.6), additive(glow, '#8a6a45', 0.45));
+      pool.rotation.x = -Math.PI / 2; pool.rotation.z = -p.rot;
+      pool.position.set(p.x + p.n[0] * 0.9, 0.006, p.z + p.n[1] * 0.9); this.scene.add(pool);
       const mat = new THREE.MeshBasicMaterial({ color: '#cbbfae' });
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), mat);
       mesh.userData.index = i; g.add(mesh); this.meshes.push(mesh);
