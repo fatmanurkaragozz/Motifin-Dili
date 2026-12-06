@@ -38,7 +38,7 @@ export class Upload {
 
   open() {
     this.dlg.hidden = false; this._reset(); this.onOpen?.(); $('yorumlat-kapat').focus();
-    this._uyandir();                            // kullanıcı fotoğraf seçerken uyuyan sunucu uyanır
+    if (ayriSunucu) this._uyandir();            // kullanıcı fotoğraf seçerken uyuyan sunucu uyanır
   }
 
   /** Ayrı sunucu uykudaysa uyanana kadar (en çok 3 dk) yoklar. Dönüş: hazır mı. */

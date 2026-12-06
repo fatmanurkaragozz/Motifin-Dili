@@ -1,5 +1,5 @@
 // Sanal müze: salonu kurar, gezinmeyi, yaklaşınca açılan paneli, liste görünümünü ve yükleme akışını bağlar.
-import { kilimleriGetir } from './api.js';
+import { kilimleriGetir, yorumlatVar } from './api.js';
 import { Controls } from './controls.js';
 import { Museum } from './museum.js';
 import { museumData, renderKilim } from './panel.js';
@@ -57,8 +57,14 @@ function toggleList(on) {
 }
 $('btn-liste').addEventListener('click', () => toggleList($('liste').hidden));
 
-const upload = new Upload({ onOpen: closePanel });
-$('btn-yorumlat').addEventListener('click', () => upload.open());
+// "Kilimini yorumlat" sunucu ister: sunucusuz yayında (GitHub Pages) düğme ve tanıtım cümlesi hiç gösterilmez.
+if (yorumlatVar) {
+  const upload = new Upload({ onOpen: closePanel });
+  $('btn-yorumlat').addEventListener('click', () => upload.open());
+} else {
+  $('btn-yorumlat').hidden = true;
+  $('giris-yorumlat').hidden = true;
+}
 
 // Giriş kartı: ilk açılışta gösterilir (bu tarayıcıda bir kez "Müzeye gir" denince bir daha kendiliğinden açılmaz);
 // "Hakkında" ile her zaman açılabilir. Tarayıcı depolaması yoksa her açılışta gösterilir.

@@ -3,8 +3,9 @@
 // yalnız "kilimini yorumlat" ayrı sunucuya (Hugging Face Spaces) gider (K-027).
 import { API_TABANI } from './ayar.js';
 
-const TABAN = API_TABANI.replace(/\/+$/, '');
-export const ayriSunucu = TABAN !== '';
+const TABAN = API_TABANI === null ? null : API_TABANI.replace(/\/+$/, '');
+export const yorumlatVar = TABAN !== null;       // null: sunucusuz statik yayın
+export const ayriSunucu = Boolean(TABAN);
 const url = (yol) => TABAN + yol;               // sunucunun döndürdüğü /api/... yolları da buradan geçer
 
 const ULASILAMADI = 'Sunucuya ulaşılamadı. Sunucu bir süredir kullanılmadıysa uyanması 1-2 dakika sürebilir; '
@@ -26,7 +27,7 @@ async function json(res) {
 }
 
 export async function kilimleriGetir() {
-  if (ayriSunucu) return json(await fetch('data/kilims.json'));
+  if (!yorumlatVar || ayriSunucu) return json(await fetch('data/kilims.json'));
   // Sunucu yoksa (statik açılış) doğrudan JSON dosyası okunur.
   try { return await json(await fetch('/api/kilimler')); }
   catch { return json(await fetch('data/kilims.json')); }

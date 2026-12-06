@@ -550,27 +550,28 @@ savunmak için tutulur. Her kayıt: **Karar**, **Neden**, **Alternatif** (neden 
   motiflerinden çok farklı (alan farkı). İşlem hattı varsayılanı şablonsuz klasik kalır; sonuç raporda
   karşılaştırma olarak verilir.
 
-### K-027 · 2026-12-06 · Herkese açık yayın: GitHub Pages + Hugging Face Spaces
-- **Karar (kullanıcı):** ana repo herkese açık olur; kod MIT lisanslı. "Kilimini yorumlat" web sürümünde de
-  çalışsın diye API ayrı bir sunucuda yayınlanır.
-- **Site:** GitHub Pages, `gh-pages` dalı. `scripts/build_site.py` web/ klasörünü görselleriyle kopyalar
-  ve API adresini `web/js/ayar.js`'ye yazar. Dal tek commit'tir ve her yayında yeniden oluşturulur. Böylece
-  görseller ana dalın geçmişine girmez (K-001 korunur). Telefon ve bilgisayar aynı adresi kullanır.
-- **API:** Hugging Face Spaces (Docker, ücretsiz CPU). `scripts/build_hf_space.py` yalnız işlem hattı kodunu,
-  bilgi tabanını ve klasik motif modelini (2 MB) paketler; torch/timm yoktur. Veri seti görselleri ve
-  satıcı kayıtları pakete girmez.
-- **Güvenlik ve gizlilik:**
-  - CORS yalnız `https://<kullanici>.github.io` kökenine açıktır; çerez ve kimlik bilgisi kullanılmaz.
-  - Aynı anda en çok 20 analiz tutulur; dolunca 503 döner.
-  - 15 dakikalık silme süresi ve 10 MB / 50 MP sınırı aynen geçerlidir.
-  - Erişim günlüğü kapalıdır.
-  - Arayüzdeki gizlilik notu, fotoğrafın Hugging Face'te işlendiğini söyler.
-- **Uyku:** ücretsiz Space kullanılmayınca uyur. Arayüz, yükleme penceresi açılınca `/api/saglik` ile
-  sunucuyu uyandırır ve en çok 3 dakika bekler.
-- **Doğrulama (yerel):** site ve API iki ayrı adreste çalıştırıldı; torch, timm ve pandas engellendi.
-  Tarayıcıdan tam akış geçti: sağlık → 21 kilim → yükleme → köşe görseli → analiz (mod A, anlatı) → SVG →
-  silme (sonra 404). `test_server` 9/9 (CORS, kapasite, sağlık testleri eklendi).
+### K-027 · 2026-12-06 · Herkese açık yayın: GitHub Pages (yorumlat yalnız yerelde)
+- **Karar (kullanıcı):** ana repo herkese açık; kod MIT lisanslı. Müze GitHub Pages'te yayınlanır.
+- **Site:** `gh-pages` dalı. `scripts/build_site.py` web/ klasörünü görselleriyle kopyalar ve API ayarını
+  `web/js/ayar.js`'ye yazar. Dal tek commit'tir ve her yayında yeniden oluşturulur. Böylece görseller ana
+  dalın geçmişine girmez (K-001 korunur). Telefon ve bilgisayar aynı adresi kullanır.
+- **"Kilimini yorumlat":**
+  - İlk plan, API'yi Hugging Face Spaces'te (Docker, ücretsiz CPU) çalıştırmaktı.
+  - Space oluşturma 402 hatasıyla reddedildi: Docker ve Gradio Space'leri artık PRO abonelik istiyor
+    (Aralık 2026); ücretsiz olan yalnız statik Space'ler.
+  - Diğer ücretsiz sunucular genelde 512 MB bellekle sınırlı. İşlem hattının ölçülen tepe belleği
+    300-780 MB, yani sığmayabilir.
+  - Kullanıcı kararı: yayındaki sitede "yorumlat" düğmesi ve tanıtım cümlesi hiç gösterilmez
+    (`API_TABANI = null`). Özellik yerel sürümde aynen çalışır.
+- **Hazır bekleyen sunucu paketi** (sonra bir sunucu bulunursa):
+  - `scripts/build_hf_space.py` + `deploy/hf_space/`: torch'suz Docker paketi, 2,2 MB.
+  - Sunucu CORS'u yalnız `https://<kullanici>.github.io` kökenine açar. `/api/saglik` ile uyandırılır.
+  - En çok 20 analiz tutar (dolunca 503). Erişim günlüğü kapalıdır. Gizlilik notu ayrı sunucuyu belirtir.
+  - Yerel doğrulama: site ve API iki ayrı adreste çalıştırıldı, torch/timm/pandas engellendi. Tam akış
+    tarayıcıdan geçti (sağlık → yükleme → köşe görseli → analiz → SVG → silme).
+  - `test_server` 9/9 (CORS, kapasite ve sağlık testleri eklendi).
 - **Alternatifler:**
-  - Ayrı açık repo: kod gizli kalırdı; kullanıcı ana repoyu açmayı seçti.
-  - Render ücretsiz katmanı: 512 MB bellek, işlem hattı için dar.
-  - Yükleme özelliğini web sürümünde gizlemek: kullanıcı ayrı sunucuyu seçti.
+  - Hugging Face PRO: ücretli.
+  - Öğrenci bulut kredisi: hesap doğrulama ve kurulum gerektirir.
+  - Tarayıcıda Pyodide: ~50 MB indirme ve teslim öncesi risk.
+  - Yorumlat'ı web'de açıklama penceresiyle bırakmak: kullanıcı düğmenin hiç görünmemesini istedi.

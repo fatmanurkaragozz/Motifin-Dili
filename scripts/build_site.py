@@ -2,10 +2,12 @@
 
 Ana dalda görseller yoktur (K-001): web/data/img ve web/data/svg yerelde export_museum.py ile üretilir.
 Bu betik web/ klasörünü görselleriyle birlikte outputs/site/ altına kopyalar ve "yorumlat" için ayrı
-sunucunun adresini js/ayar.js dosyasına yazar. Yayın, yalnız bu kopyayı içeren tek commit'lik ayrı bir
+sunucunun adresini js/ayar.js dosyasına yazar. --api verilmezse site sunucusuzdur: müze çalışır,
+"yorumlat" düğmesi gösterilmez (yalnız yerel sürümde vardır). Yayın, yalnız bu kopyayı içeren tek commit'lik ayrı bir
 gh-pages dalıdır; ana dalın geçmişine görsel girmez.
 
 Kullanım:
+    python scripts/build_site.py --yayinla                                                  # sunucusuz
     python scripts/build_site.py --api https://<kullanici>-motifin-dili.hf.space
     python scripts/build_site.py --api https://<kullanici>-motifin-dili.hf.space --yayinla   # gh-pages'e it
 """
@@ -48,11 +50,12 @@ def check_assets() -> int:
     return len(data["kilimler"])
 
 
-def build(api: str) -> None:
+def build(api: str | None) -> None:
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(WEB, OUT, ignore=shutil.ignore_patterns(".DS_Store"))
     ayar = OUT / "js" / "ayar.js"
-    text, n = re.subn(r"export const API_TABANI = '[^']*';", f"export const API_TABANI = '{api}';",
+    value = f"'{api}'" if api else "null"
+    text, n = re.subn(r"export const API_TABANI = '[^']*';", f"export const API_TABANI = {value};",
                       ayar.read_text(encoding="utf-8"))
     if n != 1:
         sys.exit("js/ayar.js içinde API_TABANI satırı bulunamadı.")
@@ -80,14 +83,14 @@ def publish() -> None:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--api", required=True, help="'Kilimini yorumlat' sunucusunun adresi (https://...hf.space)")
+    p.add_argument("--api", help="'Kilimini yorumlat' sunucusunun adresi (https://...); yoksa sunucusuz site")
     p.add_argument("--yayinla", action="store_true", help="kopyayı origin'deki gh-pages dalına it")
     a = p.parse_args()
-    api = check_api(a.api)
+    api = check_api(a.api) if a.api else None
     n = check_assets()
     build(api)
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file()) / 1e6
-    print(f"Site hazır: {OUT} · {n} kilim · {size:.1f} MB · API {api}")
+    print(f"Site hazır: {OUT} · {n} kilim · {size:.1f} MB · API {api or 'yok (yalnız müze)'}")
     if a.yayinla:
         publish()
     return 0

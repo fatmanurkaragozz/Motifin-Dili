@@ -13,7 +13,7 @@ fotoğraf → sahne ayrıştırma (çoklu kilim) → perspektif düzeltme → Ga
 
 Sonuçlar: [docs/sonuclar.md](docs/sonuclar.md) · Yöntem kararları: [docs/kararlar.md](docs/kararlar.md)
 
-Uygulama: web ve mobilde gezilebilen **sanal kilim müzesi** + kendi fotoğrafını yorumlatma (bkz. aşağıda).
+Uygulama: web ve mobilde gezilebilen **sanal kilim müzesi** + kendi fotoğrafını yorumlatma (yalnız yerel sürümde; bkz. aşağıda).
 Canlı müze: <https://fatmanurkaragozz.github.io/Motifin-Dili/> (telefon ve bilgisayar için aynı adres).
 
 ## Kurulum
@@ -77,26 +77,24 @@ uvicorn server.app:app --host 0.0.0.0 --port 8000      # telefon için (aynı Wi
 - Anlatı yalnız bilgi tabanındaki kaynaklı yorumlardan kurulur (`src/narrative.py`); dil modeli kullanılmaz.
 - Sunucu `0.0.0.0` ile açıldığında aynı ağdaki herkes erişebilir; sunumdan sonra kapatın.
 
-### Yayın: GitHub Pages + Hugging Face Spaces (K-027)
+### Yayın: GitHub Pages (K-027)
 
-Müze statik bir site olarak GitHub Pages'te, "kilimini yorumlat" API'si Hugging Face Spaces'te (Docker) çalışır.
-Site, API adresini `web/js/ayar.js` dosyasından okur. Bu değer boşsa (yerel demo) API aynı sunucudadır.
+Müze statik bir site olarak GitHub Pages'te yayınlanır. "Kilimini yorumlat" bir Python sunucusu gerektirdiği için
+yalnız yerel sürümde vardır; yayındaki sitede bu düğme görünmez.
 
 ```bash
-# 1) API klasörü: kod + bilgi tabanı + klasik motif modeli → outputs/hf_space/ (torch gerekmez)
-python scripts/build_hf_space.py
-hf upload <hf-kullanici>/motifin-dili outputs/hf_space . --repo-type space
-
-# 2) Site: web/ + görseller → outputs/site/; --yayinla ile tek commit'lik gh-pages dalına itilir
-python scripts/build_site.py --api https://<hf-kullanici>-motifin-dili.hf.space --yayinla
+# web/ + görseller → outputs/site/; --yayinla ile tek commit'lik gh-pages dalına itilir
+python scripts/build_site.py --yayinla
 ```
 
 - GitHub'da Settings → Pages → Branch: `gh-pages` / `(root)`. Görseller ana dala girmez (K-001), yalnız
   `gh-pages` dalında durur.
-- API yalnız `https://<kullanici>.github.io` kökeninden gelen tarayıcı çağrılarını kabul eder
-  (`IZINLI_KOKENLER`). Aynı anda en çok 20 analiz tutar, erişim günlüğü kapalıdır.
-- Ücretsiz Space bir süre kullanılmayınca uyur. Arayüz "yorumlat" penceresi açılınca sunucuyu uyandırır ve
-  hazır olana kadar bekler (1-2 dk).
+- Site, API adresini `web/js/ayar.js`'den okur: `''` yerel sunucu, `null` sunucusuz yayın, `'https://…'`
+  ayrı sunucu.
+- Ayrı sunucu için hazır paket: `python scripts/build_hf_space.py` → `outputs/hf_space/` (Docker, torch'suz;
+  CORS yalnız `github.io` kökenine açık, en çok 20 analiz, erişim günlüğü kapalı). Hugging Face Docker
+  Space'leri Aralık 2026 itibarıyla PRO abonelik istediği için şimdilik kullanılmıyor. Bir sunucu bulunursa
+  `build_site.py --api https://…` ile site yeniden yayınlanır.
 
 ## Veri seti
 
