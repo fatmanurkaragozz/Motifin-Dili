@@ -72,6 +72,15 @@ async def _lifespan(_app):
 
 app = FastAPI(title="Motifin Dili", docs_url=None, redoc_url=None, lifespan=_lifespan)
 _lock = threading.Lock()                 # ağır işlemler sırayla
+
+
+@app.middleware("http")
+async def _no_stale_cache(request, call_next):
+    """Tarayıcı her açılışta dosyanın değişip değişmediğini sorar (ETag ile; değişmediyse yeniden indirmez).
+    Böylece arayüz güncellendiğinde eski JavaScript/CSS önbellekte kalmaz."""
+    response = await call_next(request)
+    response.headers.setdefault("Cache-Control", "no-cache")
+    return response
 _analyses: dict[str, dict] = {}          # analiz_id → {"dir", "t", "w", "h"}
 
 
